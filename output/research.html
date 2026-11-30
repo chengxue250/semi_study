@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-11-29">
+<meta name="edition-date" content="2026-11-30">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Inference Efficiency Reaches Across the Hardware Stack — Semi Research 2026-11-29</title>
+<title>Physical Computing Meets More Selective AI Execution — Semi Research 2026-11-30</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,20 +319,20 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Sunday, November 29, 2026</span>
-      <span class="zh">研究摘要 · 2026年11月29日 星期日</span>
+      <span class="en">Research digest · Monday, November 30, 2026</span>
+      <span class="zh">研究摘要 · 2026年11月30日 星期一</span>
     </div>
     <h1>
-      <span class="en">Inference Efficiency Reaches Across the Hardware Stack</span>
-      <span class="zh">推理效率优化贯穿软硬件栈</span>
+      <span class="en">Physical Computing Meets More Selective AI Execution</span>
+      <span class="zh">物理计算与更有选择的AI执行相遇</span>
     </h1>
     <p class="dek">
-      <span class="en">New preprints target bit-slice reuse, flexible quantization, pipeline scheduling and mobile GPU–NPU execution, while compiler work broadens access to alternative accelerators. EDA, prefetching and quantum-decoding studies extend the selection beyond LLM serving; none of these candidate abstracts establishes a new fabricated-device result.</span>
-      <span class="zh">新预印本分别针对位切片复用、灵活量化、流水线调度和移动GPU–NPU执行，编译器研究则拓宽了替代加速器的软件入口。EDA、预取与量子纠错解码研究将选题延伸至LLM服务之外；这些候选摘要均未提供新制备器件的实测成果。</span>
+      <span class="en">Silicon nonlinear processing and embedded battery estimation anchor a reading queue that also examines numerical certification and deployment overhead. Broader AI studies ask when extra generation or runtime machinery earns its cost, with no basis for treating task-quality gains as measured chip speedups.</span>
+      <span class="zh">硅非线性处理与嵌入式电池状态估计构成本期阅读主线，同时延伸至数值认证与部署开销。更广泛的AI研究考察额外生成步骤或运行时机制是否值得采用，但任务质量提升不能据此换算为芯片实测加速。</span>
     </p>
     <div class="window">
-      <span class="en">Look-back window: 7 days · 10 paper(s)</span>
-      <span class="zh">回溯窗口: 7天 · 10篇</span>
+      <span class="en">Look-back window: 7 days · 6 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 6篇</span>
     </div>
   </header>
 
@@ -343,176 +343,104 @@
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2611.34630" target="_blank" rel="noopener">
-          <span class="en">ISTS reuses bit-slice partial sums for LLM inference</span>
-          <span class="zh">ISTS复用位切片部分和以加速LLM推理</span>
+        <a href="https://doi.org/10.1038/s44335-026-00101-4" target="_blank" rel="noopener">
+          <span class="en">An in-materia neural-network hardware accelerator</span>
+          <span class="zh">基于物质内部计算的神经网络硬件加速器</span>
         </a>
       </h3>
-      <p class="authors">Yifan Wang, Zetao Guo, You Xiao, et al.</p>
+      <p class="authors">Mohamadreza Zolfagharinejad, U. Alegre-Ibarra, S. Kinge, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2611.34630" target="_blank" rel="noopener">arXiv:2611.34630</a> · 2026-11-25T16:16:59Z</p>
+      <p class="venue"><a href="https://doi.org/10.1038/s44335-026-00101-4" target="_blank" rel="noopener">npj Unconventional Computing</a> · 2026-11-26</p>
       <p class="summary">
-        <span class="en">ISTS exploits clusters of similar bit-slice vectors, using representative patterns as shared Steiner points from which target partial sums can be reconstructed with a few additions or subtractions. This targets reuse in dense low-order slices that conventional sparsity-focused designs leave underused. The architecture could reduce GEMM work without depending only on zero-valued slices. The candidate abstract is truncated before evaluation and provides no measured silicon, speedup or energy figures.</span>
-        <span class="zh">ISTS利用位切片向量之间的相似性聚类，将代表性模式作为共享Steiner点，再用少量加减运算重建目标部分和。它针对的是传统稀疏优化设计利用不足的低位稠密切片复用机会。这种架构有望在不只依赖全零切片的情况下减少GEMM计算量。候选摘要在评估部分之前截断，未提供芯片实测、加速比或能耗数字。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2611.34273" target="_blank" rel="noopener">
-          <span class="en">Libtt connects PyTorch and JAX to Tenstorrent processors</span>
-          <span class="zh">Libtt将PyTorch与JAX接入Tenstorrent处理器</span>
-        </a>
-      </h3>
-      <p class="authors">Philipp Moritz, Sarah Dong</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2611.34273" target="_blank" rel="noopener">arXiv:2611.34273</a> · 2026-11-25T12:34:38Z</p>
-      <p class="summary">
-        <span class="en">Libtt implements PJRT on Tenstorrent hardware and packages the compiler through the multi-chip runtime into one shared library, enabling direct JAX support and PyTorch through TorchTPU. The authors report passing most JAX and TorchTPU tests and running SGLang, TorchTitan and Miles across serving, fine-tuning and reinforcement learning. This addresses the software-porting burden that can limit adoption of alternative accelerators. Custom TPU kernels still need replacement, and the supplied abstract offers no quantitative performance comparison.</span>
-        <span class="zh">Libtt在Tenstorrent硬件上实现PJRT，并将编译器到多芯片运行时封装为一个共享库，使JAX可直接运行、PyTorch可通过TorchTPU接入。作者报告，它通过了大部分JAX与TorchTPU测试，并能运行SGLang、TorchTitan和Miles，覆盖推理服务、微调与强化学习。这针对的是可能限制替代加速器采用的软件迁移负担。自定义TPU内核仍需替换，所提供摘要也未给出量化性能对比。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2611.33981" target="_blank" rel="noopener">
-          <span class="en">MixMoMo coordinates mixed-precision MoE inference across mobile GPUs and NPUs</span>
-          <span class="zh">MixMoMo协调移动GPU与NPU上的混合精度MoE推理</span>
-        </a>
-      </h3>
-      <p class="authors">Hailong Zou, Maoliang Li, Taohong Han, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2611.33981" target="_blank" rel="noopener">arXiv:2611.33981</a> · 2026-11-25T08:41:02Z</p>
-      <p class="summary">
-        <span class="en">MixMoMo combines offline quantization-impact profiles with activation-based runtime risk estimates to assign expert precision under quality constraints. Its precision-structured execution then balances expert work across mobile GPUs and NPUs, addressing the mismatch between diverse bit widths and heterogeneous execution units. This treats compression and device scheduling as coupled deployment decisions for large MoE models. The candidate abstract ends before the results, so model fit, speedup and power savings cannot be quantified here.</span>
-        <span class="zh">MixMoMo结合离线量化影响分析与基于激活的运行时风险估计，在质量约束下为专家分配精度。其按精度组织的执行方式进一步平衡移动GPU与NPU之间的专家计算，处理多种位宽与异构执行单元之间的不匹配。这将大规模MoE模型部署中的压缩与设备调度视为相互关联的决策。候选摘要在结果部分之前截断，因此无法在此量化模型容纳能力、加速比或功耗收益。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="ai-research">
-    <h2>
-      <span class="en">AI Inference &amp; Systems</span>
-      <span class="zh">AI推理与系统</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2611.34615" target="_blank" rel="noopener">
-          <span class="en">PipeAxes separates compute batches from communication chunks in LLM serving</span>
-          <span class="zh">PipeAxes在LLM服务中解耦计算批次与通信分块</span>
-        </a>
-      </h3>
-      <p class="authors">Xiaoqiang Guo, Yifan Lin, Yang Liu, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2611.34615" target="_blank" rel="noopener">arXiv:2611.34615</a> · 2026-11-25T16:03:12Z</p>
-      <p class="summary">
-        <span class="en">PipeAxes runs wide prefill batches in shallow layer slices and independently sizes compressed activation transfers, allowing decode work between slices. Across 97 replays covering 5,016 requests on A800, RTX 4090 and RTX 3090 GPUs, the authors report testing the design under heterogeneous hardware and links. In a four-stage MoE pipeline, its rate of requests meeting latency targets was 23.3 times that of calibrated Revisit-PP and 4.44 times that of Fixed-4096 with Express. These replay results support decoupled scheduling, but do not establish the same gains for other workloads or interconnects.</span>
-        <span class="zh">PipeAxes将较宽的预填充批次拆成浅层切片执行，并独立设置压缩激活的传输粒度，使解码任务可在切片间穿插运行。作者在A800、RTX 4090和RTX 3090上进行了97次回放、覆盖5,016个请求，考察异构硬件与链路条件。在四阶段MoE流水线中，其满足时延目标的请求处理速率分别达到经校准Revisit-PP的23.3倍，以及Fixed-4096配合Express方案的4.44倍。这些回放结果支持解耦调度的价值，但不代表其他负载或互连条件下具有相同收益。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2611.34402" target="_blank" rel="noopener">
-          <span class="en">Any-Rate offers half-bit precision steps from one LLM checkpoint</span>
-          <span class="zh">Any-Rate从单一LLM检查点提供半比特精度步进</span>
-        </a>
-      </h3>
-      <p class="authors">Hoonki Lee, Haechan Shin, Hyuntaek Jung, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2611.34402" target="_blank" rel="noopener">arXiv:2611.34402</a> · 2026-11-25T14:01:05Z</p>
-      <p class="summary">
-        <span class="en">Any-Rate supports 2–8-bit inference from one checkpoint, including half-bit steps between 2 and 4 bits, by coding selected bit-planes in eight-weight blocks. Across four LLMs, the authors report retaining 69% of FP16 accuracy at 2 bits and staying within one point of the best multi-precision method at 4 bits. Finer precision choices could help devices trade memory traffic against quality without storing separate model checkpoints. Decoding is reported to run about as fast as existing kernels; the claimed energy reduction of up to 27% at equal accuracy comes from an LPDDR model rather than direct power measurement.</span>
-        <span class="zh">Any-Rate通过对8个权重组成的块中的部分位平面编码，使单一检查点支持2至8比特推理，并在2至4比特之间提供半比特步进。作者在4个LLM上报告，2比特时保留FP16精度的69%，4比特时与最佳多精度方法相差不超过1个百分点。更细的精度选择有助于设备在内存流量与模型质量之间取舍，而无需存储多个独立检查点。其解码速度据报与现有内核接近；相同精度下最高27%的节能来自LPDDR能耗模型，并非直接功耗测量。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2611.34492" target="_blank" rel="noopener">
-          <span class="en">FlyingStart reduces recurrent-depth decoding with learned warm starts</span>
-          <span class="zh">FlyingStart以学习式热启动减少循环深度模型的解码迭代</span>
-        </a>
-      </h3>
-      <p class="authors">Runguo Li, Dezhen Lu, Zixiang Ni</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2611.34492" target="_blank" rel="noopener">arXiv:2611.34492</a> · 2026-11-25T14:51:50Z</p>
-      <p class="summary">
-        <span class="en">FlyingStart predicts a token&#x27;s initial hidden state from the previous token&#x27;s converged state using a closed-form linear transformation fitted on a frozen recurrent-depth model. On Huginn-0125, it matches the strongest training-free baseline&#x27;s accuracy with 14–19% fewer decoding layers and raises batched throughput by 16–18% in two serving engines. The warm-start cost is under 5% of one loop, making initialization a practical way to reduce repeated computation without changing the stopping rule. These results concern recurrent-depth models and do not establish equivalent gains for ordinary fixed-depth Transformers.</span>
-        <span class="zh">FlyingStart在冻结的循环深度模型上拟合闭式线性变换，用前一个token收敛后的状态预测下一个token的初始隐状态。在Huginn-0125上，它以少14%至19%的解码层计算达到最强免训练基线的精度，并在两种服务引擎中将批量吞吐量提高16%至18%。热启动开销低于一次循环的5%，使初始化成为无需改变停止规则即可减少重复计算的可行手段。这些结果针对循环深度模型，不能据此推断普通固定深度Transformer具有相同收益。</span>
+        <span class="en">This work introduces silicon reconfigurable nonlinear-processing units for in-materia neural-network acceleration, coupled to a PyTorch-based hardware-aware software distiller. It addresses how computation performed by physical systems can be integrated into a programmable architecture for static and temporal data. The supplied abstract stops before the evaluation, so it does not establish array scale, numerical precision or measured energy and latency advantages.</span>
+        <span class="zh">该研究提出用于物质内部神经网络计算加速的硅可重构非线性处理单元，并配套基于PyTorch、具备硬件感知能力的软件蒸馏工具。其关注点是如何将物理系统承担的计算整合进可编程架构，以处理静态与时序数据。所提供摘要在评估部分之前截断，因此无法据此确认阵列规模、数值精度或实测能耗与时延优势。</span>
       </p>
     </article>
   </section>
   <section class="area" id="circuits">
     <h2>
-      <span class="en">Circuits &amp; Architecture</span>
-      <span class="zh">电路与架构</span>
+      <span class="en">Circuits &amp; Embedded Systems</span>
+      <span class="zh">电路与嵌入式系统</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2611.33859" target="_blank" rel="noopener">
-          <span class="en">GPS learns phase-level hardware-prefetcher policies offline</span>
-          <span class="zh">GPS离线学习程序阶段级硬件预取策略</span>
+        <a href="https://doi.org/10.21608/auej.2026.494958.2145" target="_blank" rel="noopener">
+          <span class="en">Real-time NARX battery state-of-charge estimation with hardware-in-the-loop validation</span>
+          <span class="zh">经硬件在环验证的NARX电池荷电状态实时估计</span>
         </a>
       </h3>
-      <p class="authors">Buqing Xu, Mengming Li, Qijun Zhang, et al.</p>
+      <p class="authors">Mahmoud Raafat Ebead, El Sayed F. Tantawy, A. Abdelaziz, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2611.33859" target="_blank" rel="noopener">arXiv:2611.33859</a> · 2026-11-25T06:36:41Z</p>
+      <p class="venue"><a href="https://doi.org/10.21608/auej.2026.494958.2145" target="_blank" rel="noopener">Journal of Al-Azhar University Engineering Sector</a> · 2026-11-26</p>
       <p class="summary">
-        <span class="en">GPS uses detailed profiling of program behavior and hardware-resource state to learn which composite-prefetcher policy gives the best IPC for a phase. Moving complex policy generation into offline software addresses the limited features and simple selection logic affordable in on-chip controllers. The approach could help hide off-chip memory latency while avoiding poorly coordinated prefetch engines. The supplied abstract is truncated before evaluation and gives no IPC improvement, storage overhead or generalization result.</span>
-        <span class="zh">GPS通过详细分析程序行为与硬件资源状态，学习在某个执行阶段带来最佳IPC的组合预取策略。将复杂策略生成移至离线软件，针对的是片上控制器可用特征有限、选择逻辑受资源约束的问题。这有望在掩盖片外内存时延的同时，减少多个预取引擎协调不佳的影响。所提供摘要在评估部分之前截断，未给出IPC提升、存储开销或泛化结果。</span>
+        <span class="en">A NARX model estimates lithium-ion battery state of charge from current, voltage and surface temperature, with lower reported computational complexity than the evaluated LSTM and GRU alternatives. Embedded hardware-in-the-loop tests cover charging, discharging and rest, with close agreement between simulated and real-time outputs over 1,842 logged samples. The result is relevant to lightweight embedded inference, but the supplied abstract gives no processor specification, execution latency or power measurement.</span>
+        <span class="zh">该研究利用NARX模型，根据电流、电压和表面温度估计锂离子电池荷电状态，报告的计算复杂度低于对比中的LSTM和GRU模型。嵌入式硬件在环实验覆盖充电、放电与静置工况，1,842个记录样本中的仿真输出与实时输出较为一致。这对轻量化嵌入式推理具有参考价值，但所提供摘要未给出处理器规格、执行时延或功耗测量。</span>
       </p>
     </article>
   </section>
-  <section class="area" id="eda">
+  <section class="area" id="ai-research">
     <h2>
-      <span class="en">Electronic Design Automation</span>
-      <span class="zh">电子设计自动化</span>
+      <span class="en">AI Execution &amp; Deployment</span>
+      <span class="zh">AI执行与部署</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2611.34472" target="_blank" rel="noopener">
-          <span class="en">DiversePlace keeps multiple competitive macro placements for downstream selection</span>
-          <span class="zh">DiversePlace保留多个有竞争力的宏单元布局供后续筛选</span>
+        <a href="https://arxiv.org/abs/2611.34711" target="_blank" rel="noopener">
+          <span class="en">Spec2Weights certifies generated networks in float32 arithmetic</span>
+          <span class="zh">Spec2Weights在float32运算下认证自动生成的神经网络</span>
         </a>
       </h3>
-      <p class="authors">Wenrui Zhou, Jiashun Liu, Wenji Fang, et al.</p>
+      <p class="authors">Soumik Bhattacharjee, Musa Tur Farazi, Md Nasir Uddin, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2611.34472" target="_blank" rel="noopener">arXiv:2611.34472</a> · 2026-11-25T14:39:59Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2611.34711" target="_blank" rel="noopener">arXiv:2611.34711</a> · 2026-11-25T17:05:38Z</p>
       <p class="summary">
-        <span class="en">DiversePlace trains a curriculum PPO placer to retain a compact set of meaningfully different layouts that remain competitive on half-perimeter wirelength. A quality-gated diversity reward and expanding placement horizon replace the search for a single proxy-optimal arrangement. Keeping alternatives could improve downstream selection when early wirelength estimates fail to predict final implementation quality. The candidate cuts off before benchmark results, so routed timing, congestion and final power-performance-area gains are not available.</span>
-        <span class="zh">DiversePlace以课程式PPO训练布局器，保留一组具有实质差异、且半周长线长仍有竞争力的紧凑候选布局。它通过受质量门槛约束的多样性奖励与逐步扩展的布局时程，替代只寻找单一代理指标最优布局的做法。当早期线长估计无法准确预测最终实现质量时，保留备选方案有望改善后续筛选。候选摘要在基准结果之前截断，未提供布线后时序、拥塞或最终PPA收益。</span>
+        <span class="en">Spec2Weights checks when small networks whose weights are written directly by a language model are exact under float32 arithmetic, including different summation orders. The authors certify 12 of 15 initial networks, one after a constant correction, with each certificate taking at most a minute of CPU time over its stated domain. This connects generated neural programs to numerical implementation guarantees, but the certificates are domain-bounded and do not establish equivalent behavior under quantization or other hardware arithmetic.</span>
+        <span class="zh">Spec2Weights检查由语言模型直接写出权重的小型网络，能否在float32运算及不同求和顺序下保持精确。作者对最初15个网络中的12个完成认证，其中1个需要修正常数，每项认证在其指定输入域内耗时不超过1分钟CPU时间。这将自动生成的神经程序与数值实现保证联系起来，但认证受输入域约束，并不能证明量化或其他硬件算术下具有相同行为。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2611.33973" target="_blank" rel="noopener">
-          <span class="en">Kolpona improves RTL generation with neuron edits and simulation-based selection</span>
-          <span class="zh">Kolpona通过神经元编辑与仿真筛选改进RTL生成</span>
+        <a href="https://arxiv.org/abs/2611.34864" target="_blank" rel="noopener">
+          <span class="en">RePace retimes demonstrations to produce faster robot policies</span>
+          <span class="zh">RePace通过重定时示范数据提升机器人策略执行速度</span>
         </a>
       </h3>
-      <p class="authors">Musa Tur Farazi, Md Nasir Uddin, Soumik Bhattacharjee, et al.</p>
+      <p class="authors">Insup Lee, Hojin Jeon, Sunguk Shin, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2611.33973" target="_blank" rel="noopener">arXiv:2611.33973</a> · 2026-11-25T08:34:49Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2611.34864" target="_blank" rel="noopener">arXiv:2611.34864</a> · 2026-11-25T18:30:43Z</p>
       <p class="summary">
-        <span class="en">Kolpona edits individual neurons in closed form without gradient training, retaining edits only when testbenches on fresh tasks favor them, then uses tool-assisted candidate generation and simulation-based selection. On Qwen3.5-4B, editing 16 neurons raises standalone VerilogEval v2 pass@1 from 31.7% to 55.4%, while the full framework reaches 77.6%. On Qwen3.8-27B, the full system reports 94.9% on VerilogEval v2 and 92.0% on RTLLM v2.1 using one 32 GB GPU. These are benchmark functional-correctness results; the abstract does not establish production verification coverage or synthesized PPA quality.</span>
-        <span class="zh">Kolpona无需梯度训练，而是以闭式方法编辑单个神经元，仅在新任务的testbench验证支持时保留修改，再结合工具辅助候选生成与仿真筛选。在Qwen3.5-4B上，编辑16个神经元使模型单独运行时的VerilogEval v2 pass@1从31.7%提高至55.4%，完整框架达到77.6%。在Qwen3.8-27B上，完整系统使用单张32 GB GPU，在VerilogEval v2与RTLLM v2.1上分别报告94.9%与92.0%。这些属于基准任务的功能正确性结果，摘要未证明其具备生产验证覆盖率或综合后PPA质量。</span>
+        <span class="en">RePace uses offline language-model reasoning to select speedup profiles for robot demonstrations before fine-tuning a vision-language-action policy. This moves speed selection into data preparation and avoids adding a speed-selection module at deployment while accounting for segments requiring precise alignment. The abstract reports improved task-execution efficiency on LIBERO but truncates before complete results; faster robot motion should not be confused with lower inference latency or reduced accelerator power.</span>
+        <span class="zh">RePace在微调视觉—语言—动作策略之前，利用离线语言模型推理，为机器人示范选择加速曲线。这将速度选择移至数据准备阶段，部署时无需增加速度选择模块，同时兼顾需要精确对齐的动作片段。摘要报告了LIBERO上的任务执行效率提升，但完整结果被截断；机器人动作更快并不等同于推理时延更低或加速器功耗更小。</span>
       </p>
     </article>
-  </section>
-  <section class="area" id="quantum">
-    <h2>
-      <span class="en">Quantum Computing</span>
-      <span class="zh">量子计算</span>
-    </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2611.34481" target="_blank" rel="noopener">
-          <span class="en">Parallel GPU decoding keeps pace with microsecond quantum syndrome rounds</span>
-          <span class="zh">并行GPU解码跟上微秒级量子综合征轮次</span>
+        <a href="https://arxiv.org/abs/2611.34935" target="_blank" rel="noopener">
+          <span class="en">Generated helper images often reduce visual-reasoning accuracy</span>
+          <span class="zh">额外生成辅助图像往往降低视觉推理准确率</span>
         </a>
       </h3>
-      <p class="authors">Aditya Sodhani, Keshab K. Parhi</p>
+      <p class="authors">Xueyang Yu, Yifan Jing, Taiming Lu, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2611.34481" target="_blank" rel="noopener">arXiv:2611.34481</a> · 2026-11-25T14:43:40Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2611.34935" target="_blank" rel="noopener">arXiv:2611.34935</a> · 2026-11-25T18:59:31Z</p>
       <p class="summary">
-        <span class="en">A parallel-window GPU decoder combines reusable fault patterns, compact shared-memory state and persistent workers for bivariate bicycle quantum codes under circuit-level noise. On an RTX 5090, it sustains one syndrome round per microsecond across four evaluated codes up to [[144,12,12]], with median commit delays of 63–144 microseconds and 120 times the throughput of sequential sliding-window decoding. For [[144,12,12]] at p=0.002, it reports 7.58×10⁻⁶ failures per round, 36% below the cited BP-SF result. Sustained throughput and decision delay are distinct metrics, and the study evaluates a classical decoder rather than demonstrating a complete quantum processor.</span>
-        <span class="zh">该并行窗口GPU解码器结合可复用故障模式、紧凑共享内存状态与持久化工作单元，处理电路级噪声下的二元自行车量子码。在RTX 5090上，它对4种受测码、最大至[[144,12,12]]，维持每微秒一轮综合征的处理速率，中位提交延迟为63至144微秒，吞吐量达到顺序滑动窗口解码的120倍。对于p=0.002的[[144,12,12]]码，作者报告每轮失败率为7.58×10⁻⁶，比所引用BP-SF结果低36%。持续吞吐量与决策延迟是不同指标，该研究评估的是经典解码器，并非完整量子处理器演示。</span>
+        <span class="en">Across 13 vision-language-model and image-generator pairings, adding a generated helper image lowers mean accuracy by 3.7 percentage points, with declines on nine of ten tasks. On VSTAR, adding an image to the same planning hint reduces accuracy by 10.47 points, while repeated editing produces mixed outcomes. For inference-system design, the study questions whether an extra generation stage earns its computational cost, although it provides accuracy results rather than measured latency or energy savings.</span>
+        <span class="zh">在13组视觉语言模型与图像生成器组合中，额外加入生成的辅助图像使平均准确率下降3.7个百分点，并在10项任务中的9项出现退步。在VSTAR上，向相同规划提示加入图像使准确率下降10.47个百分点，反复编辑的效果则因任务而异。对推理系统设计而言，该研究提示应审视额外生成阶段是否值得其计算开销，但它提供的是准确率结果，而非实测时延或节能数据。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2611.34801" target="_blank" rel="noopener">
+          <span class="en">Guidance as Variance Matching</span>
+          <span class="zh">将扩散模型引导理解为方差匹配</span>
+        </a>
+      </h3>
+      <p class="authors">Ali Backour, Artem Lukoianov, Frank Permenter, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2611.34801" target="_blank" rel="noopener">arXiv:2611.34801</a> · 2026-11-25T17:53:37Z</p>
+      <p class="summary">
+        <span class="en">Variance-matched guidance chooses a diffusion guidance scale with a closed-form rule that matches prediction variance to data variance. Without tuning, it recovers manually selected scales for 11 models across several generation modalities and produces a noise-dependent schedule preferred to handcrafted alternatives on SD 3.5 Medium. The deployment relevance is reduced manual scale selection; the supplied abstract does not show fewer denoising steps, lower memory use or a hardware speedup.</span>
+        <span class="zh">方差匹配引导通过闭式规则选择扩散模型引导强度，使预测方差与数据方差匹配。它无需调参，即可复现横跨多种生成模态的11个模型所采用的人工引导强度，并生成随噪声变化的调度方案，在SD 3.5 Medium上获得相较手工方案更高的用户偏好。其部署价值在于减少人工选择引导强度的工作；所提供摘要并未证明去噪步数减少、内存占用降低或硬件加速。</span>
       </p>
     </article>
   </section>
@@ -540,8 +468,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-11-29 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-11-29 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-11-30 01:13 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-11-30 01:13 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 

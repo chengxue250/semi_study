@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-11-29">
+<meta name="generator" content="semi-news-daily">
+<title>Chip Expansion Meets Memory and Policy Friction — Semi News 2026-11-29</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Sunday, November 29, 2026</span>
+      <span class="zh">2026年11月29日 星期日</span>
+    </div>
+    <h1>
+      <span class="en">Chip Expansion Meets Memory and Policy Friction</span>
+      <span class="zh">芯片扩张面临存储供需与政策摩擦</span>
+    </h1>
+    <p class="dek">
+      <span class="en">TSMC&#x27;s U.S. expansion and a longer 2nm cycle frame the manufacturing outlook, while memory forecasts point to both eventual price relief and rising custom-chip demand. Reports of Blackwell systems in China and Dutch opposition to the MATCH Act keep export-control enforcement in focus.</span>
+      <span class="zh">台积电在美国的扩张与更长的2nm周期构成制造端主线，存储预测则同时指向未来价格缓解与定制芯片需求增长。有关Blackwell系统进入中国及荷兰反对MATCH Act的报道，使出口管制执行问题持续受到关注。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/intel-razor-lake-s-could-pack-a-12-p-core-only-chip-with-120-mb-of-bllc/" target="_blank" rel="noopener">
+          <span class="en">Intel Razor Lake-S leak points to 12 P-cores and 120 MB of bLLC</span>
+          <span class="zh">Intel Razor Lake-S爆料指向12个P核与120 MB bLLC</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 14h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 14小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">A leaker cited by Wccftech claims Intel is preparing a Razor Lake-S variant with 12 P-cores, no E-cores and 120 MB of Big Last Level Cache, alongside a 28-core variant with 144 MB. The configurations would extend bLLC beyond Nova Lake-S and give desktop buyers a different balance of core count and cache capacity. These remain reported configurations rather than an announced product specification or measured performance result.</span>
+        <span class="zh">Wccftech援引爆料称，Intel正在准备一种Razor Lake-S型号，配备12个P核、不含E核，并搭载120 MB Big Last Level Cache，另有28核、144 MB缓存的型号。这些配置意味着bLLC可能延续至Nova Lake-S之后，为桌面平台提供不同的核心数量与缓存容量组合。目前信息仍属于爆料，并非正式产品规格或实测性能结果。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxObkhDMWNla21sdDk4cHB4QnR4MUY3NHhPRUJzaFBxLWswOUdHbnFOX2lSWGZjaFdGeWxoWkw1LUtGeHIyV0pzT2FJeEVWTmpYOC1TeldLOVB6Q3pzeDVKcmxteF9FdGI3d3EyX1Y3VUFWQy1UcU43WGtLb1MyN0JRRnRpU3J4aGp3N3Fwb0tmNC16VEhkNGhBRXQ3eTc5SmtCRkppUGJvMzdRMFItR0VnWWVNcjZncE51VHlWZtIBwgFBVV95cUxOWE5MVGYtUS02Qmg5U0lvaExPV3E2Z1lpOWh0cDlPUDRxQ0c2MGlqSDlGY0p0N0c0eXNScXlLVXNHd05JOFgzenY1ZHZ1bm81bnhWdDA2ZUcyT250RzAwd045S3lUaHhQTGZYR2NGZURMbjNQMkc5THNIVkZHSDVSenBHbFV0UHBPaWp1N09pcnVBVmV4cnlpNHR2NnRMcmFaSlFHTmVGbmpzbFYyTEZnWGg4UGN5NUdpSFF1cHp3M3Rldw?oc=5" target="_blank" rel="noopener">
+          <span class="en">Trump is expected to attend TSMC Arizona expansion groundbreaking</span>
+          <span class="zh">特朗普预计出席台积电亚利桑那扩建项目动工仪式</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Fox Business</span> · 9h ago</span>
+        <span class="zh"><span class="source">Fox Business</span> · 9小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Fox Business reports that Trump is expected to attend the groundbreaking for TSMC&#x27;s Arizona expansion, which is projected to support 21,000 jobs. The planned ceremony puts U.S. semiconductor manufacturing expansion back in the policy spotlight. The employment projection does not specify wafer capacity, and the candidate item gives no production-start date.</span>
+        <span class="zh">据Fox Business报道，特朗普预计出席台积电亚利桑那扩建项目的动工仪式，该项目预计支持21,000个就业岗位。此次拟举行的仪式使美国半导体制造扩张再次成为政策关注点。就业预测并不代表晶圆产能，候选条目也未提供投产日期。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPMXBoUFhVbXNLRGhOc01LQm5OUmFpbFA3d2Nwem95dDg3aUctbHJxeWItVUwxRG8zellwSUdiZkxiNGxHSWtJOGNOZ0ZwU2dsUzJmT3l3Q01OV0MteC1TRnVKb19lVTVjQjhVUDdrYXhIeXhvd3NXZmsyQkxVdVI2eUx2UjdXRmVlWGlVSUpSTEhsNXF0QTF3bg?oc=5" target="_blank" rel="noopener">
+          <span class="en">TSMC roadmap points to a longer 2nm cycle before A14</span>
+          <span class="zh">台积电路线图指向在A14之前延长2nm周期</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">TechSpot</span> · 8h ago</span>
+        <span class="zh"><span class="source">TechSpot</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TechSpot reports that TSMC&#x27;s roadmap has most chipmakers remaining on 2nm longer before moving directly to A14. A longer 2nm cycle would make the economics and performance of that family more consequential for customers planning successive chip generations. The supplied item does not identify individual customer commitments or quantify the cost of a transition.</span>
+        <span class="zh">据TechSpot报道，台积电路线图显示，多数芯片厂商将更长时间停留在2nm，随后直接转向A14。对规划多代产品的客户而言，更长的2nm周期意味着这一制程系列的成本与性能表现更加关键。所提供条目未列出具体客户承诺，也未量化制程迁移成本。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxPNFZSMlBaZDZQcU0xcFhnSlE5c0VzZFl1SDc0ZmRFM0dMdUhINDE2R09BUmV5QXl4cjFMclY4c0tZRUVwc2dUUzhhWncwTEFBVU5nYk1WbTlrZGpqV1RzTG1wcmozbmRuYllMSzNLUGp5LVY0ckZJWWVzcXB2emxOR1ZLUDdJRFBCN01NbzY1Y091Ry1zMUFJZlJnOUF1T0dPWHZzOFZiZU8xTUVRWDNDcnBCd2oyUQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">California DREAMS and Northwest Hub link microelectronics prototyping efforts</span>
+          <span class="zh">California DREAMS与Northwest Hub联合推进微电子原型开发</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Bioengineer.org</span> · 6h ago</span>
+        <span class="zh"><span class="source">Bioengineer.org</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">California DREAMS and Northwest Hub are joining efforts to expand the microelectronics prototyping ecosystem, Bioengineer.org reports. Connecting regional prototyping capabilities could give chip developers a broader path from design to experimental hardware. The candidate provides no funding amount, equipment list or fabrication-throughput commitment.</span>
+        <span class="zh">据Bioengineer.org报道，California DREAMS与Northwest Hub将联合扩展微电子原型开发生态。连接不同地区的原型开发能力，有望为芯片开发者提供更广的设计到实验硬件转化路径。候选条目未提供资金额度、设备清单或试制吞吐量承诺。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory</span>
+      <span class="zh">存储</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.tomshardware.com/pc-components/dram/memory-shortage-could-ease-years-earlier-than-ram-makers-claim-trendforce-says-ram-pricing-will-stabilize-in-2027-and-drop-in-2028" target="_blank" rel="noopener">
+          <span class="en">TrendForce sees RAM prices stabilizing in 2027 and falling in 2028</span>
+          <span class="zh">TrendForce预计RAM价格2027年趋稳、2028年回落</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 7h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TrendForce expects RAM pricing to stabilize in 2027 and decline in 2028, according to Tom&#x27;s Hardware. That forecast puts potential relief earlier than the longer shortage timelines attributed to memory makers in the report. It matters for PC component budgets and purchasing plans, but remains a forecast rather than evidence that current supply has already loosened.</span>
+        <span class="zh">据Tom&#x27;s Hardware报道，TrendForce预计RAM价格将在2027年趋稳，并于2028年回落。这意味着潜在缓解时间早于报道中存储厂商所描述的更长期短缺预期。该判断影响PC零部件预算与采购规划，但仍是预测，并不表明当前供应已经宽松。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMijgJBVV95cUxQVC1iZWxYbTdBVWoyQ1Q1eEY3Qk95QzluMURqT01fLVhjX2YzNlpiTF9rc195Vk0zcENhTko1dlZ1QVJsbEZHemlzTnExcmp2QnZBQjFiNGg4V3J3S2RoRG9pWURQSV9WTlljODJ3RUNmWVBXSDhjdFlBMFEya2dxamNoczR6eDUxbXM3OGF6aXplSW1PZUliZTlIaUxvSks3TWt1QjZmM2FQU19ZcHowU1lxRi16Y0pScGg3bFQ5b2p5b2JORVdtYmplLUlpalhJN1Y2NlpBOVZkRGxCWG5hOFllaXN6R3BwVy1lUUVLa3lmQVpadDljRmFWYXRmLUF6R0wxbkVwT2FUcklMVlE?oc=5" target="_blank" rel="noopener">
+          <span class="en">HSBC forecast puts Google TPUs at 42% of HBM demand by 2028</span>
+          <span class="zh">汇丰预测Google TPU到2028年可能占HBM需求的42%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">FourWeekMBA</span> · 7h ago</span>
+        <span class="zh"><span class="source">FourWeekMBA</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">FourWeekMBA cites an HSBC forecast that Google&#x27;s TPUs could account for 42% of HBM demand by 2028. If realized, that share would make custom accelerators a central factor in memory suppliers&#x27; customer mix and capacity planning. The candidate does not provide the forecast&#x27;s demand definition or shipment assumptions, so the percentage should be read as an attributed scenario.</span>
+        <span class="zh">FourWeekMBA援引汇丰预测称，Google TPU到2028年可能占HBM需求的42%。若这一预测实现，定制加速器将成为存储供应商客户结构与产能规划中的核心变量。候选条目未说明需求统计口径或出货假设，因此这一比例应视为有明确归因的预测情景。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Geopolitics</span>
+      <span class="zh">政策与地缘政治</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/banned-nvidia-blackwell-ai-racks-surface-in-china-data-center-tied-to-usd14m-loan-and-alleged-spy-alice-huang" target="_blank" rel="noopener">
+          <span class="en">Report places restricted Blackwell systems in a Chinese data center</span>
+          <span class="zh">报道指受管制Blackwell系统出现在中国数据中心</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 9h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 9小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Tom&#x27;s Hardware reports that Nvidia Blackwell AI chips were installed in a Chinese data center despite export restrictions, linking the facility to a $14 million loan and Alice Huang, whom it describes as a suspected spy. The report raises questions about how controlled systems reach end users and how their destinations are checked. The supplied excerpt does not establish the transfer route or a legal finding concerning the named individual.</span>
+        <span class="zh">Tom&#x27;s Hardware报道称，尽管受到出口限制，Nvidia Blackwell AI芯片仍被安装在中国一家数据中心，并将该设施与一笔1,400万美元贷款及被其称为涉嫌间谍活动的Alice Huang联系起来。报道使受管制系统如何到达最终用户、其流向如何核查成为关注点。所提供摘录未明确设备转运路径，也未提供有关该人士的司法认定。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxObFVrdTdYUzFad2FaMFJDWEJwY3dtQ0VVN1l2NEN5OWJsLVpkTncycHhtZzNaa1J1WHBvSGRpZGM2VVIwUEhuTS0zVEZEaG8zR3hWc1JHNEdBRk8yMUFXMkRKLVYyU1A3bXVxQnQ5MWpCNTNVb004MUM1cXZOcnpLNlR6UWQyelQ3djNEQ2dfdlZhUVRzS1haVXlqckFDcks2WXVTZ2FKeFZwSWdfSFNETFB3dDR0TWY2TXVmLUpDWlNodS1OYkw2S0xlS2JzM0U?oc=5" target="_blank" rel="noopener">
+          <span class="en">Dutch ministers reportedly seek to block the MATCH Act</span>
+          <span class="zh">荷兰部长据报寻求阻止MATCH Act推进</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">ad-hoc-news.de</span> · 5h ago</span>
+        <span class="zh"><span class="source">ad-hoc-news.de</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Dutch ministers are seeking to block the MATCH Act as ASML shares recover, ad-hoc-news.de reports. The reported opposition makes cross-border policy coordination a further source of uncertainty for semiconductor equipment planning. The headline does not establish a legislative outcome or a change in ASML&#x27;s existing export permissions.</span>
+        <span class="zh">据ad-hoc-news.de报道，荷兰部长正寻求阻止MATCH Act推进，同时ASML股价回升。这一反对动向使跨国政策协调进一步成为半导体设备规划中的不确定因素。该标题并未表明立法已有定论，也未表明ASML现有出口许可发生变化。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBka3dGYWJZeHpsdFlCUHZxM3NPZm9kNzJkM3lsbENLOHU2WUhEb2hobDVfTWxOUGZpRG93b3I0S0VzVUhCTl96QUQ2dnowM3hjZmh3VlF4UmFhU1YyTDZSckRENFExT0g1QUtxUTZNQjdIU2hiWkE5bGhMM1U?oc=5" target="_blank" rel="noopener">
+          <span class="en">South Korea and Japan expand semiconductor and AI cooperation</span>
+          <span class="zh">韩国与日本扩大半导体及AI合作</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Digital Watch Observatory</span> · 10h ago</span>
+        <span class="zh"><span class="source">Digital Watch Observatory</span> · 10小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">South Korea and Japan are expanding ties in semiconductors and AI, Digital Watch Observatory reports. Cooperation between the two countries could affect how companies coordinate technology development and supply-chain relationships. The candidate provides no named commercial contract, investment amount or implementation schedule.</span>
+        <span class="zh">据Digital Watch Observatory报道，韩国与日本正在扩大半导体及AI领域的合作。两国合作可能影响企业协调技术开发与供应链关系的方式。候选条目未提供具体商业合同、投资金额或实施时间表。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">Challengers &amp; New Silicon</span>
+      <span class="zh">新势力与新硅</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.servethehome.com/nextsilicon-arbel-risc-v-cpu-shown-at-sc26/" target="_blank" rel="noopener">
+          <span class="en">NextSilicon shows Arbel data-center RISC-V test chip at SC26</span>
+          <span class="zh">NextSilicon在SC26展示Arbel数据中心RISC-V测试芯片</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">ServeTheHome</span> · 4h ago</span>
+        <span class="zh"><span class="source">ServeTheHome</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">ServeTheHome saw NextSilicon&#x27;s Arbel test chip at SC26, describing it as a data-center RISC-V CPU spun out of the company&#x27;s dataflow accelerator platform. The chip gives the accelerator developer a CPU architecture to examine alongside its existing compute approach. The supplied report confirms a test-chip showing, without providing production availability or competitive benchmark results.</span>
+        <span class="zh">ServeTheHome在SC26看到NextSilicon的Arbel测试芯片，并将其描述为从公司数据流加速器平台衍生的数据中心RISC-V CPU。这使这家加速器开发商在既有计算方案之外，又有了一种可考察的CPU架构。所提供报道确认了测试芯片展示，但未给出量产供应时间或竞品对比基准结果。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-11-29 01:14 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-11-29 01:14 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
