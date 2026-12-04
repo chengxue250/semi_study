@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-03">
+<meta name="edition-date" content="2026-12-04">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Efficiency Depends on Memory, Devices and Verification — Semi Research 2026-12-03</title>
+<title>Useful Compute Depends on Coordination and Control — Semi Research 2026-12-04</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,191 +319,170 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Thursday, December 3, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月3日 星期四</span>
+      <span class="en">Research digest · Friday, December 4, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月4日 星期五</span>
     </div>
     <h1>
-      <span class="en">Efficiency Depends on Memory, Devices and Verification</span>
-      <span class="zh">效率取决于存储、器件与验证</span>
+      <span class="en">Useful Compute Depends on Coordination and Control</span>
+      <span class="zh">有效算力取决于协同与控制</span>
     </h1>
     <p class="dek">
-      <span class="en">New work tackles memory lifetime, KV-cache traffic and verification constraints alongside experimental ferroelectric, magnetic and CMOS–NEM devices. The reading queue spans edge accelerators and quantum-control interconnects, separating measured device behavior from prototype demonstrations and simulated system gains.</span>
-      <span class="zh">新研究从数据驻留时间、KV-cache流量与验证约束入手，并探索铁电、磁性及CMOS–NEM器件的实验进展。本期阅读清单涵盖边缘加速器与量子控制互连，明确区分器件实测、原型演示及系统仿真收益。</span>
+      <span class="en">This reading queue examines GPU communication, shared inference latency and analog drift alongside large-scale scientific computing, ultrafast metrology and quantum refrigeration. The papers distinguish demonstrated system or measurement results from proposed mechanisms and simulation studies.</span>
+      <span class="zh">本期研究关注GPU通信、共享推理时延和模拟电路漂移，并涵盖大规模科学计算、超快测量与量子制冷。摘要区分已演示的系统或测量结果、提出的方法机制以及仿真研究。</span>
     </p>
     <div class="window">
-      <span class="en">Look-back window: 7 days · 9 paper(s)</span>
-      <span class="zh">回溯窗口: 7天 · 9篇</span>
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
     </div>
   </header>
 
     <section class="area" id="devices">
     <h2>
-      <span class="en">Devices &amp; Materials</span>
-      <span class="zh">器件与材料</span>
+      <span class="en">Devices &amp; Materials Metrology</span>
+      <span class="zh">器件与材料测量</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.02180" target="_blank" rel="noopener">
-          <span class="en">Elliptical magnetic tunnel junctions generate entropy without external fields</span>
-          <span class="zh">椭圆形磁隧道结无需外磁场即可生成熵</span>
+        <a href="https://arxiv.org/abs/2612.04115" target="_blank" rel="noopener">
+          <span class="en">Momentum-resolved Volkov sidebands characterize 5.5 fs EUV pulses in situ</span>
+          <span class="zh">动量分辨Volkov边带实现5.5 fs极紫外脉冲原位表征</span>
         </a>
       </h3>
-      <p class="authors">Jordan Athas, Eleonora Raimondo, Christian Duffee, et al.</p>
+      <p class="authors">Takuya Okamoto, Ryo Yoshioka, Kohei Nagai, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.02180" target="_blank" rel="noopener">arXiv:2612.02180</a> · 2026-12-01T16:35:58Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04115" target="_blank" rel="noopener">arXiv:2612.04115</a> · 2026-12-02T16:28:10Z</p>
       <p class="summary">
-        <span class="en">The researchers use an 80 × 40 nm elliptical shape to provide in-plane anisotropy in voltage-controlled magnetic tunnel junctions, replacing external magnetic bias in an entropy source. Simulations show faster symmetric stochastic switching at lower voltage than circular devices, while experiments on 20 same-wafer device pairs report lower bitstream bias for the ellipses. Removing external bias addresses an integration obstacle for on-chip random-number generation, although the supplied abstract truncates the detailed experimental operating conditions.</span>
-        <span class="zh">研究者将电压控制磁隧道结制成80 × 40 nm椭圆形，利用面内形状各向异性取代熵源所需的外加磁偏置。仿真显示，相比圆形器件，椭圆结构能以更低电压更快达到对称随机翻转；同片制造的20对器件实验也显示，椭圆器件的比特流偏置更低。去除外加磁偏置有助于解决片上随机数发生器的集成障碍，但所提供摘要在详细实验工作条件之前截断。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.01805" target="_blank" rel="noopener">
-          <span class="en">LiNbO3 films retain strong polarization at 12 nm but weaken sharply at 8 nm</span>
-          <span class="zh">LiNbO3薄膜在12 nm仍保持较强极化，降至8 nm后显著减弱</span>
-        </a>
-      </h3>
-      <p class="authors">Shengbo Song, Yuchen Zhang, Xudong Tong, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.01805" target="_blank" rel="noopener">arXiv:2612.01805</a> · 2026-12-01T13:38:06Z</p>
-      <p class="summary">
-        <span class="en">Measurements and Landau–Devonshire calculations examine 8–70 nm lithium-niobate films on low-resistivity silicon. At 12 nm, both congruent and 5 mol% MgO-doped films retain remanent polarization above 30 μC/cm² and good retention and endurance after 400 million switching cycles. Polarization falls to about 10 μC/cm² at 8 nm, with no switching below that thickness in the studied structures. The results identify a practical scaling constraint for ultrathin ferroelectric devices on this substrate stack.</span>
-        <span class="zh">研究结合测量与Landau–Devonshire理论计算，考察低电阻率硅衬底上厚度为8–70 nm的铌酸锂薄膜。在12 nm厚度下，同成分薄膜与5 mol% MgO掺杂薄膜的剩余极化均超过30 μC/cm²，并在4亿次极化翻转后保持良好的保持特性与耐久性。厚度降至8 nm时，剩余极化降至约10 μC/cm²，所研究结构在更薄时不再出现极化翻转。这些结果揭示了该衬底堆叠上超薄铁电器件的实际缩放约束。</span>
+        <span class="en">The authors isolate momentum-resolved Volkov sidebands in time- and angle-resolved photoemission to reconstruct the temporal intensity and spectral phase of 42 eV EUV probe pulses. Their measurements retrieve a 5.5 fs pulse duration and 4.8 fs² group-delay dispersion, using a 7.4 fs near-infrared temporal gate. Separating these signals from intrinsic carrier dynamics provides a practical calibration route for few-femtosecond materials measurements; this is spectroscopy metrology rather than a lithography throughput result.</span>
+        <span class="zh">作者在时间与角度分辨光电子能谱中分离动量分辨Volkov边带，重建42 eV极紫外探测脉冲的时间强度与光谱相位。测量采用7.4 fs近红外脉冲作为时间门，得到5.5 fs的极紫外脉宽及4.8 fs²的群延迟色散。将这些信号与样品本征载流子动力学分离，为数飞秒材料测量提供了实用校准路径；该成果属于光谱测量，并非光刻吞吐量结果。</span>
       </p>
     </article>
   </section>
   <section class="area" id="circuits">
     <h2>
-      <span class="en">Circuits &amp; Architecture</span>
-      <span class="zh">电路与架构</span>
+      <span class="en">Circuits &amp; Analog Computing</span>
+      <span class="zh">电路与模拟计算</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.01452" target="_blank" rel="noopener">
-          <span class="en">A delta-encoded Ising engine improves MIMO detection through sequential commits</span>
-          <span class="zh">增量编码Ising引擎通过顺序提交改善MIMO检测</span>
+        <a href="https://arxiv.org/abs/2612.03929" target="_blank" rel="noopener">
+          <span class="en">Microwave analog beamforming exploits redundant settings to tolerate component drift</span>
+          <span class="zh">微波模拟波束成形利用冗余配置提高元件漂移容忍度</span>
         </a>
       </h3>
-      <p class="authors">Seungki Hong, Taekwang Jang</p>
+      <p class="authors">Yuchen Zhang, Bruno Clerckx, Tareq Y. Al-Naffouri</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.01452" target="_blank" rel="noopener">arXiv:2612.01452</a> · 2026-12-01T10:07:57Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.03929" target="_blank" rel="noopener">arXiv:2612.03929</a> · 2026-12-02T14:38:38Z</p>
       <p class="summary">
-        <span class="en">This Ising engine shares a Gram matrix across spin copies, tests flips in parallel and commits one flip per cycle to avoid unstable simultaneous updates. Its Arpeggio policy re-tests later spins after each committed flip. At 16 and 64 users, Arpeggio delivers lower error rates than default Chord while taking 16% and 28% less time, respectively, in equal-clock post-layout estimates. The comparison supports the scheduling approach for MIMO detection but is not a measured-silicon result.</span>
-        <span class="zh">该Ising引擎在多个自旋副本间共享Gram矩阵，并行测试翻转、每周期仅提交一次翻转，以避免同时更新引发不稳定。其Arpeggio策略在每次提交翻转后重新测试后续自旋。在16和64用户场景下，等时钟频率的版图后估算显示，Arpeggio的误码率低于默认Chord策略，耗时分别减少16%和28%。比较结果支持这种面向MIMO检测的调度方法，但不属于芯片实测。</span>
+        <span class="en">This work derives how component drift perturbs a microwave linear analog computer&#x27;s beamformer and searches for more robust settings without adding hardware. It exploits the fact that multiple component configurations can implement the same beamformer while having different sensitivities to temperature, aging and fabrication variation. The approach targets a practical reliability barrier for analog computation, although the supplied abstract does not report a measured hardware robustness improvement.</span>
+        <span class="zh">这项研究推导元件漂移对微波线性模拟计算机波束成形器的影响，并在不增加硬件的情况下搜索更稳健的配置。其依据是，多种元件配置可以实现同一波束成形器，但对温度、老化和制造偏差的敏感度不同。该方法针对模拟计算的一项实际可靠性障碍，不过所提供摘要未报告硬件实测的稳健性提升幅度。</span>
       </p>
     </article>
   </section>
   <section class="area" id="accelerators">
     <h2>
-      <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
-      <span class="zh">AI加速器与存算一体</span>
+      <span class="en">Accelerators &amp; Large-Scale Computing</span>
+      <span class="zh">加速器与大规模计算</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://doi.org/10.1109/LED.2026.3737748" target="_blank" rel="noopener">
-          <span class="en">Function-separated CMOS–NEM bitcells cut write current and improve endurance</span>
-          <span class="zh">读写功能分离的CMOS–NEM存储单元降低写电流并改善耐久性</span>
+        <a href="https://arxiv.org/abs/2612.04351" target="_blank" rel="noopener">
+          <span class="en">PHEASANT scales galaxy simulations across Intel, AMD and Nvidia GPUs</span>
+          <span class="zh">PHEASANT在Intel、AMD与Nvidia GPU上扩展星系模拟</span>
         </a>
       </h3>
-      <p class="authors">J. Lee, Seong Jin Kim, J. Woo, et al.</p>
+      <p class="authors">Keiya Hirashima, Naoto Harada, Takayuki R. Saitoh, et al.</p>
       
-      <p class="venue"><a href="https://doi.org/10.1109/LED.2026.3737748" target="_blank" rel="noopener">IEEE Electron Device Letters</a> · 2026-12-01</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04351" target="_blank" rel="noopener">arXiv:2612.04351</a> · 2026-12-02T18:59:18Z</p>
       <p class="summary">
-        <span class="en">A 1T–1N–1T compute-in-memory bitcell separates read and write transistors around a nanoelectromechanical memory switch. Against the conventional 2T–1N configuration, the authors report up to approximately 98% lower write current and corresponding power by eliminating excess write bias, while mitigating hot-switching degradation. They experimentally operate a monolithically 3D-integrated NEM switch with CMOS access transistors under both read and write conditions. This is a device-integration result rather than a demonstrated system-level inference efficiency gain.</span>
-        <span class="zh">该1T–1N–1T存算一体单元将纳机电存储开关两侧的读取与写入晶体管分离。相比传统2T–1N结构，作者报告通过消除写入时的过度偏置，写电流及相应功耗最多降低约98%，同时减轻热切换退化。实验实现了单片三维集成NEM开关与CMOS访问晶体管在读取、写入两种条件下的协同工作。这是器件集成层面的结果，尚不等同于系统级推理能效提升的验证。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.01391" target="_blank" rel="noopener">
-          <span class="en">EchoChat targets always-on keyword spotting with a compact audio SoC</span>
-          <span class="zh">EchoChat以紧凑音频SoC面向常开关键词识别</span>
-        </a>
-      </h3>
-      <p class="authors">Huihong Liang, Longtao Huang, Zhiyi Zeng, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.01391" target="_blank" rel="noopener">arXiv:2612.01391</a> · 2026-12-01T09:37:46Z</p>
-      <p class="summary">
-        <span class="en">EchoChat combines a lightweight keyword-spotting model with an accelerator using pipelining, sparsity, approximation and diagonal computation. In 40 nm CMOS post-layout simulations, the accelerator reaches 2.98 ms latency at 28.33 μW and occupies 0.28 mm²; the complete SoC footprint is 1.34 mm². The authors also demonstrate an FPGA prototype, connecting model simplification to a working implementation path for always-on audio. The quoted CMOS power and area are simulated rather than measured from fabricated silicon.</span>
-        <span class="zh">EchoChat将轻量关键词识别模型与专用加速器结合，采用流水线、稀疏性、近似计算和对角计算。在40 nm CMOS版图后仿真中，加速器时延为2.98 ms，功耗28.33 μW，面积0.28 mm²；完整SoC面积为1.34 mm²。作者还演示了FPGA原型，将模型简化与常开音频的实际实现路径连接起来。上述CMOS功耗与面积来自仿真，并非流片后的芯片实测。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2611.40538" target="_blank" rel="noopener">
-          <span class="en">Let2Gain maps LLM inference onto gain-cell caches in 2.5D accelerators</span>
-          <span class="zh">Let2Gain将LLM推理映射至采用增益单元缓存的2.5D加速器</span>
-        </a>
-      </h3>
-      <p class="authors">Arkapravo Ghosh, XinXin Wang, Shuhan Liu, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2611.40538" target="_blank" rel="noopener">arXiv:2611.40538</a> · 2026-11-30T06:18:44Z</p>
-      <p class="summary">
-        <span class="en">Let2Gain evaluates replacing the SRAM cache hierarchy in 2.5D LLM accelerators with denser, lower-leakage two-transistor gain-cell memory. Its mapper and scheduler account for data lifetimes, limited read bandwidth and temperature-dependent retention through thermal simulation. For moderately sized caches, nearly all data tiles stay within retention limits and refresh contributes less than 1% energy overhead, although occasional throughput loss is accepted. The study frames gain-cell adoption as a workload-mapping tradeoff rather than a drop-in cache substitution.</span>
-        <span class="zh">Let2Gain评估以密度更高、漏电更低的双晶体管增益单元存储器，替代2.5D LLM加速器的SRAM缓存层级。其映射器与调度器结合热仿真，考虑数据驻留时间、受限的读取带宽及随温度变化的保持时间。在中等容量缓存中，几乎所有数据块都能在保持时间内完成使用，刷新能耗开销低于1%，但需接受部分情况下的吞吐量损失。研究表明，采用增益单元需要针对工作负载权衡映射，而非直接替换缓存。</span>
+        <span class="en">PHEASANT simulates up to 5.4 trillion particles and reports processing 144 billion particles per second on 60,236 Aurora GPUs, with its gravitational kernel reaching 976 PFLOP/s in FP32. The code also reaches 101 billion particles per second on 37,908 Frontier GPUs and 135 billion on 20,736 JUPITER GPUs. These runs demonstrate portability across three GPU vendors at large scale, but differing machine sizes and platforms prevent treating the figures as a controlled per-GPU comparison.</span>
+        <span class="zh">PHEASANT可模拟最多5.4万亿个粒子，作者报告其在Aurora的60,236颗GPU上每秒处理1440亿个粒子，引力计算内核的FP32性能达到976 PFLOP/s。该代码还在Frontier的37,908颗GPU上达到每秒1010亿个粒子，在JUPITER的20,736颗GPU上达到每秒1350亿个粒子。这些运行结果展示了跨三家GPU厂商的大规模可移植性，但机器规模和平台不同，不能将其直接视为受控的单GPU性能比较。</span>
       </p>
     </article>
   </section>
   <section class="area" id="ai-research">
     <h2>
-      <span class="en">AI Systems &amp; Hardware Efficiency</span>
-      <span class="zh">AI系统与硬件效率</span>
+      <span class="en">AI Systems &amp; Inference Efficiency</span>
+      <span class="zh">AI系统与推理效率</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2611.39994" target="_blank" rel="noopener">
-          <span class="en">Glimpse uses draft attention to reduce speculative-verification KV traffic</span>
-          <span class="zh">Glimpse利用草稿注意力减少推测解码验证阶段的KV流量</span>
+        <a href="https://arxiv.org/abs/2612.04363" target="_blank" rel="noopener">
+          <span class="en">Lightning Context Parallel fuses inter-GPU transfers into FlashAttention-4</span>
+          <span class="zh">Lightning Context Parallel将GPU间传输融合进FlashAttention-4</span>
         </a>
       </h3>
-      <p class="authors">Chao Fang, Xiaodong Liu, Robin Geens, et al.</p>
+      <p class="authors">Aryan V S, Guande He, Tianpei Gu, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2611.39994" target="_blank" rel="noopener">arXiv:2611.39994</a> · 2026-11-29T19:15:47Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04363" target="_blank" rel="noopener">arXiv:2612.04363</a> · 2026-12-02T18:59:56Z</p>
       <p class="summary">
-        <span class="en">Glimpse uses a draft model&#x27;s attention scores to select which prefix KV-cache chunks to load during speculative-decoding verification on mobile edge hardware. A lossy pass loads high-ranked chunks, while periodic full-attention re-verification restores the target model&#x27;s greedy output and spreads its bandwidth cost across accepted tokens. The method directly addresses the verification bottleneck left by tree-based speculation. The supplied abstract describes the mechanism but cuts off before hardware details and quantitative performance results.</span>
-        <span class="zh">Glimpse利用草稿模型的注意力分数，选择移动边缘硬件在推测解码验证阶段需要加载的前缀KV-cache块。有损阶段仅加载排名靠前的数据块，定期的全注意力重新验证则恢复目标模型的贪心解码输出，并将带宽成本分摊到已接受的多个token。该方法直接针对树状推测解码仍然存在的验证瓶颈。所提供摘要介绍了机制，但在硬件细节与量化性能结果之前截断。</span>
+        <span class="en">Lightning Context Parallel integrates context-parallel communication into a single FlashAttention-4 kernel, supporting Ulysses, K/V all-gather, pass-Q and unified schemes. A warp otherwise unused by attention copies data over NVLink while compute warps process arriving blocks, eliminating separate collectives and intermediate layout copies. The design tackles communication and compute contention in long-context workloads; the supplied abstract ends before quantitative benchmark results.</span>
+        <span class="zh">Lightning Context Parallel将上下文并行通信融合进单个FlashAttention-4内核，支持Ulysses、K/V all-gather、pass-Q及统一方案。原本未被注意力计算使用的warp通过NVLink复制数据，计算warp则处理陆续到达的数据块，从而消除独立集合通信与中间布局复制。该设计针对长上下文工作负载中的通信与计算资源争用，但所提供摘要在量化基准结果之前截断。</span>
       </p>
     </article>
-  </section>
-  <section class="area" id="eda">
-    <h2>
-      <span class="en">EDA &amp; Verification</span>
-      <span class="zh">EDA与验证</span>
-    </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.01783" target="_blank" rel="noopener">
-          <span class="en">Task-level verification gives LLM agents more room to optimize RTL</span>
-          <span class="zh">任务级验证为LLM智能体优化RTL释放更多空间</span>
+        <a href="https://arxiv.org/abs/2612.04294" target="_blank" rel="noopener">
+          <span class="en">Cadence caps request delays caused by speculative decoding in shared batches</span>
+          <span class="zh">Cadence限制共享批次中推测解码造成的请求延迟</span>
         </a>
       </h3>
-      <p class="authors">Felix Arnold, Ryan Amaudruz, Renzo Andri, Lukas Cavigelli</p>
+      <p class="authors">Swapnil Gandhi, Christos Kozyrakis</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.01783" target="_blank" rel="noopener">arXiv:2612.01783</a> · 2026-12-01T13:27:29Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04294" target="_blank" rel="noopener">arXiv:2612.04294</a> · 2026-12-02T18:31:39Z</p>
       <p class="summary">
-        <span class="en">The authors replace cycle-by-cycle equivalence with task-level output correctness, letting an LLM optimization agent change RTL schedules, memory access order and architecture. Across six benchmarks, the best area-runtime-product reduction reaches 82% under task-level verification versus 62% with equivalence constraints. On matrix multiplication, explicitly optimizing energy produces a design using 28% less energy than the baseline. The work also shows why the objective matters: a winning area-runtime design can consume more energy.</span>
-        <span class="zh">作者将逐周期等价约束放宽为任务级输出正确性，允许LLM优化智能体改变RTL调度、存储访问顺序及内部架构。在6个基准中，任务级验证下的面积与运行时间乘积最多降低82%，等价约束下则最多降低62%。在矩阵乘法中，明确以能耗为目标的优化得到比基线少耗能28%的设计。研究也表明目标函数的选择至关重要：面积与运行时间乘积最优的设计，能耗仍可能高于基线。</span>
+        <span class="en">Cadence introduces a per-step controller that caps each request&#x27;s accumulated delay relative to autoregressive decoding when requests share speculative-decoding batches. In a motivating 112-request example, SGLang&#x27;s default speculation improves total throughput by 13% while 26% of requests become slower. The work makes individual latency a scheduling constraint rather than relying on average throughput, although the supplied excerpt does not include Cadence&#x27;s final performance results.</span>
+        <span class="zh">Cadence提出逐步控制器，在多个请求共享推测解码批次时，限制每个请求相对自回归解码累积的额外延迟。在用于说明问题的112请求示例中，SGLang默认推测解码使总吞吐量提高13%，却让26%的请求变慢。该研究将单个请求的时延纳入调度约束，而非仅依赖平均吞吐量，不过所提供摘录未包含Cadence最终的性能结果。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04321" target="_blank" rel="noopener">
+          <span class="en">Unwrite removes records from linear-attention memory without replaying the text</span>
+          <span class="zh">Unwrite无需重放文本即可删除线性注意力记忆中的记录</span>
+        </a>
+      </h3>
+      <p class="authors">Yihao Qiao, Sihao Hu</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04321" target="_blank" rel="noopener">arXiv:2612.04321</a> · 2026-12-02T18:47:33Z</p>
+      <p class="summary">
+        <span class="en">Unwrite maintains an alternative recurrent state that skips a designated record and stores its difference from the live state in low-rank form as later tokens arrive. For purely recurrent models at full rank, a single deletion becomes one state addition that equals replay; the authors also report matching replayed answers on three linear-attention models. This shifts work from deletion time to state maintenance, so deployment value depends on the ongoing state overhead and approximation behavior.</span>
+        <span class="zh">Unwrite维护一份跳过指定记录的替代循环状态，并在后续token到来时，以低秩形式保存它与当前模型状态的差值。对于采用全秩表示的纯循环模型，单次删除只需一次状态加法即可等价于重放；作者还报告，在三种线性注意力模型上，其回答与重放结果一致。该方法将开销从删除时转移到日常状态维护，其部署价值因此取决于持续维护成本与近似误差表现。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.03963" target="_blank" rel="noopener">
+          <span class="en">Robot-fleet simulations expose Wi-Fi bottlenecks created by shared GPU batching</span>
+          <span class="zh">机器人集群仿真揭示共享GPU批处理引发的Wi-Fi瓶颈</span>
+        </a>
+      </h3>
+      <p class="authors">Yichiet Aun, Fan Li, Shengbang Zhou, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.03963" target="_blank" rel="noopener">arXiv:2612.03963</a> · 2026-12-02T15:00:02Z</p>
+      <p class="summary">
+        <span class="en">An event-driven 802.11ax/TCP simulation shows that GPU batching can synchronize robot action-buffer depletion and trigger competing observation uploads. For eight GR00T robots with uncompressed observations, a fixed-delay scheduler produces about 57 ms p99 upload latency and 28.8% action starvation even though the channel is busy only 21% of the time. The authors propose channel-aware selection and staggered uploads, showing why network coordination belongs in edge-inference scheduling; these figures describe the simulated baseline, not measured fleet behavior or the proposed scheduler&#x27;s gain.</span>
+        <span class="zh">一项事件驱动的802.11ax/TCP仿真显示，GPU批处理可能使机器人动作缓冲区同步耗尽，进而触发相互争用的观测数据上传。对于采用未压缩观测数据的8台GR00T机器人，假定固定传输延迟的调度器产生约57 ms的p99上传时延及28.8%的动作断供率，而信道忙碌时间仅占21%。作者提出感知信道状态的选择机制与错峰上传，说明边缘推理调度需要协调网络；上述数字描述的是仿真基线，并非真实集群测量或新调度器的收益。</span>
       </p>
     </article>
   </section>
   <section class="area" id="quantum">
     <h2>
-      <span class="en">Quantum Computing &amp; Control</span>
-      <span class="zh">量子计算与控制</span>
+      <span class="en">Quantum Computing Infrastructure</span>
+      <span class="zh">量子计算基础设施</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.00193" target="_blank" rel="noopener">
-          <span class="en">QCXL proposes CXL transport for real-time quantum error correction</span>
-          <span class="zh">QCXL提出以CXL互连支持实时量子纠错</span>
+        <a href="https://arxiv.org/abs/2612.04207" target="_blank" rel="noopener">
+          <span class="en">Helium plants are evaluated as an alternative for quantum-data-center precooling</span>
+          <span class="zh">研究评估以氦制冷站替代量子数据中心的传统预冷方案</span>
         </a>
       </h3>
-      <p class="authors">Emmanouil Giortamis, Nicolò Carpentieri, Anubhav Panda, et al.</p>
+      <p class="authors">Grzegorz Lukasz Tatkowski, Matthew Dubiel, Matthew Ian Hollister, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.00193" target="_blank" rel="noopener">arXiv:2612.00193</a> · 2026-11-30T19:04:21Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04207" target="_blank" rel="noopener">arXiv:2612.04207</a> · 2026-12-02T17:30:54Z</p>
       <p class="summary">
-        <span class="en">QCXL builds a quantum-error-correction control plane around CXL 3.1 peer-to-peer loads and stores, using versioned records and deadline-aware coordination. In simulation, it closes the control loop within a 1.1 μs round at scale, reporting 0.91 μs latency at the 99.9th percentile. The work connects interconnect semantics to the strict deadlines between syndrome collection, decoding and controller feedback. Its latency result remains a simulation claim rather than a demonstrated quantum-system deployment.</span>
-        <span class="zh">QCXL围绕CXL 3.1点对点加载与存储构建量子纠错控制平面，采用带版本记录及感知截止时间的协调机制。仿真显示，它能在规模化场景下于1.1 μs纠错周期内闭合控制回路，99.9百分位时延为0.91 μs。研究将互连语义与综合征采集、译码及控制器反馈之间的严格时限联系起来。上述时延仍是仿真结果，并非已部署量子系统的演示。</span>
+        <span class="en">The authors evaluate commercially available helium cryogenic plants as an alternative to conventional cryocoolers for precooling dilution refrigerators to liquid-helium temperatures. The analysis addresses efficiency and cost as superconducting-qubit infrastructure grows toward quantum-data-center scale. The supplied abstract identifies a facility-level scaling problem but provides no numerical savings or demonstration of a deployed quantum data center.</span>
+        <span class="zh">作者评估采用已有商用氦低温制冷站，替代传统低温制冷机，将稀释制冷机预冷至液氦温区。研究考察超导量子比特基础设施扩展到量子数据中心规模时的效率与成本。所提供摘要明确了设施层面的扩展问题，但未给出量化节省幅度，也未展示已部署的量子数据中心。</span>
       </p>
     </article>
   </section>
@@ -531,8 +510,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-03 01:13 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-03 01:13 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-04 01:13 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-04 01:13 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
