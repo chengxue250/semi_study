@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-04">
+<meta name="generator" content="semi-news-daily">
+<title>AI Expansion Runs Into Supply and Sovereignty — Semi News 2026-12-04</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Friday, December 4, 2026</span>
+      <span class="zh">2026年12月4日 星期五</span>
+    </div>
+    <h1>
+      <span class="en">AI Expansion Runs Into Supply and Sovereignty</span>
+      <span class="zh">AI扩张面对供给与自主可控的双重约束</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Export compliance and domestic hardware choices shape the next wave of AI investment, while memory demand and mineral restrictions pressure the supply chain. TSMC&#x27;s planned Arizona groundbreaking and Europe&#x27;s regional server effort show how geography increasingly shapes capacity decisions.</span>
+      <span class="zh">出口合规与本土硬件选择正影响新一轮AI投资，存储需求和矿产限制则持续挤压供应链。台积电计划在亚利桑那举行新厂动工仪式，欧洲推出区域自主服务器，表明地域因素正日益影响产能与基础设施决策。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://wccftech.com/deepseek-160000-huawei-ascend-chip-cluster-gigawatt-computing-center/" target="_blank" rel="noopener">
+          <span class="en">DeepSeek reportedly plans a computing center with over 160,000 Huawei Ascend chips</span>
+          <span class="zh">据报道，DeepSeek拟建设搭载逾16万颗华为Ascend芯片的计算中心</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 7h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Wccftech reports that DeepSeek is committing to a gigawatt-scale computing center in Ulanqab, Inner Mongolia, using more than 160,000 Huawei Ascend accelerators. A deployment of that scale would represent a substantial commitment to domestic AI hardware and place power availability at the center of infrastructure planning. The report describes a planned investment, rather than evidence that the full cluster is operational or matches Nvidia systems in performance.</span>
+        <span class="zh">据Wccftech报道，DeepSeek拟在内蒙古乌兰察布建设吉瓦级计算中心，采用逾16万颗华为Ascend加速器。若落实，这一规模的部署将构成对国产AI硬件的重要投入，并使电力供应成为基础设施规划的核心条件。报道涉及的是拟议投资，不能据此认定完整集群已投入运行，或其性能已达到Nvidia系统水平。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxQOVI4eGFNeHdJeXNLalVkQlNtRGxaZUZpR1Rzd0x5eVlOZFA5QlpBQ041ZGR5OXpYeWVSZ1JBU1ZjZUh5VnJTbjFwaG9pNXVxY3hwSVl0OGtLR0VOZWQ2R2Jhckd3dC1TTFh4YklnajJvTkZyYkEwOGdXWjZDU1pSU2ZXRWFhWVZSdWxyaG1ROEI3enpubm00elFEWTFfdw?oc=5" target="_blank" rel="noopener">
+          <span class="en">MiniMax releases a 2.74 trillion-parameter M4 model designed to rely less on HBM</span>
+          <span class="zh">MiniMax发布2.74万亿参数M4模型，旨在降低对HBM的依赖</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">MLQ.ai</span> · 5h ago</span>
+        <span class="zh"><span class="source">MLQ.ai</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">MLQ.ai reports that MiniMax has released M4, a 2.74 trillion-parameter model designed to reduce reliance on high-bandwidth memory. The approach puts model architecture alongside additional memory capacity as a possible response to AI infrastructure constraints. Parameter count alone does not establish the model&#x27;s active compute requirements, and the supplied report excerpt gives no measured HBM savings.</span>
+        <span class="zh">据MLQ.ai报道，MiniMax发布了2.74万亿参数的M4模型，其设计目标是降低对高带宽存储器的依赖。这一方向表明，除扩充存储容量外，调整模型架构也可能成为应对AI基础设施约束的路径。参数总量本身不能说明模型实际激活的计算规模，所提供报道摘录也未列出实测HBM节省幅度。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPWnEwX3ZFUm5tZEgwMUxzblF5dWJHamhvaFk1NFhxcy16RjhEanVFVkZPZjBIQUpqcXYzazg2WlRzbUx6cVotNzd4R0V4bGhIR3VRSksyU285UmtDbnY5dHhPRXExMDJRZTM5ZXhkc2RRZU9meGxMQ045WmctcFZxaFlXcUpiLThNbVA0cGh3alJRSHJGTG84?oc=5" target="_blank" rel="noopener">
+          <span class="en">Trump is set to attend the groundbreaking for TSMC&#x27;s fifth Phoenix plant</span>
+          <span class="zh">特朗普拟出席台积电凤凰城第五座工厂动工仪式</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">WILX</span> · 3h ago</span>
+        <span class="zh"><span class="source">WILX</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">WILX reports that President Donald Trump is scheduled to attend the groundbreaking for TSMC&#x27;s fifth Phoenix plant. The event links the company&#x27;s Arizona expansion with Washington&#x27;s effort to increase domestic semiconductor manufacturing. A groundbreaking is an investment milestone; the supplied excerpt does not establish a production start date, process node or wafer capacity.</span>
+        <span class="zh">据WILX报道，美国总统特朗普拟出席台积电凤凰城第五座工厂的动工仪式。这一活动将台积电在亚利桑那的扩张与美国扩大本土半导体制造的政策目标联系起来。动工是投资建设的阶段性节点，所提供摘录未明确该厂的投产时间、制程节点或晶圆产能。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory</span>
+      <span class="zh">存储</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.theregister.com/personal-tech/2026/12/03/pc-and-phone-buyers-face-another-two-years-of-memory-misery/5314342" target="_blank" rel="noopener">
+          <span class="en">IDC expects memory pressure to keep PC and phone prices elevated through 2027</span>
+          <span class="zh">IDC预计存储供给压力将使PC与手机价格高企至2027年</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The Register</span> · 8h ago</span>
+        <span class="zh"><span class="source">The Register</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">The Register reports that IDC forecasts higher PC and phone prices through 2027 as AI demand absorbs memory supplies, with device shipments falling. The forecast connects data-center spending with pressure on consumer hardware affordability and volumes. It suggests that strong demand for AI memory can coexist with weaker demand for finished consumer devices.</span>
+        <span class="zh">据The Register报道，IDC预计，AI需求挤占存储供给将推动PC和手机价格高企至2027年，同时压低设备出货量。这一预测把数据中心投资与消费硬件的价格及销量压力联系起来。AI存储需求旺盛，可能与消费终端需求走弱同时出现。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxPMFZseUQwQXdJVzA2c0oxSzF1M0Zlc3hnUDBLbXRjTWpTckhtS25RalNqNERLdjFUVS1KMmNIbHNBeUFzS296ZUtQdzJCQTRORTZTMWxna2lLb216eDNVNi1neXpDWWlRc3ZBVEVfVm5hZUFva0lQRGQ4TVByUEQ2cTljM1J5RnBraDBKemFER0JSdkRXRlBhLUwxYlVzRHpXbV9qbHdPNGJNMjdGX0pXN2R5MHZnYzd4bjI3SkdFTTRmbG1IdE4xOGllWURpbU5EaFFDSzhGSG9uUQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">Micron rises 7% as a report says 75% of its 2027 HBM capacity is sold</span>
+          <span class="zh">报道称美光2027年HBM产能已有75%售出，股价上涨7%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Kalkine</span> · 5h ago</span>
+        <span class="zh"><span class="source">Kalkine</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Kalkine reports a 7% gain in Micron shares following a Goldman Sachs upgrade and says 75% of the company&#x27;s 2027 HBM capacity is already sold. Advance commitments can improve revenue visibility while leaving buyers competing for the remaining supply. The reported allocation percentage does not by itself disclose realized selling prices, delivery timing or margins.</span>
+        <span class="zh">据Kalkine报道，高盛上调评级后，美光股价上涨7%，公司2027年HBM产能已有75%售出。提前获得采购承诺有助于提高收入可见度，也意味着买方需要争取剩余供给。上述产能分配比例本身并未说明实际售价、交付节奏或利润率。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQb3M4QnJLNjJSeDZ0d3U5cUotbFlDYkdRdzBSb1owRDhCWHFHUEZjTW9HTlhod0gyS1VJbmhfaGZNa3Vjd0VfeGVFUGp3ZzhqeGp3VF9jb1BFOTR5QnVxUjg4MnRPUDQxZEMxZGg5eFZsa29yVnJlRWpjSHZfU1N0Rk80QWZrUVZXTFhzMmpRalJ6VGx2VGh2ZXprcWxacFlDTGJr?oc=5" target="_blank" rel="noopener">
+          <span class="en">China&#x27;s mineral restrictions affect the semiconductor equipment supply chain</span>
+          <span class="zh">中国矿产限制影响半导体设备供应链</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">DigiTimes</span> · 1h ago</span>
+        <span class="zh"><span class="source">DigiTimes</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">DigiTimes reports that China&#x27;s mineral restrictions are affecting the semiconductor equipment supply chain. The development highlights how upstream material access can constrain tool production alongside restrictions on finished chips and equipment. The supplied excerpt does not identify the affected minerals or quantify delivery delays, so the scale of the disruption remains unclear.</span>
+        <span class="zh">据DigiTimes报道，中国的矿产限制正影响半导体设备供应链。这表明，除成品芯片和设备面临的贸易限制外，上游材料获取也可能约束设备生产。所提供摘录未列明受影响的矿种，也未量化交付延误，具体影响规模仍不清楚。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPOUhWWi02VWpva2o1dE1rdGQtNWhmRWY3Z0lQTFp0SHBTbXZIaWpwdlRENWlmcDJuU0VrOVJBQUlfdHZGTnN2SzdCNWFhM1JCcXVXNmpoODZ1U1hfNEdBYjZRX04ydmdvZWRRSDVuLWlWRTVUZTlmQlJNaFFQUEtFV0VBYk5fYXIzMnVqdXpsX0pURnUwNGc?oc=5" target="_blank" rel="noopener">
+          <span class="en">ASML reduces planned Dutch technology-unit job cuts to 441</span>
+          <span class="zh">ASML将荷兰技术部门计划裁员人数降至441人</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">SRN News</span> · 4h ago</span>
+        <span class="zh"><span class="source">SRN News</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SRN News reports that ASML will cut 441 jobs at a Dutch technology unit, compared with the 1,300 previously announced. The revised figure is 859 positions lower, materially reducing the scale of that restructuring. The change concerns staffing at the unit and does not by itself establish a revision to lithography shipments or sales guidance.</span>
+        <span class="zh">据SRN News报道，ASML将在荷兰一个技术部门裁员441人，低于此前宣布的1300人。调整后减少裁撤859个岗位，显著缩小了此次重组的规模。该变化涉及该部门的人员安排，本身并不能说明光刻机出货或销售指引已有调整。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9JZlhPdUR5eU1Kak1MQ3AtcEgwY1FRRXJFWU9PUGNMZVNHdWExcXNiUXE5bUhtaWQxeTFYaml3dW9sYldvcUo1VmRhMUw5ZHRHaXpFLVpzdm82MWM1OHQxRzZIWDBkQTRyZ2ZtWkdTSktmc1BndkE?oc=5" target="_blank" rel="noopener">
+          <span class="en">Maxell plans to double semiconductor process-tape capacity by May 2027</span>
+          <span class="zh">Maxell计划在2027年5月前将半导体制程胶带产能翻倍</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">BigGo Finance</span> · 38m ago</span>
+        <span class="zh"><span class="source">BigGo Finance</span> · 38分钟前</span>
+      </div>
+      <p class="summary">
+        <span class="en">BigGo Finance reports that Maxell plans to double semiconductor process-tape capacity at its Kyoto site by May 2027. The expansion would increase availability of a manufacturing consumable, extending capacity investment beyond wafer fabs and major production tools. The supplied excerpt gives no absolute capacity or capital-spending figure, limiting comparisons with overall industry demand.</span>
+        <span class="zh">据BigGo Finance报道，Maxell计划在2027年5月前将京都基地的半导体制程胶带产能翻倍。扩产将增加制造耗材的供应，表明产能投资也在晶圆厂和大型生产设备之外展开。所提供摘录未给出绝对产能或资本开支金额，因此尚难与全行业需求规模直接比较。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Export Controls</span>
+      <span class="zh">政策与出口管制</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5tQ0xTUFF4ZmRQelFGeE54UEV0SzR1a1pQMURXRjByWU42dlhzdm5WSVBDV2JyVmpsOC1kZmJZSVJpMzdmVU5WUmd4dU8xX3BhckcyejUzRDliXzFtdUJidjVWTDhyZTE4OTZVR2RtSXdERnNiNHc?oc=5" target="_blank" rel="noopener">
+          <span class="en">Nvidia creates a chief compliance officer role as Huang testifies before the Senate</span>
+          <span class="zh">黄仁勋出席参议院听证会之际，Nvidia设立首席合规官职位</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">BigGo Finance</span> · 1h ago</span>
+        <span class="zh"><span class="source">BigGo Finance</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">BigGo Finance reports that Nvidia is creating a chief compliance officer role to strengthen export controls as Jensen Huang testifies before the Senate. The organizational change places export compliance more explicitly within senior management as scrutiny of AI-chip sales intensifies. Establishing the role does not by itself demonstrate that diversion risks have been resolved or that export rules have changed.</span>
+        <span class="zh">据BigGo Finance报道，黄仁勋出席美国参议院听证会之际，Nvidia正设立首席合规官职位，以加强出口管制合规管理。在AI芯片销售受到更严格审视的背景下，这一组织调整将出口合规更明确地纳入高层管理职责。设立该职位本身并不意味着转运风险已被解决，也不代表出口规则已经改变。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">Challengers &amp; Alternative Platforms</span>
+      <span class="zh">新势力与替代计算平台</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.theregister.com/systems/2026/12/03/cpu-collab-releases-sovereign-server-for-european-ai/5314408" target="_blank" rel="noopener">
+          <span class="en">European collaboration releases an AI server with French CPUs and Dutch accelerators</span>
+          <span class="zh">欧洲合作项目推出采用法国CPU与荷兰加速器的AI服务器</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The Register</span> · 4h ago</span>
+        <span class="zh"><span class="source">The Register</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">The Register reports the release of a European AI server combining French CPUs with Dutch AI accelerators. The system offers a concrete regional hardware option for buyers seeking greater control over their computing supply chain. The supplied excerpt gives no performance, pricing or volume figures, leaving its competitiveness against established server platforms unresolved.</span>
+        <span class="zh">据The Register报道，一款结合法国CPU与荷兰AI加速器的欧洲AI服务器已经发布。对于希望加强计算供应链自主可控能力的买方，该系统提供了具体的区域硬件选择。所提供摘录未列出性能、价格或出货规模，因此尚无法判断其相对成熟服务器平台的竞争力。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-04 01:13 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-04 01:13 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
