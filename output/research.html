@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-05">
+<meta name="edition-date" content="2026-12-06">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Memory placement and scheduling reshape compute efficiency — Semi Research 2026-12-05</title>
+<title>Smaller state and parallel execution stretch compute — Semi Research 2026-12-06</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,62 +319,41 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Saturday, December 5, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月5日 星期六</span>
+      <span class="en">Research digest · Sunday, December 6, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月6日 星期日</span>
     </div>
     <h1>
-      <span class="en">Memory placement and scheduling reshape compute efficiency</span>
-      <span class="zh">存储布局与调度重塑计算效率</span>
+      <span class="en">Smaller state and parallel execution stretch compute</span>
+      <span class="zh">压缩状态与并行执行提高算力产出</span>
     </h1>
     <p class="dek">
-      <span class="en">This reading queue focuses on reducing retained state, overlapping inference work and matching kernels to hardware, with additional work on device simulation and quantum control. All eight selections are arXiv preprints; their reported gains remain tied to the evaluated models, hardware or simulations.</span>
-      <span class="zh">本期阅读队列聚焦减少保留状态、重叠推理执行，以及让计算内核适配硬件，并补充器件仿真与量子控制研究。入选的8篇均为arXiv预印本，所报告的改进仍受各自测试模型、硬件或仿真条件约束。</span>
+      <span class="en">Seven arXiv preprints examine feature-cache compression, efficient training, parallel generation and distributed GPU verification. The selection reflects the supplied pool&#x27;s emphasis on AI systems; performance claims remain specific to the reported models, benchmarks and hardware.</span>
+      <span class="zh">本期7篇arXiv预印本关注特征缓存压缩、高效训练、并行生成与分布式GPU验证。选题反映了候选池偏重AI系统的构成，性能结论仍需结合各自测试的模型、基准和硬件理解。</span>
     </p>
     <div class="window">
-      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
-      <span class="zh">回溯窗口: 7天 · 8篇</span>
+      <span class="en">Look-back window: 7 days · 7 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 7篇</span>
     </div>
   </header>
 
-    <section class="area" id="devices">
+    <section class="area" id="accelerators">
     <h2>
-      <span class="en">Devices &amp; Process</span>
-      <span class="zh">器件与工艺</span>
+      <span class="en">GPU Systems &amp; Accelerated Computing</span>
+      <span class="zh">GPU系统与加速计算</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.06186" target="_blank" rel="noopener">
-          <span class="en">Differentiable 3D Quantum Transport Beyond Potentials</span>
-          <span class="zh">超越势场参数的可微三维量子输运</span>
+        <a href="https://arxiv.org/abs/2612.06067" target="_blank" rel="noopener">
+          <span class="en">Scaling Neural Network Verification with Distributed αβ-CROWN</span>
+          <span class="zh">利用分布式αβ-CROWN扩展神经网络形式化验证</span>
         </a>
       </h3>
-      <p class="authors">Eshwar R A, Shreyus Goutham Kumar</p>
+      <p class="authors">Lei Huang, Yifei Li, Xuanle Li, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06186" target="_blank" rel="noopener">arXiv:2612.06186</a> · 2026-12-03T18:10:30Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06067" target="_blank" rel="noopener">arXiv:2612.06067</a> · 2026-12-03T16:57:15Z</p>
       <p class="summary">
-        <span class="en">A three-dimensional finite-volume NEGF solver differentiates transmission with respect to device geometry, effective mass and contact parameters, extending gradient-based design beyond potential tuning. Its recursive adjoints use 16 times less memory than automatic differentiation, with derivatives checked against finite differences. In a simulated resonant-tunnelling nanowire, interface-position optimization beat composition-only optimization in all 20 paired runs. These are numerical design results rather than fabricated-device measurements.</span>
-        <span class="zh">这项工作构建了三维有限体积NEGF求解器，可计算透射率对器件几何、有效质量及接触参数的导数，将梯度设计从势场调节扩展至材料与结构变量。递归伴随方法的内存需求降至自动微分的1/16，导数也通过有限差分核对。在谐振隧穿纳米线仿真中，优化界面位置在20组配对实验中均优于仅优化组分。这些结果来自数值设计，并非实际制备器件的测量。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="accelerators">
-    <h2>
-      <span class="en">Accelerators &amp; Hardware-Aware Computing</span>
-      <span class="zh">加速器与硬件感知计算</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.06132" target="_blank" rel="noopener">
-          <span class="en">Celeritas: Architecture-Aware FHE Kernel Generation Across Diverse GPUs</span>
-          <span class="zh">Celeritas：面向不同GPU架构的全同态加密内核生成</span>
-        </a>
-      </h3>
-      <p class="authors">S. Jayashankar, M. B. Sullivan, S. Langowski, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06132" target="_blank" rel="noopener">arXiv:2612.06132</a> · 2026-12-03T17:35:11Z</p>
-      <p class="summary">
-        <span class="en">Celeritas specializes CKKS fully homomorphic encryption kernels to each GPU&#x27;s resource balance and the shape of fused operations. The preprint reports 6.6ms bootstrapping on an Nvidia B300, twice as fast as Cerium, and 3.8ms with multi-GPU scaling. It combines architecture-specific traffic and instruction reductions with Tensor Core use, showing why a single kernel strategy may transfer poorly across GPUs. The reported gains apply to the tested CKKS workloads rather than establishing a universal FHE speedup.</span>
-        <span class="zh">Celeritas根据各GPU的资源配比和融合算子形状，为CKKS全同态加密生成专用内核。预印本报告，在Nvidia B300上执行自举耗时6.6ms，速度为Cerium的2倍，多GPU扩展后耗时降至3.8ms。该框架结合访存与指令优化，并利用Tensor Core，说明同一套内核策略难以在不同GPU上直接取得最佳效果。报告的提升适用于所测试的CKKS负载，尚不能推广为所有FHE任务的统一加速比。</span>
+        <span class="en">Distributed αβ-CROWN partitions bound propagation across GPUs and coordinates branch-and-bound through a global search frontier. On 32 Nvidia B200 GPUs, the preprint reports about 30× faster certification of Lyapunov neural controllers, reducing verification from up to two days to 90 minutes, and about 27× faster CROWN bound computation on VGGNet. This addresses both memory pressure and irregular search scheduling in formal verification. The gains concern the evaluated verification workloads, rather than general neural-network training or inference.</span>
+        <span class="zh">分布式αβ-CROWN将界传播计算划分至多张GPU，并通过全局搜索前沿协调分支定界。在32张Nvidia B200上，预印本报告Lyapunov神经控制器的认证速度提高约30倍，验证时间从最长两天缩短至90分钟，VGGNet的CROWN界计算则加速约27倍。该方法同时处理形式化验证中的内存压力与不规则搜索调度问题。这些提升针对所测试的验证任务，不能直接推广至一般神经网络训练或推理。</span>
       </p>
     </article>
   </section>
@@ -385,98 +364,92 @@
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.06276" target="_blank" rel="noopener">
-          <span class="en">Not Every Token Deserves Softmax</span>
-          <span class="zh">并非每个Token都需要Softmax</span>
+        <a href="https://arxiv.org/abs/2612.06318" target="_blank" rel="noopener">
+          <span class="en">LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration</span>
+          <span class="zh">LiteCa：以低内存特征缓存加速扩散模型</span>
         </a>
       </h3>
-      <p class="authors">A. Bick, A. Afzal, R. Waleffe, et al.</p>
+      <p class="authors">Mian-Heng Shan, Cheng-De Fan, Cheng-Yu Yang, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06276" target="_blank" rel="noopener">arXiv:2612.06276</a> · 2026-12-03T18:52:12Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06318" target="_blank" rel="noopener">arXiv:2612.06318</a> · 2026-12-03T18:59:52Z</p>
       <p class="summary">
-        <span class="en">Attention Routing Kernels route each token into either an explicit KV cache for softmax attention or a fixed-size recurrent state for linear attention, with every query reading both. This makes memory retention an input-dependent decision at each layer and KV group rather than a fixed choice of attention architecture. Tests on 400M–2B-parameter models report competitive performance against Transformers and layer-wise hybrids. The preprint&#x27;s model scale leaves deployment behaviour at much larger sizes to be established.</span>
-        <span class="zh">Attention Routing Kernels将每个Token路由至Softmax注意力使用的显式KV缓存，或线性注意力使用的固定大小循环状态，查询则同时读取两者。这样，是否保留Token可以在每层、每个KV组内随输入决定，而不再完全由预设的注意力架构决定。研究在4亿至20亿参数模型上报告了与Transformer及按层混合架构相当的表现。预印本的测试规模仍有限，更大模型中的部署效果尚待验证。</span>
+        <span class="en">LiteCa uses the low-rank structure of AdaLN modulation parameters to replace bulky module-level feature histories with a compact cache for Diffusion Transformers. The training-free framework reports 90–99% less feature-cache memory than module-level caching on the evaluated DiT models, alongside improved inference speed and generation quality. Adjustable rank lets users trade cache size against representation capacity, while test-time correction refines generation. The memory reduction applies to the feature cache, rather than total model or device memory.</span>
+        <span class="zh">LiteCa利用AdaLN调制参数的低秩结构，以紧凑缓存替代Diffusion Transformer中体积较大的模块级历史特征。该框架无需训练，在所测试的DiT模型上，相对模块级缓存减少90%至99%的特征缓存内存，同时报告推理速度与生成质量改善。可调秩支持在缓存大小与表示能力之间取舍，测试时校正则用于改善生成结果。这一内存降幅针对特征缓存，并非模型总内存或设备整体显存。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.06227" target="_blank" rel="noopener">
-          <span class="en">HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding</span>
-          <span class="zh">HeadStart：验证器引导的投机解码并行起草</span>
+        <a href="https://arxiv.org/abs/2612.06312" target="_blank" rel="noopener">
+          <span class="en">Training Video Diffusion World Models in Under 50 GPU Hours</span>
+          <span class="zh">以不足50 GPU小时从零训练视频扩散世界模型</span>
         </a>
       </h3>
-      <p class="authors">D. Maheshwari, Y. Liu, Y. C. Lin</p>
+      <p class="authors">Jerry Xiong, Ying Shen, Ismini Lourentzou</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06227" target="_blank" rel="noopener">arXiv:2612.06227</a> · 2026-12-03T18:31:56Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06312" target="_blank" rel="noopener">arXiv:2612.06312</a> · 2026-12-03T18:59:23Z</p>
       <p class="summary">
-        <span class="en">HeadStart overlaps speculative drafting with verification by using intermediate verifier states to predict rejection positions and correction tokens. A frozen drafter prepares multiple possible continuations, and the continuation matching the final verdict is reused and still passes standard target verification. Across seven benchmark suites on one H200, it improves autoregressive-normalized speedup by up to 54 percentage points with DFlash and 44 with DSpark. Output preservation is demonstrated under the evaluated greedy-decoding settings, not every sampling regime.</span>
-        <span class="zh">HeadStart利用验证器的中间状态预测拒绝位置与修正Token，让投机起草与验证重叠执行。冻结的起草模型预先准备多种可能续写，再复用与最终验证结果吻合的分支，复用内容仍须经过标准目标模型验证。在单张H200的7套基准测试中，相对自回归解码归一化后的加速比，搭配DFlash和DSpark时最多分别提高54和44个百分点。输出一致性结论限于所测试的贪心解码设置，尚未覆盖所有采样方式。</span>
+        <span class="en">WDDQ combines a highly compressed latent space, a causal diffusion decoder and a masked predictor to train a Minecraft world model from scratch in under 50 GPU hours. The authors report performance above existing open-source models without distilling pretrained visual encoders or using privileged 3D geometry. The recipe targets the training-cost barrier that often confines world-model research to fine-tuning. The reported result is specific to Minecraft, and the supplied abstract does not identify the GPU model needed to interpret the compute budget.</span>
+        <span class="zh">WDDQ结合高度压缩的潜空间、因果扩散解码器与掩码预测器，以不足50 GPU小时从零训练Minecraft世界模型。作者报告其表现超过已有开源模型，且无需蒸馏预训练视觉编码器，也不使用额外提供的三维几何信息。这套方法旨在降低训练成本，让世界模型研究不再局限于微调。结果针对Minecraft场景，所提供的摘要没有列明GPU型号，解释算力预算时仍缺少这一条件。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.05921" target="_blank" rel="noopener">
-          <span class="en">XPool: A Multi-Tier KV Pool Without Redundant Main Entries</span>
-          <span class="zh">XPool：消除主KV条目冗余的多层存储池</span>
+        <a href="https://arxiv.org/abs/2612.06223" target="_blank" rel="noopener">
+          <span class="en">LeVJEPA Scaling Laws Connect Pretraining Compute to Downstream Performance</span>
+          <span class="zh">LeVJEPA缩放规律连接预训练算力与下游表现</span>
         </a>
       </h3>
-      <p class="authors">D. Jiang, Y. Yang, Y. Hu, et al.</p>
+      <p class="authors">Andy Zeyi Liu, Haoran Sun, Yagiz Devre, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.05921" target="_blank" rel="noopener">arXiv:2612.05921</a> · 2026-12-03T15:31:39Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06223" target="_blank" rel="noopener">arXiv:2612.06223</a> · 2026-12-03T18:29:31Z</p>
       <p class="summary">
-        <span class="en">XPool stores each main KV entry in only one memory tier at steady state instead of keeping duplicate copies in GPU HBM and host DRAM. For prefill–decode disaggregated sparse-attention serving, this changes distinct main-KV capacity from host capacity C to C + G, where G is GPU capacity. Token-level placement and PCIe scheduling aim to keep writeback and recall off the critical path. The supplied abstract does not include throughput measurements, so the capacity argument should be distinguished from demonstrated end-to-end overhead.</span>
-        <span class="zh">XPool让每个主KV条目在稳态下只保留于一个存储层，避免在GPU HBM和主机DRAM中重复保存。针对预填充与解码分离的稀疏注意力服务，这使可容纳的不重复主KV数据从主机容量C扩展至C + G，其中G为GPU容量。Token级数据放置与PCIe调度旨在让回写和调回操作避开关键路径。所提供的摘要没有吞吐量测量，应将容量推导与端到端开销的实测结论区分开来。</span>
+        <span class="en">The authors study LeVJEPA encoders from 5.5 million to 1.01 billion parameters using approximately 170,000 hours of video to derive empirical pretraining scaling laws. Test loss correlates with downstream image recognition, video understanding and robotic manipulation performance across scale. Separate fits for training to convergence and roughly one pass over mostly fresh data distinguish repeated-data training from fresh-data scaling. These empirical laws inform compute allocation within the studied setup, without establishing universal scaling behaviour for all JEPA models.</span>
+        <span class="zh">作者使用约17万小时视频，研究550万至10.1亿参数的LeVJEPA编码器，并拟合预训练的经验缩放规律。跨不同规模，测试损失与图像识别、视频理解及机器人操作等下游任务表现相关。研究分别拟合训练至收敛，以及主要使用新数据训练约一遍的情形，区分重复数据训练与新数据扩展的影响。这些经验规律有助于在所研究配置内分配算力，但并未证明所有JEPA模型都遵循相同规律。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.05885" target="_blank" rel="noopener">
-          <span class="en">HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training</span>
-          <span class="zh">HyperInfraRSI：以实验依据驱动分布式模型训练优化</span>
+        <a href="https://arxiv.org/abs/2612.06192" target="_blank" rel="noopener">
+          <span class="en">Mask-Driven Multi-Token Prediction Accelerates Speech LLMs</span>
+          <span class="zh">掩码驱动的多Token预测加速语音大模型</span>
         </a>
       </h3>
-      <p class="authors">W. Xue, X. Huang, R. Lv, et al.</p>
+      <p class="authors">Haoning Xu, Zhaoqing Li, Shuang Liu, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.05885" target="_blank" rel="noopener">arXiv:2612.05885</a> · 2026-12-03T15:12:10Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06192" target="_blank" rel="noopener">arXiv:2612.06192</a> · 2026-12-03T18:12:36Z</p>
       <p class="summary">
-        <span class="en">HyperInfraRSI uses agents to propose training-system changes and a trial controller to check numerical behaviour, executed implementations and full optimizer-update timing. On Qwen3.5-9B across eight dies, kernel, checkpointing and normalization changes raise model FLOPs utilization from 6.41% to 36.44% at fixed work, a reported 5.69-fold throughput gain. This targets software inefficiency without requiring additional compute hardware. Its separate 256-die campaign changes the workload by sampling auxiliary prediction anchors, so its initial and later utilization figures should not be read as a fixed-work speedup.</span>
-        <span class="zh">HyperInfraRSI由智能体提出训练系统改动，再由实验控制器核查数值行为、实际执行的实现，以及完整优化器更新的耗时。在8颗计算die上训练Qwen3.5-9B时，内核、激活检查点与归一化优化在固定工作量下将模型FLOPs利用率从6.41%提升至36.44%，报告的吞吐量增幅为5.69倍。这类优化通过减少软件低效来提高现有硬件产出。另一组256颗die实验通过采样辅助预测锚点改变了工作负载，不能将其初始与后续利用率直接解读为固定工作量下的加速比。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="quantum">
-    <h2>
-      <span class="en">Quantum Computing &amp; Control</span>
-      <span class="zh">量子计算与控制</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.06305" target="_blank" rel="noopener">
-          <span class="en">Learning Device-Wide Quantum Noise Across Multiple Circuits</span>
-          <span class="zh">利用多种电路学习量子设备整体噪声</span>
-        </a>
-      </h3>
-      <p class="authors">R. Sakai, Y. Yamashiro</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06305" target="_blank" rel="noopener">arXiv:2612.06305</a> · 2026-12-03T18:59:02Z</p>
-      <p class="summary">
-        <span class="en">A differentiable noise model learns jointly from structurally different quantum circuits and uses Fisher information to identify which circuit families constrain its parameters. On Google&#x27;s Quantum Virtual Machine with 10-qubit circuits and known ground-truth noise, its mean total-variation distance is 7–16 times smaller than that of single-circuit models. The result supports designing calibration experiments for identifiability rather than fitting each circuit separately. Validation uses a virtual machine and a Markovian model, leaving robustness to real-device noise outside the demonstrated scope.</span>
-        <span class="zh">这项可微噪声模型联合学习多种结构不同的量子电路，并利用Fisher信息判断哪些电路族能够约束模型参数。在Google Quantum Virtual Machine的10量子比特电路测试中，真实噪声已知，其平均总变差距离降至单电路模型的1/7至1/16。结果支持根据参数可辨识性设计校准实验，而不是分别拟合每个电路。验证基于虚拟机和马尔可夫噪声模型，对真实设备复杂噪声的稳健性尚未得到证明。</span>
+        <span class="en">MSMTP trains speech LLMs by masking contiguous acoustic-token spans in place, then predicts up to three speech tokens per forward pass in the reported K=2 setup. On an Nvidia H800, waveform synthesis is 1.34–1.77× faster than matched autoregressive baselines; four VocalNet-8B training epochs take 116 GPU hours versus 161 and 467 for two adapted alternatives. Faster generation has an accuracy tradeoff: on CosyVoice 2, English word and Chinese character error rates increase by 0.25 and 0.10 percentage points. These workload-specific gains need to be assessed together with the speech-quality cost.</span>
+        <span class="zh">MSMTP在原位置遮蔽连续声学Token片段来训练语音大模型，并在所报告的K=2设置中每次前向传播最多预测3个语音Token。在Nvidia H800上，波形合成相对匹配的自回归基线加速1.34至1.77倍；VocalNet-8B训练4轮耗时116 GPU小时，另外两种适配方法分别为161和467 GPU小时。生成提速伴随精度代价：在CosyVoice 2上，英语词错误率与中文字符错误率分别上升0.25和0.10个百分点。评估这些特定负载上的收益时，需要同时考虑语音质量损失。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.05937" target="_blank" rel="noopener">
-          <span class="en">Modeling the Classical Side of Fault Tolerance</span>
-          <span class="zh">为容错量子计算的经典控制侧建模</span>
+        <a href="https://arxiv.org/abs/2612.06029" target="_blank" rel="noopener">
+          <span class="en">GRID Uses Multi-Hop Dependencies for Parallel Diffusion-LLM Decoding</span>
+          <span class="zh">GRID利用多跳依赖改进扩散语言模型并行解码</span>
         </a>
       </h3>
-      <p class="authors">A. Knapen, Y. Hou, M. J. Keiser, et al.</p>
+      <p class="authors">Harel Mendelman, Shaked Brody, Roi Ronen, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.05937" target="_blank" rel="noopener">arXiv:2612.05937</a> · 2026-12-03T15:40:43Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06029" target="_blank" rel="noopener">arXiv:2612.06029</a> · 2026-12-03T16:36:51Z</p>
       <p class="summary">
-        <span class="en">An end-to-end framework compiles fault-tolerant quantum primitives into executable RISC-V assembly with vector quantum instructions and simulates their classical execution at cycle level. It explicitly models the host computation needed to drive a quantum controller instead of assuming logical-cycle times without that cost. This helps expose whether classical control can meet the timing demands of large fault-tolerant systems. The contribution is a compilation and simulation framework, not a demonstration of a large fault-tolerant quantum computer.</span>
-        <span class="zh">这套端到端框架将容错量子逻辑原语编译为带有向量量子指令的可执行RISC-V汇编，并对经典侧执行进行周期级仿真。它显式建模主机驱动量子控制器所需的计算开销，而不是在忽略这部分成本的情况下假定逻辑周期时长。这有助于判断经典控制能否满足大规模容错系统的时序要求。工作贡献是编译与仿真框架，并非大规模容错量子计算机的实际演示。</span>
+        <span class="en">GRID replaces direct attention-edge scores with effective resistance to account for direct and multi-hop dependencies when unmasking tokens in diffusion LLMs. The training-free sampler reports up to a 2× decoding-step speedup over the fastest competing sampler at a given quality threshold on ParallelBench. A controlled dependency benchmark also shows its advantage increasing with graph depth. Fewer decoding steps do not alone establish a matching wall-clock gain, since the supplied excerpt does not quantify graph-computation overhead.</span>
+        <span class="zh">GRID以有效电阻替代直接注意力边权，在扩散语言模型解除Token掩码时同时考虑直接依赖与多跳依赖。这种无需训练的采样器在ParallelBench上、给定质量门槛下，相对最快的对比采样器报告最高2倍的解码步数加速。受控依赖基准还显示，其优势随图深度增加而扩大。解码步数减少并不直接等于相同比例的实际耗时下降，因为所提供的摘要没有量化图计算开销。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.06007" target="_blank" rel="noopener">
+          <span class="en">DriveZip Compresses Driving VLA Tokens with Geometry and Semantics</span>
+          <span class="zh">DriveZip结合几何与语义压缩驾驶VLA视觉Token</span>
+        </a>
+      </h3>
+      <p class="authors">Lin Sha, Qinghai Miao, Min Huang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06007" target="_blank" rel="noopener">arXiv:2612.06007</a> · 2026-12-03T16:20:39Z</p>
+      <p class="summary">
+        <span class="en">DriveZip compresses visual tokens inside a driving vision-language-action model&#x27;s vision transformer, using actor and road cues, visual diversity and predicted relative depth to select and aggregate patches. At 10% post-compression token retention, the authors report the lowest average collision rates among the evaluated compression methods. Earlier compression aims to reduce work in subsequent visual blocks and the language model while preserving planning-relevant information. This is a relative result in the tested evaluation, without a quantified end-to-end latency or real-road safety result in the supplied excerpt.</span>
+        <span class="zh">DriveZip在驾驶视觉语言动作模型的视觉Transformer内部压缩Token，结合交通参与者、道路信息、视觉多样性与预测相对深度，选择并聚合图像块。作者报告，在压缩后仅保留10% Token时，该方法在所比较的压缩方案中取得最低平均碰撞率。提前压缩旨在同时减少后续视觉模块与语言模型的计算，并保留轨迹规划所需信息。这是特定评测中的相对结果，所提供的摘要没有给出端到端延迟的量化数据或真实道路安全验证。</span>
       </p>
     </article>
   </section>
@@ -504,8 +477,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-05 01:13 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-05 01:13 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-06 01:17 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-06 01:17 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
