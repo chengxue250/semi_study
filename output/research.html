@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-06">
+<meta name="edition-date" content="2026-12-07">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Smaller state and parallel execution stretch compute — Semi Research 2026-12-06</title>
+<title>Moving Less Data Makes Compute Go Further — Semi Research 2026-12-07</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,41 +319,113 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Sunday, December 6, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月6日 星期日</span>
+      <span class="en">Research digest · Monday, December 7, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月7日 星期一</span>
     </div>
     <h1>
-      <span class="en">Smaller state and parallel execution stretch compute</span>
-      <span class="zh">压缩状态与并行执行提高算力产出</span>
+      <span class="en">Moving Less Data Makes Compute Go Further</span>
+      <span class="zh">减少数据搬运，释放计算效能</span>
     </h1>
     <p class="dek">
-      <span class="en">Seven arXiv preprints examine feature-cache compression, efficient training, parallel generation and distributed GPU verification. The selection reflects the supplied pool&#x27;s emphasis on AI systems; performance claims remain specific to the reported models, benchmarks and hardware.</span>
-      <span class="zh">本期7篇arXiv预印本关注特征缓存压缩、高效训练、并行生成与分布式GPU验证。选题反映了候选池偏重AI系统的构成，性能结论仍需结合各自测试的模型、基准和硬件理解。</span>
+      <span class="en">Nine preprints connect 3D integration, pixel-level processing and in-memory attention with smarter inference placement and hardware-design verification. The evidence spans fabricated nanophotonic structures, proof-of-concept integration, software benchmarks and circuit or architecture simulations.</span>
+      <span class="zh">本期9篇预印本串联三维集成、像素内处理、存内注意力计算、更精细的推理任务分配与硬件设计验证。研究证据涵盖已制备的纳米光子结构、集成概念验证、软件基准测试，以及电路和架构仿真。</span>
     </p>
     <div class="window">
-      <span class="en">Look-back window: 7 days · 7 paper(s)</span>
-      <span class="zh">回溯窗口: 7天 · 7篇</span>
+      <span class="en">Look-back window: 7 days · 9 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 9篇</span>
     </div>
   </header>
 
-    <section class="area" id="accelerators">
+    <section class="area" id="devices">
     <h2>
-      <span class="en">GPU Systems &amp; Accelerated Computing</span>
-      <span class="zh">GPU系统与加速计算</span>
+      <span class="en">Devices &amp; Fabrication</span>
+      <span class="zh">器件与制造</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.06067" target="_blank" rel="noopener">
-          <span class="en">Scaling Neural Network Verification with Distributed αβ-CROWN</span>
-          <span class="zh">利用分布式αβ-CROWN扩展神经网络形式化验证</span>
+        <a href="https://arxiv.org/abs/2612.05706" target="_blank" rel="noopener">
+          <span class="en">3D Printing of Crystalline Silicon Nanostructures</span>
+          <span class="zh">晶体硅纳米结构的三维打印</span>
         </a>
       </h3>
-      <p class="authors">Lei Huang, Yifei Li, Xuanle Li, et al.</p>
+      <p class="authors">M. G. Mikulicz, E. Semenova</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06067" target="_blank" rel="noopener">arXiv:2612.06067</a> · 2026-12-03T16:57:15Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.05706" target="_blank" rel="noopener">arXiv:2612.05706</a> · 2026-12-03T13:48:23Z</p>
       <p class="summary">
-        <span class="en">Distributed αβ-CROWN partitions bound propagation across GPUs and coordinates branch-and-bound through a global search frontier. On 32 Nvidia B200 GPUs, the preprint reports about 30× faster certification of Lyapunov neural controllers, reducing verification from up to two days to 90 minutes, and about 27× faster CROWN bound computation on VGGNet. This addresses both memory pressure and irregular search scheduling in formal verification. The gains concern the evaluated verification workloads, rather than general neural-network training or inference.</span>
-        <span class="zh">分布式αβ-CROWN将界传播计算划分至多张GPU，并通过全局搜索前沿协调分支定界。在32张Nvidia B200上，预印本报告Lyapunov神经控制器的认证速度提高约30倍，验证时间从最长两天缩短至90分钟，VGGNet的CROWN界计算则加速约27倍。该方法同时处理形式化验证中的内存压力与不规则搜索调度问题。这些提升针对所测试的验证任务，不能直接推广至一般神经网络训练或推理。</span>
+        <span class="en">The authors fabricate three-dimensional crystalline-silicon structures with features down to 20 nm by patterning individual layers on SOI and assembling them through transfer printing. Demonstrations include a photonic crystal with 46% air fraction, a metalens and structures printed on substrates including single-mode fibres. A six-layer crystal converts nearly half of transmitted light to the orthogonal polarization, about seven times the single-layer result. This provides an experimental platform for 3D nanophotonics, while the supplied abstract does not establish manufacturing throughput or production yield.</span>
+        <span class="zh">作者先在SOI上加工单层截面，再通过转移打印组装，制备出最小特征尺寸达20纳米的三维晶体硅结构。展示器件包括空气体积分数为46%的光子晶体、超构透镜，以及打印在单模光纤等不同衬底上的结构。六层光子晶体将接近一半的透射光转换为正交偏振，约为单层结构效果的7倍。这为三维纳米光子学提供了实验平台，但所提供的摘要没有证明其制造吞吐量或量产良率。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.05661" target="_blank" rel="noopener">
+          <span class="en">Three-Dimensional CMOS Integration by Stacking Flexible Foils</span>
+          <span class="zh">通过堆叠柔性薄片实现三维CMOS集成</span>
+        </a>
+      </h3>
+      <p class="authors">Agata Piacentini, Dmitry K. Polyushkin, Fatemeh Khorramshahi, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.05661" target="_blank" rel="noopener">arXiv:2612.05661</a> · 2026-12-03T13:17:02Z</p>
+      <p class="summary">
+        <span class="en">The authors demonstrate a proof of concept for 3D CMOS integration by stacking thin flexible foils, using the two-dimensional semiconductors MoS2 and WSe2. The approach addresses the processing time and complexity associated with sequentially fabricating layers in monolithic integration. It offers a different assembly route to higher device density, although the supplied abstract provides no layer-count, interconnect-performance or yield results with which to assess scaling.</span>
+        <span class="zh">作者利用二维半导体MoS2与WSe2，通过堆叠柔性薄片完成三维CMOS集成的概念验证。这种方法针对单片三维集成中逐层加工带来的耗时与工艺复杂度问题。它为提高器件密度提供了另一种组装路径，但所提供的摘要没有给出堆叠层数、互连性能或良率数据，尚难据此评估其规模扩展能力。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">Circuits &amp; Architectures</span>
+      <span class="zh">电路与架构</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04877" target="_blank" rel="noopener">
+          <span class="en">PDG-CORDIC: Posit-Guided Low-Latency Activation Functions</span>
+          <span class="zh">PDG-CORDIC：以Posit解码引导低延迟激活函数计算</span>
+        </a>
+      </h3>
+      <p class="authors">Yibo Rui, Jiajun Zhang</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04877" target="_blank" rel="noopener">arXiv:2612.04877</a> · 2026-12-03T03:02:43Z</p>
+      <p class="summary">
+        <span class="en">PDG-CORDIC uses decoded Posit fields to schedule iterations, select bypasses and terminate CORDIC computation adaptively while bounding numerical error. In a TSMC 28 nm physical-synthesis evaluation, it reports critical-path reductions of 41.7–45.2% for 12-bit tanh, 37.8–42.1% for sigmoid and 20.2–30.9% for softmax. The technique targets nonlinear-function latency in edge-AI datapaths; these are synthesis results, rather than measured silicon or end-to-end model speedups.</span>
+        <span class="zh">PDG-CORDIC利用解码后的Posit字段安排迭代、选择旁路，并在限制数值误差的条件下自适应终止CORDIC计算。在采用TSMC 28纳米工艺的物理综合评估中，12位tanh的关键路径延迟降低41.7%至45.2%，sigmoid降低37.8%至42.1%，softmax降低20.2%至30.9%。该方法面向边缘AI数据通路中的非线性函数延迟，所报告的是综合结果，并非实测芯片性能或完整模型的端到端加速。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04238" target="_blank" rel="noopener">
+          <span class="en">IPTCD: In-Pixel Temporal Change Detection in a CMOS Image Sensor</span>
+          <span class="zh">IPTCD：在CMOS图像传感器像素内检测时间变化</span>
+        </a>
+      </h3>
+      <p class="authors">Md Rahatul Islam Udoy, Cagan Ikikardes, Sumeet Kumar Gupta, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04238" target="_blank" rel="noopener">arXiv:2612.04238</a> · 2026-12-02T17:50:09Z</p>
+      <p class="summary">
+        <span class="en">IPTCD places photodetection, thresholding, state storage, temporal comparison and event generation inside a two-layer pixel to detect changes before transferring full image data. HSPICE evaluation of processing circuits using 14 nm FinFET devices reports about 78.3 pJ per 18 μs sensing cycle and 42 nW quiescent power per pixel. Floorplan estimates give a 1.38 × 1.83 μm pixel pitch and approximately 38% geometric fill factor. The design targets reduced downstream data movement, with the reported evidence coming from circuit simulation and layout estimates rather than a fabricated sensor.</span>
+        <span class="zh">IPTCD在双层像素结构内集成光电检测、阈值判断、状态存储、时间比较与事件生成，在完整图像数据传出之前识别变化。采用14纳米FinFET器件的处理电路经HSPICE评估，在18微秒感测周期内，每像素平均处理能耗约78.3皮焦，静态功耗为42纳瓦。平面布局估算的像素间距为1.38 × 1.83微米，几何填充因子约为38%。该设计旨在减少下游数据搬运，当前证据来自电路仿真与布局估算，尚非已制备传感器的实测结果。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="accelerators">
+    <h2>
+      <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
+      <span class="zh">AI加速器与存算一体</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04175" target="_blank" rel="noopener">
+          <span class="en">SoftmaxPIM: Keeping the GeMV–Softmax Pipeline Inside HBM</span>
+          <span class="zh">SoftmaxPIM：在HBM内部完成GeMV至Softmax计算流水线</span>
+        </a>
+      </h3>
+      <p class="authors">Taewoon Kang, Namhun Kim, Jihun Lee, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04175" target="_blank" rel="noopener">arXiv:2612.04175</a> · 2026-12-02T17:03:16Z</p>
+      <p class="summary">
+        <span class="en">SoftmaxPIM combines in-memory matrix-vector multiplication with a lightweight near-bank softmax unit, keeping the execution pipeline inside an HBM stack. Its approximate softmax formulation removes reduction operations and avoids host-memory transfers that otherwise limit attention acceleration. Simulations report speedups of up to 42.7× over a CPU, 2.64× over an RTX 3090 and 1.45× over the AttAcc in-memory attention accelerator. These maxima concern the evaluated pipeline and baselines; the supplied abstract does not quantify approximation-induced accuracy changes or full-model serving gains.</span>
+        <span class="zh">SoftmaxPIM将存内矩阵向量乘法与轻量级近存储体softmax单元结合，使整条计算流水线留在HBM堆栈内部。其近似softmax形式消除了归约操作，并避免了原本限制注意力计算加速的主机与存储器之间的数据传输。仿真报告相对CPU最高加速42.7倍，相对RTX 3090最高加速2.64倍，相对存内注意力加速器AttAcc最高提高1.45倍。这些最大值针对所评估的流水线与基线，所提供的摘要未量化近似计算造成的精度变化，也未给出完整模型服务的收益。</span>
       </p>
     </article>
   </section>
@@ -364,92 +436,68 @@
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.06318" target="_blank" rel="noopener">
-          <span class="en">LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration</span>
-          <span class="zh">LiteCa：以低内存特征缓存加速扩散模型</span>
+        <a href="https://arxiv.org/abs/2612.05714" target="_blank" rel="noopener">
+          <span class="en">Shape-Aware Operator Placement Improves Edge-SoC LLM Inference</span>
+          <span class="zh">按算子形状分配计算，改善边缘SoC的大模型推理</span>
         </a>
       </h3>
-      <p class="authors">Mian-Heng Shan, Cheng-De Fan, Cheng-Yu Yang, et al.</p>
+      <p class="authors">Hanzhang Ma, Qianjun Zheng, Bohua Zou, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06318" target="_blank" rel="noopener">arXiv:2612.06318</a> · 2026-12-03T18:59:52Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.05714" target="_blank" rel="noopener">arXiv:2612.05714</a> · 2026-12-03T13:54:06Z</p>
       <p class="summary">
-        <span class="en">LiteCa uses the low-rank structure of AdaLN modulation parameters to replace bulky module-level feature histories with a compact cache for Diffusion Transformers. The training-free framework reports 90–99% less feature-cache memory than module-level caching on the evaluated DiT models, alongside improved inference speed and generation quality. Adjustable rank lets users trade cache size against representation capacity, while test-time correction refines generation. The memory reduction applies to the feature cache, rather than total model or device memory.</span>
-        <span class="zh">LiteCa利用AdaLN调制参数的低秩结构，以紧凑缓存替代Diffusion Transformer中体积较大的模块级历史特征。该框架无需训练，在所测试的DiT模型上，相对模块级缓存减少90%至99%的特征缓存内存，同时报告推理速度与生成质量改善。可调秩支持在缓存大小与表示能力之间取舍，测试时校正则用于改善生成结果。这一内存降幅针对特征缓存，并非模型总内存或设备整体显存。</span>
+        <span class="en">The authors profile matrix-multiplication shapes on CPUs and NPUs, then choose NPU placements within a memory budget that accounts for shared activation buffers. Implemented as a Rockchip NPU backend for llama.cpp, the method improves average prefill/decode throughput by 32.9%/20.2% over shape-unaware first-come, first-served placement across 18 model-quantization pairs. Relative to CPU-only execution, the respective improvements are 253.8% and 12.6%, showing that selective offload benefits prefill much more strongly in this evaluation. The findings apply to the tested backend and model configurations rather than all heterogeneous SoCs.</span>
+        <span class="zh">作者先测试不同形状矩阵乘法在CPU与NPU上的表现，再在计入共享激活缓冲区的内存预算下决定哪些算子交由NPU执行。该方法以llama.cpp的Rockchip NPU后端实现，在18组模型与量化配置上，相对不考虑形状的先到先服务分配策略，平均预填充与解码吞吐量分别提高32.9%和20.2%。相对纯CPU执行，两者分别提高253.8%和12.6%，表明在这组评估中，选择性卸载对预填充的收益明显更大。结论适用于所测试的后端与模型配置，不能直接推广至所有异构SoC。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.06312" target="_blank" rel="noopener">
-          <span class="en">Training Video Diffusion World Models in Under 50 GPU Hours</span>
-          <span class="zh">以不足50 GPU小时从零训练视频扩散世界模型</span>
+        <a href="https://arxiv.org/abs/2612.03685" target="_blank" rel="noopener">
+          <span class="en">HBFCostSim Evaluates When High-Bandwidth Flash Pays Off in LLM Serving</span>
+          <span class="zh">HBFCostSim评估高带宽闪存在大模型服务中的成本收益条件</span>
         </a>
       </h3>
-      <p class="authors">Jerry Xiong, Ying Shen, Ismini Lourentzou</p>
+      <p class="authors">Taixin Li, Yuhan Que, Tianyu Liao, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06312" target="_blank" rel="noopener">arXiv:2612.06312</a> · 2026-12-03T18:59:23Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.03685" target="_blank" rel="noopener">arXiv:2612.03685</a> · 2026-12-02T11:55:07Z</p>
       <p class="summary">
-        <span class="en">WDDQ combines a highly compressed latent space, a causal diffusion decoder and a masked predictor to train a Minecraft world model from scratch in under 50 GPU hours. The authors report performance above existing open-source models without distilling pretrained visual encoders or using privileged 3D geometry. The recipe targets the training-cost barrier that often confines world-model research to fine-tuning. The reported result is specific to Minecraft, and the supplied abstract does not identify the GPU model needed to interpret the compute budget.</span>
-        <span class="zh">WDDQ结合高度压缩的潜空间、因果扩散解码器与掩码预测器，以不足50 GPU小时从零训练Minecraft世界模型。作者报告其表现超过已有开源模型，且无需蒸馏预训练视觉编码器，也不使用额外提供的三维几何信息。这套方法旨在降低训练成本，让世界模型研究不再局限于微调。结果针对Minecraft场景，所提供的摘要没有列明GPU型号，解释算力预算时仍缺少这一条件。</span>
+        <span class="en">HBFCostSim models the economics of adding high-bandwidth flash to LLM serving, combining native vLLM scheduling with architecture and data-placement choices. It calculates capital expenditure per token using throughput constrained by service-level objectives, acquisition cost, lifetime and residual value. This addresses whether lower storage cost per bit translates into lower serving cost, rather than assuming the two are equivalent. The supplied abstract introduces the framework but provides no numerical savings or universal break-even point.</span>
+        <span class="zh">HBFCostSim针对在大模型服务中引入高带宽闪存的经济性建模，将原生vLLM调度与不同架构、数据放置方案结合。它依据服务级别目标约束下的吞吐量、采购成本、使用寿命与残值，计算每Token对应的资本开支。该框架考察较低的单位比特存储成本能否转化为较低的模型服务成本，避免直接将两者等同。所提供的摘要介绍了方法，但没有给出具体节省幅度或普遍适用的盈亏平衡点。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="eda">
+    <h2>
+      <span class="en">EDA &amp; Hardware Verification</span>
+      <span class="zh">EDA与硬件验证</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.05355" target="_blank" rel="noopener">
+          <span class="en">LeanHardware Connects Designer Intent to RTL Through Lean 4 Proofs</span>
+          <span class="zh">LeanHardware通过Lean 4证明连接设计意图与RTL</span>
+        </a>
+      </h3>
+      <p class="authors">Wenji Fang, Ziyi Yang, Peichen Xie, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.05355" target="_blank" rel="noopener">arXiv:2612.05355</a> · 2026-12-03T09:42:19Z</p>
+      <p class="summary">
+        <span class="en">LeanHardware first uses executable LeanSpec models and designer feedback to clarify specifications, then generates Verilog and checks refinement proofs against those models in Lean. Across 329 designs, it reports functional correctness of 98%, 98%, 94% and 91% on VerilogEval, RTLLM, CVDP and ChipBench, respectively. With the same backbone LLM, its specification-clarification stage raises correctness from 81.5% to 96.0% on corrected benchmarks. The work addresses both ambiguous requirements and RTL implementation errors, while the formal guarantees remain relative to the clarified reference specifications.</span>
+        <span class="zh">LeanHardware先借助可执行的LeanSpec模型与设计者反馈澄清规格，再生成Verilog，并在Lean中检查其相对参考模型的精化证明。在329个设计上，该方法在VerilogEval、RTLLM、CVDP与ChipBench上的功能正确率分别为98%、98%、94%与91%。使用相同基础大模型时，规格澄清阶段在修正后的基准上将正确率从81.5%提高至96.0%。研究同时处理需求歧义与RTL实现错误，但形式化保证仍以澄清后的参考规格为依据。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.06223" target="_blank" rel="noopener">
-          <span class="en">LeVJEPA Scaling Laws Connect Pretraining Compute to Downstream Performance</span>
-          <span class="zh">LeVJEPA缩放规律连接预训练算力与下游表现</span>
+        <a href="https://arxiv.org/abs/2612.05220" target="_blank" rel="noopener">
+          <span class="en">Graph Agents Coordinate Physically Coupled DRC Repairs</span>
+          <span class="zh">图智能体协同修复物理耦合的DRC违规</span>
         </a>
       </h3>
-      <p class="authors">Andy Zeyi Liu, Haoran Sun, Yagiz Devre, et al.</p>
+      <p class="authors">Zihao Zeng, Xiaoyang Du, Haiyang Liu, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06223" target="_blank" rel="noopener">arXiv:2612.06223</a> · 2026-12-03T18:29:31Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.05220" target="_blank" rel="noopener">arXiv:2612.05220</a> · 2026-12-03T08:20:56Z</p>
       <p class="summary">
-        <span class="en">The authors study LeVJEPA encoders from 5.5 million to 1.01 billion parameters using approximately 170,000 hours of video to derive empirical pretraining scaling laws. Test loss correlates with downstream image recognition, video understanding and robotic manipulation performance across scale. Separate fits for training to convergence and roughly one pass over mostly fresh data distinguish repeated-data training from fresh-data scaling. These empirical laws inform compute allocation within the studied setup, without establishing universal scaling behaviour for all JEPA models.</span>
-        <span class="zh">作者使用约17万小时视频，研究550万至10.1亿参数的LeVJEPA编码器，并拟合预训练的经验缩放规律。跨不同规模，测试损失与图像识别、视频理解及机器人操作等下游任务表现相关。研究分别拟合训练至收敛，以及主要使用新数据训练约一遍的情形，区分重复数据训练与新数据扩展的影响。这些经验规律有助于在所研究配置内分配算力，但并未证明所有JEPA模型都遵循相同规律。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.06192" target="_blank" rel="noopener">
-          <span class="en">Mask-Driven Multi-Token Prediction Accelerates Speech LLMs</span>
-          <span class="zh">掩码驱动的多Token预测加速语音大模型</span>
-        </a>
-      </h3>
-      <p class="authors">Haoning Xu, Zhaoqing Li, Shuang Liu, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06192" target="_blank" rel="noopener">arXiv:2612.06192</a> · 2026-12-03T18:12:36Z</p>
-      <p class="summary">
-        <span class="en">MSMTP trains speech LLMs by masking contiguous acoustic-token spans in place, then predicts up to three speech tokens per forward pass in the reported K=2 setup. On an Nvidia H800, waveform synthesis is 1.34–1.77× faster than matched autoregressive baselines; four VocalNet-8B training epochs take 116 GPU hours versus 161 and 467 for two adapted alternatives. Faster generation has an accuracy tradeoff: on CosyVoice 2, English word and Chinese character error rates increase by 0.25 and 0.10 percentage points. These workload-specific gains need to be assessed together with the speech-quality cost.</span>
-        <span class="zh">MSMTP在原位置遮蔽连续声学Token片段来训练语音大模型，并在所报告的K=2设置中每次前向传播最多预测3个语音Token。在Nvidia H800上，波形合成相对匹配的自回归基线加速1.34至1.77倍；VocalNet-8B训练4轮耗时116 GPU小时，另外两种适配方法分别为161和467 GPU小时。生成提速伴随精度代价：在CosyVoice 2上，英语词错误率与中文字符错误率分别上升0.25和0.10个百分点。评估这些特定负载上的收益时，需要同时考虑语音质量损失。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.06029" target="_blank" rel="noopener">
-          <span class="en">GRID Uses Multi-Hop Dependencies for Parallel Diffusion-LLM Decoding</span>
-          <span class="zh">GRID利用多跳依赖改进扩散语言模型并行解码</span>
-        </a>
-      </h3>
-      <p class="authors">Harel Mendelman, Shaked Brody, Roi Ronen, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06029" target="_blank" rel="noopener">arXiv:2612.06029</a> · 2026-12-03T16:36:51Z</p>
-      <p class="summary">
-        <span class="en">GRID replaces direct attention-edge scores with effective resistance to account for direct and multi-hop dependencies when unmasking tokens in diffusion LLMs. The training-free sampler reports up to a 2× decoding-step speedup over the fastest competing sampler at a given quality threshold on ParallelBench. A controlled dependency benchmark also shows its advantage increasing with graph depth. Fewer decoding steps do not alone establish a matching wall-clock gain, since the supplied excerpt does not quantify graph-computation overhead.</span>
-        <span class="zh">GRID以有效电阻替代直接注意力边权，在扩散语言模型解除Token掩码时同时考虑直接依赖与多跳依赖。这种无需训练的采样器在ParallelBench上、给定质量门槛下，相对最快的对比采样器报告最高2倍的解码步数加速。受控依赖基准还显示，其优势随图深度增加而扩大。解码步数减少并不直接等于相同比例的实际耗时下降，因为所提供的摘要没有量化图计算开销。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.06007" target="_blank" rel="noopener">
-          <span class="en">DriveZip Compresses Driving VLA Tokens with Geometry and Semantics</span>
-          <span class="zh">DriveZip结合几何与语义压缩驾驶VLA视觉Token</span>
-        </a>
-      </h3>
-      <p class="authors">Lin Sha, Qinghai Miao, Min Huang, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.06007" target="_blank" rel="noopener">arXiv:2612.06007</a> · 2026-12-03T16:20:39Z</p>
-      <p class="summary">
-        <span class="en">DriveZip compresses visual tokens inside a driving vision-language-action model&#x27;s vision transformer, using actor and road cues, visual diversity and predicted relative depth to select and aggregate patches. At 10% post-compression token retention, the authors report the lowest average collision rates among the evaluated compression methods. Earlier compression aims to reduce work in subsequent visual blocks and the language model while preserving planning-relevant information. This is a relative result in the tested evaluation, without a quantified end-to-end latency or real-road safety result in the supplied excerpt.</span>
-        <span class="zh">DriveZip在驾驶视觉语言动作模型的视觉Transformer内部压缩Token，结合交通参与者、道路信息、视觉多样性与预测相对深度，选择并聚合图像块。作者报告，在压缩后仅保留10% Token时，该方法在所比较的压缩方案中取得最低平均碰撞率。提前压缩旨在同时减少后续视觉模块与语言模型的计算，并保留轨迹规划所需信息。这是特定评测中的相对结果，所提供的摘要没有给出端到端延迟的量化数据或真实道路安全验证。</span>
+        <span class="en">The authors coordinate DRC repair agents through graphs representing physical dependencies, verified repair experience and compatibility between candidate actions. Repairs combine LLM symbolic planning with deterministic geometry operations, and proposed bundles undergo full-layout joint verification before commitment. On the DAC26 DRC Benchmark, the framework reports a 91.0% reduction in design-rule violations while preserving connectivity. This targets conflicts between regional fixes, although a large violation reduction does not establish complete DRC closure.</span>
+        <span class="zh">作者通过描述物理依赖、已验证修复经验与候选动作兼容性的图结构，协调多个DRC修复智能体。修复过程将大模型的符号规划与确定性的几何操作结合，候选修复组合在提交前接受全版图联合验证。在DAC26 DRC Benchmark上，该框架报告设计规则违规数量减少91.0%，同时保持连通性。该方法针对不同区域修复相互冲突的问题，但违规数量大幅下降并不等于已经实现完整的DRC收敛。</span>
       </p>
     </article>
   </section>
@@ -477,8 +525,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-06 01:17 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-06 01:17 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-07 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-07 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
