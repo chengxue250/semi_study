@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-08">
+<meta name="edition-date" content="2026-12-09">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Memory Management Shapes Efficient Compute — Semi Research 2026-12-08</title>
+<title>Efficient Compute Depends on Data Movement and Precision — Semi Research 2026-12-09</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,16 +319,16 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Tuesday, December 8, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月8日 星期二</span>
+      <span class="en">Research digest · Wednesday, December 9, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月9日 星期三</span>
     </div>
     <h1>
-      <span class="en">Memory Management Shapes Efficient Compute</span>
-      <span class="zh">存储管理塑造高效计算</span>
+      <span class="en">Efficient Compute Depends on Data Movement and Precision</span>
+      <span class="zh">高效计算取决于数据搬运与精度管理</span>
     </h1>
     <p class="dek">
-      <span class="en">Eight preprints examine memory-device prediction, electron emission, integrated cryogenic amplification, batched NPU optimization and more efficient model serving. Evidence ranges from measured amplifier performance to TCAD-based surrogate validation and workload-specific software evaluations.</span>
-      <span class="zh">本期8篇预印本涵盖存储器件预测、电子发射、集成低温放大、NPU批量优化求解与更高效的模型服务。证据包括放大器实测、基于TCAD的代理模型验证，以及针对特定负载的软件评估。</span>
+      <span class="en">Eight preprints examine GPU graph processing, activation offloading, KV-cache handling, deterministic inference, speculative decoding and certified quantum decoding. The reading queue emphasizes systems mechanisms and distinguishes modeled limits, reported benchmarks and formal guarantees.</span>
+      <span class="zh">本期8篇预印本涵盖GPU图计算、激活卸载、KV缓存管理、确定性推理、推测解码与可认证量子纠错解码。阅读重点放在系统机制，并区分模型推演的限制、作者报告的基准结果与形式化保证。</span>
     </p>
     <div class="window">
       <span class="en">Look-back window: 7 days · 8 paper(s)</span>
@@ -336,81 +336,24 @@
     </div>
   </header>
 
-    <section class="area" id="devices">
+    <section class="area" id="accelerators">
     <h2>
-      <span class="en">Devices &amp; Materials</span>
-      <span class="zh">器件与材料</span>
+      <span class="en">Accelerators &amp; GPU Computing</span>
+      <span class="zh">加速器与GPU计算</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.07765" target="_blank" rel="noopener">
-          <span class="en">Physics-Informed Neural Operator Surrogate for FeNAND Retention Prediction</span>
-          <span class="zh">用于FeNAND保持特性预测的物理约束神经算子代理模型</span>
+        <a href="https://arxiv.org/abs/2612.11591" target="_blank" rel="noopener">
+          <span class="en">TriBIT: Triangle Counting Using Binary Tensor Core Operations</span>
+          <span class="zh">TriBIT：利用二进制Tensor Core运算进行三角形计数</span>
         </a>
       </h3>
-      <p class="authors">Gyujun Jeong, Sungwon Cho, Minji Shon, et al.</p>
+      <p class="authors">Sixte Oriol Llenas Segura, Marc Casas</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.07765" target="_blank" rel="noopener">arXiv:2612.07765</a> · 2026-12-04T16:32:18Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.11591" target="_blank" rel="noopener">arXiv:2612.11591</a> · 2026-12-07T18:02:43Z</p>
       <p class="summary">
-        <span class="en">A physics-informed neural operator predicts retention-related trap occupancy and polarization in FeNAND with an HZO/Al2O3/HZO gate stack, using physical constraints to extend predictions beyond the 1,000-second TCAD training range. In blind tests against TCAD results excluded from training, the combined retention and current-voltage models yield mean absolute threshold-voltage errors of 7.1 mV in erased states and 6.8 mV in programmed states. GPU prediction is reported to exceed TCAD retention-and-read simulation speed by a factor of one million. These results support faster device exploration, with validation against simulation rather than measured long-term retention data.</span>
-        <span class="zh">该物理约束神经算子针对采用HZO/Al2O3/HZO栅叠层的FeNAND，预测保持过程中的陷阱占据与极化状态，并利用物理约束将预测扩展至TCAD训练数据1000秒范围之外。在以未参与训练的TCAD结果进行的盲测中，保持模型与电流电压模型结合后，擦除态和编程态阈值电压的平均绝对误差分别为7.1毫伏和6.8毫伏。作者报告，GPU预测相对TCAD保持及读取仿真的加速超过100万倍。这有助于加快器件方案探索，但验证依据是仿真结果，尚非长期保持特性的实测数据。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.07694" target="_blank" rel="noopener">
-          <span class="en">First-Principles Analysis of Field-Emission Wavepackets from Graphene Nanoribbon Edges</span>
-          <span class="zh">石墨烯纳米带边缘场发射波包的第一性原理分析</span>
-        </a>
-      </h3>
-      <p class="authors">Soichiro Tsujino, Soheil Hajibaba</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.07694" target="_blank" rel="noopener">arXiv:2612.07694</a> · 2026-12-04T15:49:58Z</p>
-      <p class="summary">
-        <span class="en">Density-functional calculations matched to outgoing Airy-wave solutions distinguish electron-emission states at bare zigzag and armchair graphene nanoribbon edges. The calculated transverse wavepackets at the outer classical turning plane are about seven times wider than estimates based on projected hydrogenic 2p orbitals, implying smaller beam divergence. Zigzag emission states are predominantly edge-localized and sigma-like, while armchair states are mainly pi-like and extend into the ribbon. The work refines microscopic models for two-dimensional edge emitters; it does not report a fabricated electron source or measured beam performance.</span>
-        <span class="zh">研究将密度泛函计算与向外传播的Airy波解匹配，区分了裸露锯齿形与扶手椅形石墨烯纳米带边缘的电子发射态。在外侧经典转向面处，计算得到的横向波包宽度约为投影类氢2p轨道估算值的7倍，对应更小的束流发散。锯齿形边缘的发射态主要呈局域化的σ特征，扶手椅形边缘则主要呈π特征并延伸至纳米带内部。这项工作完善了二维边缘发射体的微观模型，未报告已制备的电子源或束流性能实测。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="circuits">
-    <h2>
-      <span class="en">Circuits &amp; Cryogenic Electronics</span>
-      <span class="zh">电路与低温电子学</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.07832" target="_blank" rel="noopener">
-          <span class="en">Three-Wave-Mixing KI-TWPA Integrates Diplexers and Bias Tees On Chip</span>
-          <span class="zh">三波混频KI-TWPA在片上集成双工器与偏置器</span>
-        </a>
-      </h3>
-      <p class="authors">Linus Hektor, Thomas Descamps, Vittorio Buccheri, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.07832" target="_blank" rel="noopener">arXiv:2612.07832</a> · 2026-12-04T17:13:50Z</p>
-      <p class="summary">
-        <span class="en">The authors demonstrate a kinetic-inductance traveling-wave parametric amplifier with integrated on-chip diplexers and bias tees, reducing reliance on external components for three-wave mixing. At 10 mK and an estimated input pump power of -47.5 dBm, measurements show 13.4 dB mean true gain over 1.63 GHz and a 6.1 dB mean signal-to-noise improvement across that band. Qubit-based calibration gives added noise of 1.3 ± 0.1 photons near 5.5 GHz. This is measured progress toward integrated cryogenic microwave amplification, with two-level-system dielectric loss identified as the main performance limitation.</span>
-        <span class="zh">作者展示了一种在片上集成双工器与偏置器的动能电感行波参量放大器，减少三波混频运行对外部组件的依赖。在10毫开尔文、估算输入泵浦功率为-47.5 dBm的条件下，实测在1.63 GHz带宽内的平均真实增益为13.4 dB，同频段平均信噪比改善6.1 dB。基于量子比特的标定给出5.5 GHz附近的附加噪声为1.3 ± 0.1个光子。这为集成低温微波放大提供了实测进展，作者将两能级系统主导的介电损耗识别为主要性能限制。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="accelerators">
-    <h2>
-      <span class="en">Accelerators &amp; NPU Computing</span>
-      <span class="zh">加速器与NPU计算</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.07691" target="_blank" rel="noopener">
-          <span class="en">Shared-Matrix Batched PDLP Accelerates Multi-Trajectory Feasibility Search on Ascend NPUs</span>
-          <span class="zh">利用共享矩阵批量PDLP在Ascend NPU上加速多轨迹可行解搜索</span>
-        </a>
-      </h3>
-      <p class="authors">Longfei Wang, Junyan Liu, Fan Zhang, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.07691" target="_blank" rel="noopener">arXiv:2612.07691</a> · 2026-12-04T15:49:27Z</p>
-      <p class="summary">
-        <span class="en">MT-FP batches linear-programming projections from multiple feasibility-pump trajectories on an Ascend NPU, exploiting their shared constraint matrix through sparse matrix–dense matrix multiplication. Each trajectory retains independent step sizes, restart rules and termination decisions. Across 159 MIPLIB 2017 instances with three seeds and a 600-second limit, eight trajectories increase feasible runs from 136 to 148 compared with a single-trajectory sparse matrix-vector baseline. The result shows a route for using NPUs in mixed-integer optimization, while feasible-run counts do not establish better optimality gaps or universal solver speedups.</span>
-        <span class="zh">MT-FP在Ascend NPU上批量执行多条可行性泵轨迹的线性规划投影，利用共享约束矩阵将计算转化为稀疏矩阵与稠密矩阵乘法。每条轨迹仍可独立调整步长、重启规则与终止条件。在159个MIPLIB 2017实例、每实例3个随机种子和600秒时限的测试中，8条轨迹将找到可行解的运行次数从单轨迹稀疏矩阵向量乘法基线的136次提高至148次。结果展示了NPU用于混合整数优化的一条路径，但可行解运行次数的增加并不证明最优性间隙更小，也不代表求解器普遍加速。</span>
+        <span class="en">TriBIT combines bitmap compression with GPU Tensor Core bitwise operations to reduce the memory and data-movement costs of graph triangle counting. Across 810 SuiteSparse graphs, the authors report single-GPU geometric-mean speedups of 4.63–213.61× over the approaches compared. On 32 GPUs, the system processes graphs with more than 128 billion edges at 381 billion triangles per second. The results demonstrate an additional use for Tensor Cores beyond neural-network arithmetic, with speedups tied to the selected graphs and baselines.</span>
+        <span class="zh">TriBIT将位图压缩与GPU Tensor Core位运算结合，降低图三角形计数的内存占用和数据搬运成本。在810张SuiteSparse图上，作者报告相对所比较方法的单GPU几何平均加速为4.63至213.61倍。在32块GPU上，系统处理超过1280亿条边的图，吞吐量达到每秒3810亿个三角形。这展示了Tensor Core在神经网络运算之外的用途，加速幅度仍取决于所选图数据与对照方法。</span>
       </p>
     </article>
   </section>
@@ -421,62 +364,113 @@
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.07902" target="_blank" rel="noopener">
-          <span class="en">CENTS Co-Designs CXL-Hybrid Memory and Remote KV Caching</span>
-          <span class="zh">CENTS协同设计CXL混合存储与远程KV缓存</span>
+        <a href="https://arxiv.org/abs/2612.11707" target="_blank" rel="noopener">
+          <span class="en">StayPut: Activation Offloading Under CPU–GPU Transfer and Optimizer Limits</span>
+          <span class="zh">StayPut：受CPU–GPU传输与优化器限制约束的激活卸载</span>
         </a>
       </h3>
-      <p class="authors">Hakbeom Jang, Inho Song, Younghun Min, et al.</p>
+      <p class="authors">Xun Zhou, Zhufan Gu, Hui Feng</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.07902" target="_blank" rel="noopener">arXiv:2612.07902</a> · 2026-12-04T18:09:30Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.11707" target="_blank" rel="noopener">arXiv:2612.11707</a> · 2026-12-07T18:58:57Z</p>
       <p class="summary">
-        <span class="en">CENTS combines CXL-hybrid memory hardware, explicit device-DRAM staging and GPUDirect RDMA to serve a terabyte-scale shared KV pool with a small DRAM footprint. It retains 82.7%, 95.2% and 75.5% of DRAM-only throughput on Opus 4.5 coding-agent, Kimi-K2 coding-agent and LMSYS-Chat-1M workloads, respectively. On the chat workload, throughput is 1.70× that of optimized software-managed DRAM–SSD caching and 2.04× that of SSD-backed caching. The results quantify a capacity–throughput trade-off, while the supplied abstract does not provide dollar-denominated total-cost savings.</span>
-        <span class="zh">CENTS将CXL混合存储硬件、显式管理的设备DRAM暂存空间与GPUDirect RDMA结合，以较小的DRAM占用支撑TB级共享KV缓存池。在Opus 4.5编程智能体、Kimi-K2编程智能体和LMSYS-Chat-1M负载上，其吞吐量分别达到纯DRAM方案的82.7%、95.2%和75.5%。在聊天负载上，吞吐量分别为优化后的软件管理DRAM–SSD缓存和SSD缓存方案的1.70倍与2.04倍。这些结果量化了容量与吞吐量的权衡，但所提供的摘要未给出以货币计量的总成本节省。</span>
+        <span class="en">StayPut jointly plans activation write-outs, recomputation, streamed reads and optimizer placement for CPU–GPU superchips. An analytical event-driven study of three Transformers at 8K–128K tokens per micro-batch finds that write-out timing, CPU Adam execution and HBM read-back space remain constraints despite high NVLink-C2C bandwidth. For Llama-13B, the modeled Adam step on half a Grace CPU takes 2.08 seconds, up to 6.1× a GB200 GPU&#x27;s backward pass. The work explains why host-memory capacity alone cannot predict offloading benefits; the supplied evidence is model-based rather than an end-to-end hardware benchmark.</span>
+        <span class="zh">StayPut针对CPU–GPU超级芯片，联合规划激活写出、重计算、流式读入与优化器放置。研究用解析事件驱动模型分析3种Transformer、每微批次8K至128K Token的情形，发现即使NVLink-C2C带宽很高，写出时机、CPU执行Adam的耗时以及回读所需HBM空间仍构成约束。对于Llama-13B，半颗Grace CPU执行Adam步骤的建模耗时为2.08秒，最高达到GB200 GPU反向传播时间的6.1倍。该工作解释了为何不能仅凭主机内存容量判断卸载收益，其证据来自模型分析，而非端到端硬件基准测试。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.07603" target="_blank" rel="noopener">
-          <span class="en">StateTier Keeps Running Recurrent States Exact and Resting Copies Compressed</span>
-          <span class="zh">StateTier精确保存运行中循环状态，压缩静置副本</span>
+        <a href="https://arxiv.org/abs/2612.11674" target="_blank" rel="noopener">
+          <span class="en">Sieve: Adaptive Late Materialization of FP8 KV for Sparse-Attention Prefill</span>
+          <span class="zh">Sieve：稀疏注意力预填充中FP8 KV的自适应延迟转换</span>
         </a>
       </h3>
-      <p class="authors">Runguo Li, Dezhen Lu, Lingxiang Gao</p>
-      <p class="affil">Swan College, Central South University of Forestry and Technology / University of Illinois Urbana-Champaign / University of Tübingen</p>
-      <p class="venue"><a href="https://arxiv.org/abs/2612.07603" target="_blank" rel="noopener">arXiv:2612.07603</a> · 2026-12-04T14:57:40Z</p>
+      <p class="authors">Siran Liu, Changxu Shao, Jie Hu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.11674" target="_blank" rel="noopener">arXiv:2612.11674</a> · 2026-12-07T18:49:45Z</p>
       <p class="summary">
-        <span class="en">StateTier assigns each hybrid-LLM request one fp32 running recurrent state while storing resting snapshots and cached prefixes as on-demand int8 checkpoints in a shared elastic memory pool. The analysis distinguishes repeatedly accumulated rounding error in active states from one-time snapshot error, proving a bound when resting states are quantized along the value axis. The visible abstract reports preservation of fp32 accuracy across production models from two architecture families, but truncates before giving throughput results. The approach targets concurrency limited by state storage without requiring continuous low-precision updates to the running state.</span>
-        <span class="zh">StateTier为混合架构大模型的每个请求保留一份fp32运行中循环状态，将静置快照与前缀缓存按需存为int8检查点，并使用共享的弹性内存池。分析区分了运行状态中反复累积的舍入误差与快照的一次性误差，并证明沿值轴量化静置状态时的误差界。可见摘要报告，在来自两个架构家族的生产模型上保持了fp32精度水平，但摘要在给出吞吐量结果前已截断。该方法针对状态存储限制并发的问题，同时避免持续以低精度更新运行状态。</span>
+        <span class="en">Sieve stores KV in FP8 while computing sparse attention in BF16, choosing on the GPU whether to convert only selected entries or the entire context for each request. The motivating workloads append up to 2K tokens to 64K–208K-token contexts, read only 5–31% of the cache per GPU and select each accessed entry for about 11 queries. A dedicated warp group overlaps conversion with a persistent attention kernel, targeting repeated conversion and unnecessary full-cache expansion. The supplied abstract explains the mechanism but is truncated before numerical performance results.</span>
+        <span class="zh">Sieve以FP8存储KV、以BF16计算稀疏注意力，并在GPU上逐请求选择仅转换被选条目，还是转换整个上下文。其分析的负载向64K至208K Token的上下文追加不超过2K Token，每块GPU只读取缓存的5%至31%，且每个被读取条目平均被约11个查询选中。专用warp组将转换与持久化注意力内核重叠执行，以减少重复转换和不必要的全缓存展开。所提供的摘要说明了机制，但在给出数值性能结果前已截断。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.07680" target="_blank" rel="noopener">
-          <span class="en">Rider Reuses KV States While Preserving Diffusion-Model Rollback</span>
-          <span class="zh">Rider在保留扩散语言模型回退能力的同时复用KV状态</span>
+        <a href="https://arxiv.org/abs/2612.11620" target="_blank" rel="noopener">
+          <span class="en">What Learned KV-Cache Compensation Actually Repairs</span>
+          <span class="zh">学习式KV缓存补偿究竟修复了什么</span>
         </a>
       </h3>
-      <p class="authors">Xuning He, Qingyuan Shi, Binghuan Wang, et al.</p>
+      <p class="authors">Satyam Rai</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.07680" target="_blank" rel="noopener">arXiv:2612.07680</a> · 2026-12-04T15:44:26Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.11620" target="_blank" rel="noopener">arXiv:2612.11620</a> · 2026-12-07T18:22:13Z</p>
       <p class="summary">
-        <span class="en">Rider caches KV states and outputs at positions whose predictions remain consistent across consecutive recomputations in rollback-capable diffusion language models. Periodic refresh and restored local computation after token changes keep cached positions revisable, while a confidence-drop threshold suppresses ineffective rollbacks. The method addresses full-sequence recomputation costs caused by local corrections. The supplied abstract is truncated before numerical evaluation results, so it does not support a quantified speedup or quality claim here.</span>
-        <span class="zh">Rider面向支持回退的扩散语言模型，对连续重计算中预测保持一致的位置缓存KV状态与输出。通过定期刷新，以及在Token变化后恢复局部计算，缓存位置仍可被修订；置信度下降阈值则用于抑制无效回退。该方法针对局部纠错引发整段序列重计算的成本问题。所提供的摘要在数值评估结果之前截断，因此本期无法据此给出量化加速幅度或质量结论。</span>
+        <span class="en">CalKV uses two small networks to compensate for mean keys and values of discarded tokens, but its gains require joint calibration across compressed layers. Substituting another document&#x27;s statistics retains 82–92% of the gain, while an equally sized adapter receiving no statistics matches it on both tested models. These controls suggest that much of the benefit repairs a systematic model shift rather than reconstructing discarded content. The finding could simplify cache-compression designs, although the document-specific contribution varies with model size and the reported controls cover two models.</span>
+        <span class="zh">CalKV用两个小型网络补偿被丢弃Token的平均键和值，但收益依赖对各压缩层进行联合校准。换用另一篇文档的统计量后，仍可保留82%至92%的收益；同等大小、完全不接收统计量的适配器，在两种受测模型上也能达到相当效果。这些对照表明，大部分收益来自修复系统性的模型偏移，而非重建被丢弃的内容。该发现可能简化缓存压缩设计，但文档特定信息的贡献随模型规模变化，上述对照也仅覆盖两种模型。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.07778" target="_blank" rel="noopener">
-          <span class="en">Compact Prefix Identity Preserves KV-Cache Trace Replay</span>
-          <span class="zh">以紧凑前缀标识保留KV缓存轨迹回放能力</span>
+        <a href="https://arxiv.org/abs/2612.11575" target="_blank" rel="noopener">
+          <span class="en">SamePath: Deterministic LLM Inference Across GPU Generations and Vendors</span>
+          <span class="zh">SamePath：跨GPU代际与厂商的确定性大模型推理</span>
         </a>
       </h3>
-      <p class="authors">Zixin Jia, Chengzhu Zhang, Siwei Chen, et al.</p>
+      <p class="authors">Yifei Wang, Jianxing Qin, Hancheng Ye, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.07778" target="_blank" rel="noopener">arXiv:2612.07778</a> · 2026-12-04T16:41:29Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.11575" target="_blank" rel="noopener">arXiv:2612.11575</a> · 2026-12-07T17:53:07Z</p>
       <p class="summary">
-        <span class="en">The authors reconstruct shared complete-prefix KV identity using one parent reference and one fresh-block count per request, preserving serial replay under specified state and policy assumptions. Across six public traces, twelve x86 PrefixSim comparisons agree on aggregate counts and parsed-hole digests, with each policy covering 1,113,046 requests. In two 20,000-request windows, chronological encoding uses 24.7–26.3% fewer compressed identity bytes on TraceB and 10.4–10.7% fewer on Chutes than an exact sorted trie under matched codecs. A synthetic example reverses that size ordering under zstd, showing that compression gains depend on the trace and codec rather than constituting a universal bound.</span>
-        <span class="zh">作者使用每个请求的一项父引用与一个新增块计数，重建完整提示词前缀共享的KV标识关系，并在给定状态和策略假设下保持串行回放。在6份公开轨迹的12组x86 PrefixSim对照中，源数据与解码数据的聚合计数及解析空洞摘要一致，每种策略覆盖1,113,046个请求。在两个各含20,000个请求的窗口中，使用相同编解码器时，按时间顺序编码相对精确排序字典树，在TraceB上减少24.7%至26.3%的压缩标识字节，在Chutes上减少10.4%至10.7%。一个采用zstd的合成示例却使体积排序反转，说明压缩收益取决于轨迹与编解码器，不能视为普遍成立的界限。</span>
+        <span class="en">SamePath reports bit-identical inference for BF16 model checkpoints across Nvidia and AMD GPUs by preserving the arithmetic operations and their order for every output value. The invariant spans request batching, scheduling, parallelism and lower-level execution, addressing sources of nondeterminism throughout the serving stack. This could support reproducible evaluation and verifiable serving across hardware fleets. The supplied abstract is truncated before the full hardware coverage and performance overheads, so it does not establish the cost of that guarantee.</span>
+        <span class="zh">SamePath报告，通过为每个输出值保持相同的算术运算及执行顺序，可使BF16模型检查点在Nvidia与AMD GPU上获得逐比特一致的推理结果。这一约束贯穿请求组批、调度、并行策略与底层执行，针对服务栈各层的非确定性来源。它可为跨硬件集群的可复现评估与可验证服务提供支持。所提供的摘要在完整硬件覆盖范围与性能开销之前截断，因此尚不能据此确定实现这一保证的成本。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.11533" target="_blank" rel="noopener">
+          <span class="en">LoopMax: Aggressive Speculative Decoding for Looped Transformers</span>
+          <span class="zh">LoopMax：面向循环Transformer的积极推测解码</span>
+        </a>
+      </h3>
+      <p class="authors">Haiquan Lu, Zigeng Chen, Xinchao Wang</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.11533" target="_blank" rel="noopener">arXiv:2612.11533</a> · 2026-12-07T17:23:36Z</p>
+      <p class="summary">
+        <span class="en">LoopMax reuses a looped Transformer&#x27;s pretrained weights and final-loop prefix KV cache to draft multiple tokens at shallow depth. It also speculates across recurrent depths, allowing several proposed blocks to share one full-depth verification pass. Across three looped Transformers and seven benchmarks, the authors report an average 9.9× acceleration of autoregressive decoding. The result targets the latency created by repeated use of shared blocks, with applicability demonstrated for looped models rather than Transformers generally.</span>
+        <span class="zh">LoopMax复用循环Transformer的预训练权重和最终循环层的前缀KV缓存，在较浅深度并行生成多个草稿Token。它还沿循环深度进行推测，使多个候选块共享一次完整深度的验证。在3种循环Transformer和7项基准上，作者报告自回归解码平均加速9.9倍。该结果针对共享模块反复执行带来的延迟，已展示的适用范围是循环模型，不能直接推广至所有Transformer。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.11484" target="_blank" rel="noopener">
+          <span class="en">MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</span>
+          <span class="zh">MiniMax-M4：在算力约束下扩展模型能力</span>
+        </a>
+      </h3>
+      <p class="authors">MiniMax, Alan Shen, An Chen, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.11484" target="_blank" rel="noopener">arXiv:2612.11484</a> · 2026-12-07T16:59:01Z</p>
+      <p class="summary">
+        <span class="en">MiniMax-M4 is an open-weight multimodal MoE model with 2.74 trillion total parameters, 66 billion active parameters per token and a one-million-token context window. Its systems design combines MiniMax Sparse Attention 2 with MFlashKV, which the authors say offloads runtime KV caches directly to SSDs without compromising latency. Training also distributes specialist reinforcement learning across clusters before consolidating capabilities through multi-teacher on-policy distillation. The paper connects model scaling to HBM limits and heterogeneous accelerators, but the supplied abstract gives no detailed latency measurements to assess the SSD-offloading claim.</span>
+        <span class="zh">MiniMax-M4是一款开放权重的多模态MoE模型，总参数量2.74万亿，每Token激活660亿参数，支持100万Token上下文窗口。其系统设计结合MiniMax Sparse Attention 2与MFlashKV，作者称可将运行时KV缓存直接卸载至SSD而不损失延迟表现。训练还将专业领域强化学习分布到多个集群，再通过多教师同策略蒸馏整合能力。论文将模型扩展与HBM限制、异构加速器联系起来，但所提供的摘要没有足以评估SSD卸载宣称的详细延迟测量。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Computing &amp; Error Correction</span>
+      <span class="zh">量子计算与纠错</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.11630" target="_blank" rel="noopener">
+          <span class="en">Certified Training Removes Low-Weight Failures of Neural Quantum Error Correction Decoders</span>
+          <span class="zh">可认证训练消除神经量子纠错解码器的低权重故障失效</span>
+        </a>
+      </h3>
+      <p class="authors">Kazi Mahathir Rahman, Kazi Yeasir Arafat</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.11630" target="_blank" rel="noopener">arXiv:2612.11630</a> · 2026-12-07T18:27:20Z</p>
+      <p class="summary">
+        <span class="en">Exact enumeration finds neural surface-code decoders failing on fault pairs that average error-rate tests can overlook: 27 of 1.4 million pairs at distance 5 and 8 of 18.1 million at distance 7 for the studied GNN. Training against the exhaustive search removes all pair failures in five distance-5 seeds and three distance-7 seeds. At distance 5 this supplies the full correction guarantee for up to two faults, while the distance-7 result leaves three-fault sets uncertified. The work makes rare decoder failures auditable, with the reported low-noise crossover lying below present hardware noise levels.</span>
+        <span class="zh">精确枚举发现，神经表面码解码器会在平均错误率测试容易遗漏的故障对上失效：受测GNN在码距5的140万组故障对中失败27组，在码距7的1810万组中失败8组。以穷举搜索为基础的训练，在码距5的5个随机种子和码距7的3个随机种子中均消除了全部故障对失效。码距5因此获得纠正至多两个故障的完整保证，码距7的三故障组合则尚未认证。这项工作使罕见解码失败可以被审计，但报告中的低噪声性能交叉点仍低于当前硬件的噪声水平。</span>
       </p>
     </article>
   </section>
@@ -504,8 +498,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-08 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-08 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-09 01:15 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-09 01:15 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
