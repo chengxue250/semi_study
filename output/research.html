@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-09">
+<meta name="edition-date" content="2026-12-10">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Efficient Compute Depends on Data Movement and Precision — Semi Research 2026-12-09</title>
+<title>Shared Memory and Smaller Models Reduce Inference Costs — Semi Research 2026-12-10</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,16 +319,16 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Wednesday, December 9, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月9日 星期三</span>
+      <span class="en">Research digest · Thursday, December 10, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月10日 星期四</span>
     </div>
     <h1>
-      <span class="en">Efficient Compute Depends on Data Movement and Precision</span>
-      <span class="zh">高效计算取决于数据搬运与精度管理</span>
+      <span class="en">Shared Memory and Smaller Models Reduce Inference Costs</span>
+      <span class="zh">共享内存与模型压缩降低推理开销</span>
     </h1>
     <p class="dek">
-      <span class="en">Eight preprints examine GPU graph processing, activation offloading, KV-cache handling, deterministic inference, speculative decoding and certified quantum decoding. The reading queue emphasizes systems mechanisms and distinguishes modeled limits, reported benchmarks and formal guarantees.</span>
-      <span class="zh">本期8篇预印本涵盖GPU图计算、激活卸载、KV缓存管理、确定性推理、推测解码与可认证量子纠错解码。阅读重点放在系统机制，并区分模型推演的限制、作者报告的基准结果与形式化保证。</span>
+      <span class="en">Eight preprints examine CXL data sharing, GPU resource scheduling, portable kernels, MoE execution, low-bit translation and quantum state preparation. Hardware measurements, model studies and predicted savings are identified separately in the summaries.</span>
+      <span class="zh">本期8篇预印本涉及CXL数据共享、GPU资源调度、可移植内核、MoE执行、低比特翻译及量子态制备。摘要分别说明硬件测量、模型研究与预测收益的证据范围。</span>
     </p>
     <div class="window">
       <span class="en">Look-back window: 7 days · 8 paper(s)</span>
@@ -338,22 +338,52 @@
 
     <section class="area" id="accelerators">
     <h2>
-      <span class="en">Accelerators &amp; GPU Computing</span>
-      <span class="zh">加速器与GPU计算</span>
+      <span class="en">Accelerators &amp; Memory Systems</span>
+      <span class="zh">加速器与存储系统</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.11591" target="_blank" rel="noopener">
-          <span class="en">TriBIT: Triangle Counting Using Binary Tensor Core Operations</span>
-          <span class="zh">TriBIT：利用二进制Tensor Core运算进行三角形计数</span>
+        <a href="https://arxiv.org/abs/2612.13683" target="_blank" rel="noopener">
+          <span class="en">OmniCXL: Streaming Speech Generation over CXL Shared Memory</span>
+          <span class="zh">OmniCXL：通过CXL共享内存实现流式语音生成</span>
         </a>
       </h3>
-      <p class="authors">Sixte Oriol Llenas Segura, Marc Casas</p>
+      <p class="authors">Mujahid Al Rafi, Lihan Hu, Younghoon Min, Jongryool Kim</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.11591" target="_blank" rel="noopener">arXiv:2612.11591</a> · 2026-12-07T18:02:43Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13683" target="_blank" rel="noopener">arXiv:2612.13683</a> · 2026-12-08T18:56:01Z</p>
       <p class="summary">
-        <span class="en">TriBIT combines bitmap compression with GPU Tensor Core bitwise operations to reduce the memory and data-movement costs of graph triangle counting. Across 810 SuiteSparse graphs, the authors report single-GPU geometric-mean speedups of 4.63–213.61× over the approaches compared. On 32 GPUs, the system processes graphs with more than 128 billion edges at 381 billion triangles per second. The results demonstrate an additional use for Tensor Cores beyond neural-network arithmetic, with speedups tied to the selected graphs and baselines.</span>
-        <span class="zh">TriBIT将位图压缩与GPU Tensor Core位运算结合，降低图三角形计数的内存占用和数据搬运成本。在810张SuiteSparse图上，作者报告相对所比较方法的单GPU几何平均加速为4.63至213.61倍。在32块GPU上，系统处理超过1280亿条边的图，吞吐量达到每秒3810亿个三角形。这展示了Tensor Core在神经网络运算之外的用途，加速幅度仍取决于所选图数据与对照方法。</span>
+        <span class="en">OmniCXL uses a CXL memory pool to exchange large initialization objects and small streaming chunks between speech-generation stages without cross-host atomic read-modify-write operations. On three Nvidia H200 hosts with 60 requests in flight, the authors report 37.6% lower mean time to first audio and 42.8% lower mean end-to-end latency than the pipeline&#x27;s default Mooncake RDMA transport. Mixing 16 KiB and 4 MiB buffers also cuts reserved payload capacity by 94.6% against an equally numerous set of 4 MiB buffers. These measurements support shared memory as a transport option for the tested speech pipeline, with benefits tied to its traffic mix and concurrency.</span>
+        <span class="zh">OmniCXL利用CXL内存池，在语音生成各阶段之间交换大型初始化对象与小型流式数据块，无需跨主机原子读改写操作。在3台搭载Nvidia H200的主机、60个并发请求下，作者报告，相比流水线默认的Mooncake RDMA传输，平均首音频时间降低37.6%，平均端到端延迟降低42.8%。混合使用16 KiB与4 MiB缓冲区，相较于数量相同且统一为4 MiB的缓冲区，还将预留载荷容量减少94.6%。这些实测支持将共享内存用于所测语音流水线传输，但收益取决于流量构成与并发规模。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.13607" target="_blank" rel="noopener">
+          <span class="en">TraCT: Rack-Scale Disaggregated LLM Serving with a CXL Shared KV Cache</span>
+          <span class="zh">TraCT：利用CXL共享KV缓存实现机架级大模型分离式服务</span>
+        </a>
+      </h3>
+      <p class="authors">Dongha Yoon, Junesoo Kang, Younghoon Min, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13607" target="_blank" rel="noopener">arXiv:2612.13607</a> · 2026-12-08T18:01:46Z</p>
+      <p class="summary">
+        <span class="en">TraCT unifies KV-cache handoff and prefix reuse in CXL shared memory, using software protocols to handle devices without cross-host atomics or cache coherence. At 100 concurrent sessions on a one-prefill/one-decode ShareGPT workload, it reports mean and P99 time to first token lower by factors of 2.6 and 3.0, respectively, and 1.9× the goodput of LMCache. A separate two-prefill/two-decode agentic test reports 1.4× MooncakeStore&#x27;s request throughput at 16 concurrent sessions. The work connects CXL&#x27;s memory-sharing capability to serving performance, with results specific to the evaluated configurations and baselines.</span>
+        <span class="zh">TraCT在CXL共享内存中统一实现KV缓存交接与前缀复用，通过软件协议处理设备缺少跨主机原子操作和缓存一致性的问题。在单预填充、单解码工作节点配置的ShareGPT负载、100个并发会话下，作者报告平均及P99首Token时间分别缩短至LMCache的约1/2.6和1/3.0，有效吞吐量达到其1.9倍。另一项双预填充、双解码工作节点配置的智能体测试，在16个并发会话下实现MooncakeStore的1.4倍请求吞吐量。这项工作将CXL共享内存能力与服务性能联系起来，结果仍对应特定配置及比较基线。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.13541" target="_blank" rel="noopener">
+          <span class="en">dLLMSlice: Elastic GPU Sharing for Diffusion LLM Serving</span>
+          <span class="zh">dLLMSlice：面向扩散大模型服务的弹性GPU共享</span>
+        </a>
+      </h3>
+      <p class="authors">Mona Moghadampanah, Adib Rezaei Shahmirzadi, Farhana Amin, Dimitrios S. Nikolopoulos</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13541" target="_blank" rel="noopener">arXiv:2612.13541</a> · 2026-12-08T17:19:50Z</p>
+      <p class="summary">
+        <span class="en">dLLMSlice makes diffusion-LLM KV-cache refresh preemptible at Transformer-layer boundaries and reallocates GPU streaming multiprocessors between costly Refresh and lightweight Reuse phases. At 80% latency-SLO attainment, it reports 7–30% more serving capacity than Sangam on A100 and 5–30% more on L40S across the tested models and workloads. The mechanism reduces blocking without recomputing completed layers, making its relevance strongest for diffusion serving with this alternating refresh/reuse structure.</span>
+        <span class="zh">dLLMSlice让扩散大模型的KV缓存刷新可以在Transformer层边界被抢占，并在开销较大的Refresh阶段与轻量Reuse阶段之间重新分配GPU流式多处理器。在延迟SLO达标率为80%的条件下，作者报告，在所测模型与负载中，相比Sangam，A100上的服务容量提高7%至30%，L40S上提高5%至30%。这一机制无需重算已完成层即可减少阻塞，主要适用于具有刷新与复用交替结构的扩散模型服务。</span>
       </p>
     </article>
   </section>
@@ -364,113 +394,83 @@
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.11707" target="_blank" rel="noopener">
-          <span class="en">StayPut: Activation Offloading Under CPU–GPU Transfer and Optimizer Limits</span>
-          <span class="zh">StayPut：受CPU–GPU传输与优化器限制约束的激活卸载</span>
+        <a href="https://arxiv.org/abs/2612.13627" target="_blank" rel="noopener">
+          <span class="en">Blaze: Portable ML Compilation from Plain Loops</span>
+          <span class="zh">Blaze：从普通循环出发的可移植机器学习编译</span>
         </a>
       </h3>
-      <p class="authors">Xun Zhou, Zhufan Gu, Hui Feng</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.11707" target="_blank" rel="noopener">arXiv:2612.11707</a> · 2026-12-07T18:58:57Z</p>
+      <p class="authors">Manjeet Singh</p>
+      <p class="affil">maderix</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13627" target="_blank" rel="noopener">arXiv:2612.13627</a> · 2026-12-08T18:14:05Z</p>
       <p class="summary">
-        <span class="en">StayPut jointly plans activation write-outs, recomputation, streamed reads and optimizer placement for CPU–GPU superchips. An analytical event-driven study of three Transformers at 8K–128K tokens per micro-batch finds that write-out timing, CPU Adam execution and HBM read-back space remain constraints despite high NVLink-C2C bandwidth. For Llama-13B, the modeled Adam step on half a Grace CPU takes 2.08 seconds, up to 6.1× a GB200 GPU&#x27;s backward pass. The work explains why host-memory capacity alone cannot predict offloading benefits; the supplied evidence is model-based rather than an end-to-end hardware benchmark.</span>
-        <span class="zh">StayPut针对CPU–GPU超级芯片，联合规划激活写出、重计算、流式读入与优化器放置。研究用解析事件驱动模型分析3种Transformer、每微批次8K至128K Token的情形，发现即使NVLink-C2C带宽很高，写出时机、CPU执行Adam的耗时以及回读所需HBM空间仍构成约束。对于Llama-13B，半颗Grace CPU执行Adam步骤的建模耗时为2.08秒，最高达到GB200 GPU反向传播时间的6.1倍。该工作解释了为何不能仅凭主机内存容量判断卸载收益，其证据来自模型分析，而非端到端硬件基准测试。</span>
+        <span class="en">Blaze separates typed mathematical loops from declarative execution schedules and lowers them through an MLIR compiler targeting six native backends. Its hardware-neutral tile representation supports a 23-format quantization registry, with verification stages that include Lean 4 theorems and per-compilation Z3 checks. The design addresses the cost of maintaining hardware-specific kernels across vendors, but the supplied abstract does not provide throughput results to establish performance parity across those backends.</span>
+        <span class="zh">Blaze将带类型的数学循环与声明式执行调度分离，再通过MLIR编译器降低到六类原生后端。其硬件无关的分块表示支持包含23种格式的量化注册表，验证流程包括Lean 4定理及逐次编译的Z3检查。这一设计针对跨厂商维护硬件专用内核的成本，但所提供的摘要未给出吞吐量结果，尚不能据此判断不同后端的性能是否相当。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.11674" target="_blank" rel="noopener">
-          <span class="en">Sieve: Adaptive Late Materialization of FP8 KV for Sparse-Attention Prefill</span>
-          <span class="zh">Sieve：稀疏注意力预填充中FP8 KV的自适应延迟转换</span>
+        <a href="https://arxiv.org/abs/2612.13265" target="_blank" rel="noopener">
+          <span class="en">How Predictable Is Expert Routing in MoE Models?</span>
+          <span class="zh">MoE模型的专家路由究竟有多可预测？</span>
         </a>
       </h3>
-      <p class="authors">Siran Liu, Changxu Shao, Jie Hu, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.11674" target="_blank" rel="noopener">arXiv:2612.11674</a> · 2026-12-07T18:49:45Z</p>
+      <p class="authors">Daize Dong, Ximeng Sun, Shwai He, et al.</p>
+      <p class="affil">AMD / Rutgers University / University of Maryland</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13265" target="_blank" rel="noopener">arXiv:2612.13265</a> · 2026-12-08T14:26:19Z</p>
       <p class="summary">
-        <span class="en">Sieve stores KV in FP8 while computing sparse attention in BF16, choosing on the GPU whether to convert only selected entries or the entire context for each request. The motivating workloads append up to 2K tokens to 64K–208K-token contexts, read only 5–31% of the cache per GPU and select each accessed entry for about 11 queries. A dedicated warp group overlaps conversion with a persistent attention kernel, targeting repeated conversion and unnecessary full-cache expansion. The supplied abstract explains the mechanism but is truncated before numerical performance results.</span>
-        <span class="zh">Sieve以FP8存储KV、以BF16计算稀疏注意力，并在GPU上逐请求选择仅转换被选条目，还是转换整个上下文。其分析的负载向64K至208K Token的上下文追加不超过2K Token，每块GPU只读取缓存的5%至31%，且每个被读取条目平均被约11个查询选中。专用warp组将转换与持久化注意力内核重叠执行，以减少重复转换和不必要的全缓存展开。所提供的摘要说明了机制，但在给出数值性能结果前已截断。</span>
+        <span class="en">A study of sixteen MoE models finds about 90% of next-token expert activation predictable in its framework, falling to roughly 18% after 64 decoding steps. A trained predictor recovers about half of the next-step predictability, with the remainder dependent on tokens not yet sampled. Planning expert caching over token windows saves 12–14% of modeled decode time for a single user over a slow link. The result helps bound the opportunity for expert prefetching, while the reported time savings come from modeling rather than an end-to-end deployment measurement.</span>
+        <span class="zh">一项覆盖16种MoE模型的研究发现，在其分析框架下，下一个Token的专家激活约有90%可预测，而在64个解码步骤后降至约18%。训练出的预测器可恢复约一半的下一步可预测信息，其余部分依赖尚未采样的Token。在慢速链路、单用户场景中，按Token窗口规划专家缓存可节省12%至14%的建模解码时间。这一结果有助于界定专家预取的收益空间，但所报时间节省来自模型推演，而非端到端部署实测。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.11620" target="_blank" rel="noopener">
-          <span class="en">What Learned KV-Cache Compensation Actually Repairs</span>
-          <span class="zh">学习式KV缓存补偿究竟修复了什么</span>
+        <a href="https://arxiv.org/abs/2612.13386" target="_blank" rel="noopener">
+          <span class="en">Watch Your Norms: Test-Time Expert Reduction in Multilingual MoEs</span>
+          <span class="zh">关注范数：多语言MoE在测试时削减专家的影响</span>
         </a>
       </h3>
-      <p class="authors">Satyam Rai</p>
+      <p class="authors">Benedikt Ebing, Goran Glavaš</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.11620" target="_blank" rel="noopener">arXiv:2612.11620</a> · 2026-12-07T18:22:13Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13386" target="_blank" rel="noopener">arXiv:2612.13386</a> · 2026-12-08T15:41:45Z</p>
       <p class="summary">
-        <span class="en">CalKV uses two small networks to compensate for mean keys and values of discarded tokens, but its gains require joint calibration across compressed layers. Substituting another document&#x27;s statistics retains 82–92% of the gain, while an equally sized adapter receiving no statistics matches it on both tested models. These controls suggest that much of the benefit repairs a systematic model shift rather than reconstructing discarded content. The finding could simplify cache-compression designs, although the document-specific contribution varies with model size and the reported controls cover two models.</span>
-        <span class="zh">CalKV用两个小型网络补偿被丢弃Token的平均键和值，但收益依赖对各压缩层进行联合校准。换用另一篇文档的统计量后，仍可保留82%至92%的收益；同等大小、完全不接收统计量的适配器，在两种受测模型上也能达到相当效果。这些对照表明，大部分收益来自修复系统性的模型偏移，而非重建被丢弃的内容。该发现可能简化缓存压缩设计，但文档特定信息的贡献随模型规模变化，上述对照也仅覆盖两种模型。</span>
+        <span class="en">Across three MoE models, 100 languages and five tasks, reducing the active expert count degrades performance gradually down to 75% retention, then causes sharper losses at small k, especially for low-resource languages. The authors trace the gap to renormalizing surviving expert weights, which inflates the MoE contribution relative to the residual stream. They propose training-free output rescaling and per-token correction. The findings show why an inference-cost reduction assessed mainly on English may conceal disproportionate multilingual quality losses.</span>
+        <span class="zh">研究覆盖3种MoE模型、100种语言及5项任务，发现将活跃专家数削减至保留75%时，性能退化较平缓；当k进一步降低时，性能明显下滑，低资源语言尤其严重。作者将差距归因于对剩余专家权重重新归一化，使MoE输出相对残差流被放大。论文提出无需训练的输出缩放与逐Token校正。这说明，主要依据英语评测的推理降本方案，可能掩盖多语言质量损失的不均衡。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.11575" target="_blank" rel="noopener">
-          <span class="en">SamePath: Deterministic LLM Inference Across GPU Generations and Vendors</span>
-          <span class="zh">SamePath：跨GPU代际与厂商的确定性大模型推理</span>
+        <a href="https://arxiv.org/abs/2612.13263" target="_blank" rel="noopener">
+          <span class="en">VoxNexus-MT-0.6B: Multilingual Translation with Ultra-Low-Bit Weights</span>
+          <span class="zh">VoxNexus-MT-0.6B：采用超低比特权重的多语言翻译模型</span>
         </a>
       </h3>
-      <p class="authors">Yifei Wang, Jianxing Qin, Hancheng Ye, et al.</p>
+      <p class="authors">Zihao Wang, Zebiao Zhou</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.11575" target="_blank" rel="noopener">arXiv:2612.11575</a> · 2026-12-07T17:53:07Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13263" target="_blank" rel="noopener">arXiv:2612.13263</a> · 2026-12-08T14:25:54Z</p>
       <p class="summary">
-        <span class="en">SamePath reports bit-identical inference for BF16 model checkpoints across Nvidia and AMD GPUs by preserving the arithmetic operations and their order for every output value. The invariant spans request batching, scheduling, parallelism and lower-level execution, addressing sources of nondeterminism throughout the serving stack. This could support reproducible evaluation and verifiable serving across hardware fleets. The supplied abstract is truncated before the full hardware coverage and performance overheads, so it does not establish the cost of that guarantee.</span>
-        <span class="zh">SamePath报告，通过为每个输出值保持相同的算术运算及执行顺序，可使BF16模型检查点在Nvidia与AMD GPU上获得逐比特一致的推理结果。这一约束贯穿请求组批、调度、并行策略与底层执行，针对服务栈各层的非确定性来源。它可为跨硬件集群的可复现评估与可验证服务提供支持。所提供的摘要在完整硬件覆盖范围与性能开销之前截断，因此尚不能据此确定实现这一保证的成本。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.11533" target="_blank" rel="noopener">
-          <span class="en">LoopMax: Aggressive Speculative Decoding for Looped Transformers</span>
-          <span class="zh">LoopMax：面向循环Transformer的积极推测解码</span>
-        </a>
-      </h3>
-      <p class="authors">Haiquan Lu, Zigeng Chen, Xinchao Wang</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.11533" target="_blank" rel="noopener">arXiv:2612.11533</a> · 2026-12-07T17:23:36Z</p>
-      <p class="summary">
-        <span class="en">LoopMax reuses a looped Transformer&#x27;s pretrained weights and final-loop prefix KV cache to draft multiple tokens at shallow depth. It also speculates across recurrent depths, allowing several proposed blocks to share one full-depth verification pass. Across three looped Transformers and seven benchmarks, the authors report an average 9.9× acceleration of autoregressive decoding. The result targets the latency created by repeated use of shared blocks, with applicability demonstrated for looped models rather than Transformers generally.</span>
-        <span class="zh">LoopMax复用循环Transformer的预训练权重和最终循环层的前缀KV缓存，在较浅深度并行生成多个草稿Token。它还沿循环深度进行推测，使多个候选块共享一次完整深度的验证。在3种循环Transformer和7项基准上，作者报告自回归解码平均加速9.9倍。该结果针对共享模块反复执行带来的延迟，已展示的适用范围是循环模型，不能直接推广至所有Transformer。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.11484" target="_blank" rel="noopener">
-          <span class="en">MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</span>
-          <span class="zh">MiniMax-M4：在算力约束下扩展模型能力</span>
-        </a>
-      </h3>
-      <p class="authors">MiniMax, Alan Shen, An Chen, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.11484" target="_blank" rel="noopener">arXiv:2612.11484</a> · 2026-12-07T16:59:01Z</p>
-      <p class="summary">
-        <span class="en">MiniMax-M4 is an open-weight multimodal MoE model with 2.74 trillion total parameters, 66 billion active parameters per token and a one-million-token context window. Its systems design combines MiniMax Sparse Attention 2 with MFlashKV, which the authors say offloads runtime KV caches directly to SSDs without compromising latency. Training also distributes specialist reinforcement learning across clusters before consolidating capabilities through multi-teacher on-policy distillation. The paper connects model scaling to HBM limits and heterogeneous accelerators, but the supplied abstract gives no detailed latency measurements to assess the SSD-offloading claim.</span>
-        <span class="zh">MiniMax-M4是一款开放权重的多模态MoE模型，总参数量2.74万亿，每Token激活660亿参数，支持100万Token上下文窗口。其系统设计结合MiniMax Sparse Attention 2与MFlashKV，作者称可将运行时KV缓存直接卸载至SSD而不损失延迟表现。训练还将专业领域强化学习分布到多个集群，再通过多教师同策略蒸馏整合能力。论文将模型扩展与HBM限制、异构加速器联系起来，但所提供的摘要没有足以评估SSD卸载宣称的详细延迟测量。</span>
+        <span class="en">VoxNexus-MT-0.6B combines structural compression and quantization-aware training in a 631-million-parameter encoder-decoder for direct translation across 33 languages and script variants. The authors report that Q4_0 approaches BF16 quality, while the SPT1 mixed-precision variant uses 1.016-bit MLP weights and preserves much of the model&#x27;s translation quality. On matched FLORES and WMT24++ language subsets, it exceeds the evaluated open translation models of up to 2B parameters on aggregate automatic metrics. The work links translation quality to storage and mobile deployment, but those metric comparisons do not establish superiority across every language or task.</span>
+        <span class="zh">VoxNexus-MT-0.6B将结构压缩与量化感知训练结合，以6.31亿参数的编码器—解码器支持33种语言及文字变体之间的直接翻译。作者报告，Q4_0的质量接近BF16，而SPT1混合精度版本的MLP权重仅为1.016比特，仍保留了模型的大部分翻译质量。在匹配的FLORES与WMT24++语言子集上，其自动评价指标的汇总成绩超过受测的、最高20亿参数的开源翻译模型。这项工作将翻译质量与存储、移动端部署联系起来，但上述指标比较不能证明其在每种语言或任务上均占优。</span>
       </p>
     </article>
   </section>
   <section class="area" id="quantum">
     <h2>
-      <span class="en">Quantum Computing &amp; Error Correction</span>
-      <span class="zh">量子计算与纠错</span>
+      <span class="en">Quantum Computing</span>
+      <span class="zh">量子计算</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.11630" target="_blank" rel="noopener">
-          <span class="en">Certified Training Removes Low-Weight Failures of Neural Quantum Error Correction Decoders</span>
-          <span class="zh">可认证训练消除神经量子纠错解码器的低权重故障失效</span>
+        <a href="https://arxiv.org/abs/2612.13434" target="_blank" rel="noopener">
+          <span class="en">Overlapotron: Zero-Shot Molecular Transfer for Quantum State Preparation</span>
+          <span class="zh">Overlapotron：用于量子态制备的分子零样本迁移</span>
         </a>
       </h3>
-      <p class="authors">Kazi Mahathir Rahman, Kazi Yeasir Arafat</p>
+      <p class="authors">Kouhei Nakaji, Alex Zook, Jérôme F. Gonthier, Alán Aspuru-Guzik</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.11630" target="_blank" rel="noopener">arXiv:2612.11630</a> · 2026-12-07T18:27:20Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13434" target="_blank" rel="noopener">arXiv:2612.13434</a> · 2026-12-08T16:07:39Z</p>
       <p class="summary">
-        <span class="en">Exact enumeration finds neural surface-code decoders failing on fault pairs that average error-rate tests can overlook: 27 of 1.4 million pairs at distance 5 and 8 of 18.1 million at distance 7 for the studied GNN. Training against the exhaustive search removes all pair failures in five distance-5 seeds and three distance-7 seeds. At distance 5 this supplies the full correction guarantee for up to two faults, while the distance-7 result leaves three-fault sets uncertified. The work makes rare decoder failures auditable, with the reported low-noise crossover lying below present hardware noise levels.</span>
-        <span class="zh">精确枚举发现，神经表面码解码器会在平均错误率测试容易遗漏的故障对上失效：受测GNN在码距5的140万组故障对中失败27组，在码距7的1810万组中失败8组。以穷举搜索为基础的训练，在码距5的5个随机种子和码距7的3个随机种子中均消除了全部故障对失效。码距5因此获得纠正至多两个故障的完整保证，码距7的三故障组合则尚未认证。这项工作使罕见解码失败可以被审计，但报告中的低噪声性能交叉点仍低于当前硬件的噪声水平。</span>
+        <span class="en">Overlapotron predicts state-preparation circuits for unseen molecules without a target state or per-molecule optimization at test time. A brickwall-circuit model trained on 25,877 QM7 states with at most 88 qubits transfers to QM9 targets spanning 90–112 qubits. Training uses tensor-network overlap calculations against fixed-bond-dimension DMRG matrix product states, extending beyond explicit state-vector training. The approach could reduce repeated classical preparation work for quantum chemistry, while the reported transfer concerns computed target states rather than a demonstrated hardware speedup.</span>
+        <span class="zh">Overlapotron可为未见过的分子预测量子态制备电路，在测试时无需目标态或逐分子优化。一个在25,877个QM7量子态、至多88量子比特规模上训练的砖墙式电路模型，可迁移到90至112量子比特的QM9目标。训练针对固定键维度的DMRG矩阵乘积态，通过张量网络计算重叠，从而扩展到显式态矢量训练所能处理的范围之外。该方法可能减少量子化学中重复的经典制备计算，但所报迁移针对计算生成的目标态，并非硬件加速的实测展示。</span>
       </p>
     </article>
   </section>
@@ -498,8 +498,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-09 01:15 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-09 01:15 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-10 01:15 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-10 01:15 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
