@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-01">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Memory Efficiency Meets Verified Design and Device Physics — Semi Research 2026-12-01</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-01.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Tuesday, December 1, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月1日 星期二</span>
+    </div>
+    <h1>
+      <span class="en">Memory Efficiency Meets Verified Design and Device Physics</span>
+      <span class="zh">存储效率研究连接可验证设计与器件物理</span>
+    </h1>
+    <p class="dek">
+      <span class="en">This reading queue examines low-memory training, MoE quantization, KV reuse and edge synchronization alongside verified RTL generation. Materials and quantum-dot studies connect electronic structure to the physical constraints behind future devices.</span>
+      <span class="zh">本期阅读关注低显存训练、MoE量化、KV复用和边缘协同中的同步开销，并纳入可验证的RTL生成研究。材料与量子点论文则从电子结构出发，探讨未来器件背后的物理约束。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 9 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 9篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="devices">
+    <h2>
+      <span class="en">Devices &amp; Materials</span>
+      <span class="zh">器件与材料</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2611.37684" target="_blank" rel="noopener">
+          <span class="en">Separating electronic and structural contributions to oxygen-vacancy formation energies</span>
+          <span class="zh">分离氧空位形成能的电子与结构贡献</span>
+        </a>
+      </h3>
+      <p class="authors">Zhenhao Zhou, Yi Li, Yang Cao, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2611.37684" target="_blank" rel="noopener">arXiv:2611.37684</a> · 2026-11-27T16:15:16Z</p>
+      <p class="summary">
+        <span class="en">A database spanning 1,005 vacancy sites in 439 oxides separates oxygen-vacancy formation energies into fixed-ion and structural-relaxation contributions. The analysis links the former to pristine electronic spectra and identifies structural relaxation as the harder part of predicting total formation energy. This offers a more physically organized approach to screening oxide defects relevant to electronic materials, but it is a computational materials study rather than a demonstrated transistor or memory process.</span>
+        <span class="zh">该研究建立了覆盖439种氧化物、1,005个空位位点的数据库，将氧空位形成能分解为固定离子条件下的贡献与结构弛豫贡献。分析将前者与无缺陷材料的电子谱联系起来，并指出结构弛豫是预测总形成能时更难处理的部分。这为电子材料相关氧化物缺陷的筛选提供了更具物理依据的组织方式，但其成果属于计算材料研究，尚非经验证的晶体管或存储器制造工艺。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2611.37677" target="_blank" rel="noopener">
+          <span class="en">Magneto-optical spectroscopy of (In)GaSb/AlGaSb quantum dots</span>
+          <span class="zh">(In)GaSb/AlGaSb量子点的磁光光谱研究</span>
+        </a>
+      </h3>
+      <p class="authors">Giulio Barbieri, José Manuel Llorens, Abhiroop Chellu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2611.37677" target="_blank" rel="noopener">arXiv:2611.37677</a> · 2026-11-27T16:10:42Z</p>
+      <p class="summary">
+        <span class="en">Polarization-resolved magneto-photoluminescence and three-dimensional eight-band k·p calculations constrain the excited-state electronic structure of (In)GaSb/AlGaSb quantum dots. The calculations indicate that increasing indium content separates excited hole levels but can also pull the hole wavefunction toward the surrounding quantum well. That trade-off matters for engineering telecom single-photon emitters, while the study does not establish device-level source efficiency or integration yield.</span>
+        <span class="zh">该研究结合偏振分辨磁致光致发光与三维八带k·p计算，约束(In)GaSb/AlGaSb量子点激发态电子结构的描述。计算表明，提高In含量可拉大激发空穴能级间距，但也可能使空穴波函数向周围量子阱偏移。这一权衡对通信波段单光子发射器设计具有意义，但研究并未确立器件级光源效率或集成良率。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="eda">
+    <h2>
+      <span class="en">EDA &amp; Design Verification</span>
+      <span class="zh">EDA与设计验证</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2611.37679" target="_blank" rel="noopener">
+          <span class="en">ChipArc: Auditable RTL generation with verifier-gated shared memory</span>
+          <span class="zh">ChipArc：通过验证门控共享记忆实现可审计RTL生成</span>
+        </a>
+      </h3>
+      <p class="authors">Kaili Wang, Ben Stoffelen, Alejandra Lopez de Aberasturi Gomez, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2611.37679" target="_blank" rel="noopener">arXiv:2611.37679</a> · 2026-11-27T16:13:18Z</p>
+      <p class="summary">
+        <span class="en">ChipArc lets multiple models propose RTL repairs while a deterministic controller verifies candidates and admits only verified improvements into shared memory. Using Kimi K3, it solves 89 of 92 tasks in CVDP&#x27;s non-commercial agentic subset and averages 38 solved tasks out of 43 verifier-valid ChipBench tasks, versus 34 for ACE-RTL and 27 for MAGE. The result makes verification and reusable repair evidence central to automated design, although these benchmark outcomes do not establish production sign-off or fabricated-silicon performance.</span>
+        <span class="zh">ChipArc由多个模型提出RTL修复方案，再由确定性控制器验证候选结果，仅将通过验证的改进纳入共享记忆。采用Kimi K3时，它在CVDP非商业智能体任务子集中完成92项中的89项，并在43项验证器有效的ChipBench任务中平均完成38项，对比ACE-RTL的34项和MAGE的27项。该结果将验证与可复用的修复证据置于自动化设计核心，但这些基准成绩尚不能证明其具备生产签核能力或流片后性能。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">AI Systems &amp; Hardware Efficiency</span>
+      <span class="zh">AI系统与硬件效率</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2611.37942" target="_blank" rel="noopener">
+          <span class="en">PocketRL trains a 7B model with reinforcement learning on one RTX 5090</span>
+          <span class="zh">PocketRL在单张RTX 5090上完成7B模型强化学习训练</span>
+        </a>
+      </h3>
+      <p class="authors">Stephen Chung, Wenyu Du</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2611.37942" target="_blank" rel="noopener">arXiv:2611.37942</a> · 2026-11-27T18:58:10Z</p>
+      <p class="summary">
+        <span class="en">PocketRL combines activation-aligned projections of gradients and optimizer states with 16-bit weights carrying an extra half-byte of rounding-error state per weight. The authors report 84% lower training memory use for a 7B model, enabling RLVR training in under eight hours on one RTX 5090 without CPU offloading, and a 27B model on four cards. The reported $4.71 run cost depends on the evaluated setup; the preprint does not imply that every reinforcement-learning workload fits the same memory or cost envelope.</span>
+        <span class="zh">PocketRL将与激活对齐的梯度及优化器状态投影，与16位权重方案结合，并为每个权重额外保留半字节的舍入误差状态。作者报告，7B模型训练显存占用降低84%，无需CPU卸载即可在单张RTX 5090上于8小时内完成可验证奖励强化学习训练，27B模型则使用4张卡。其4.71美元的运行成本依赖于评估配置，这篇预印本并不意味着所有强化学习任务都能达到相同的显存与成本水平。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2611.37751" target="_blank" rel="noopener">
+          <span class="en">RTAQ targets termination failures in near-2-bit MoE reasoning models</span>
+          <span class="zh">RTAQ针对近2位MoE推理模型的终止失效进行量化优化</span>
+        </a>
+      </h3>
+      <p class="authors">Minjae Choi, Seung-gyeom Kim, Sukmin Yun, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2611.37751" target="_blank" rel="noopener">arXiv:2611.37751</a> · 2026-11-27T16:55:49Z</p>
+      <p class="summary">
+        <span class="en">RTAQ finds that failure to terminate reasoning accounts for a substantial share of errors in near-2-bit MoE models, reaching 47% for GPTQ in the reported analysis. Roughly 2% of routed experts are repeatedly selected at the end-of-thinking position, motivating termination-aware bit allocation rather than uniform treatment of experts. This connects low-bit deployment quality to a specific control behavior, but the supplied abstract truncates before the full allocation policy and final performance results.</span>
+        <span class="zh">RTAQ发现，近2位MoE模型的相当一部分错误来自推理无法正常终止，在所报告的GPTQ分析中占比最高达47%。约2%的路由专家会在思考结束位置被反复选中，因此研究主张在位宽分配中考虑终止行为，而非对专家一视同仁。这将低位宽部署质量与一项具体控制行为联系起来，但所提供摘要在完整位宽策略与最终性能结果之前截断。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://doi.org/10.1109/TPDS.2026.3746050" target="_blank" rel="noopener">
+          <span class="en">FlexKV adapts remote KV reuse to changing compute and transfer resources</span>
+          <span class="zh">FlexKV根据计算与传输资源变化调整远程KV复用</span>
+        </a>
+      </h3>
+      <p class="authors">Guo-Tao Yang, Xin-Pei Wang, Yi-Tao Hu, et al.</p>
+      
+      <p class="venue"><a href="https://doi.org/10.1109/TPDS.2026.3746050" target="_blank" rel="noopener">IEEE Transactions on Parallel and Distributed Systems</a> · 2026-12-01</p>
+      <p class="summary">
+        <span class="en">FlexKV selects among KV-cache reuse approaches with an adaptive Hybrid Adapter and coordinates computation and transfers through a layer-wise Pipeline Scheduler. It addresses a practical limitation of remote prefix reuse: fetching cached state can waste resources when network and compute availability change. The architecture targets lower time to first token, but the supplied abstract ends before the evaluation and supports no numerical speedup claim.</span>
+        <span class="zh">FlexKV通过自适应Hybrid Adapter选择KV缓存复用方式，并利用逐层Pipeline Scheduler协调计算与数据传输。它针对远程前缀复用中的实际问题：网络与计算资源变化时，读取已有缓存可能造成资源浪费。该架构旨在降低首token时延，但所提供摘要在评估部分之前结束，无法据此给出数值加速结论。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://doi.org/10.1109/TMC.2026.3733238" target="_blank" rel="noopener">
+          <span class="en">CoSEI co-optimizes partitioning and synchronization for edge LLM inference</span>
+          <span class="zh">CoSEI联合优化划分与同步，实现边缘LLM协同推理</span>
+        </a>
+      </h3>
+      <p class="authors">Fei Zeng, Feng Lyu, Hao Wu, et al.</p>
+      
+      <p class="venue"><a href="https://doi.org/10.1109/TMC.2026.3733238" target="_blank" rel="noopener">IEEE Transactions on Mobile Computing</a> · 2026-12-01</p>
+      <p class="summary">
+        <span class="en">CoSEI combines operator-aware partitioning with execution designed to minimize synchronization across resource-constrained devices. A llama.cpp-based prototype reports up to a 5.4× latency improvement over pipeline baselines on an eight-node edge cluster while serving models that exceed one device&#x27;s memory. The work shows why edge decoding needs communication-aware scheduling, although the maximum improvement is specific to the evaluated cluster and baselines.</span>
+        <span class="zh">CoSEI结合算子感知划分与减少同步的执行方式，支持资源受限设备之间协同推理。基于llama.cpp的原型在8节点边缘集群上，相对流水线基线报告最高5.4倍的时延改善，同时支持超过单设备内存容量的模型。该研究说明边缘解码需要考虑通信的调度设计，但最大改善幅度取决于所评估集群与基线。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2611.37952" target="_blank" rel="noopener">
+          <span class="en">RiRoPE co-designs positional encoding and sparse-attention kernels</span>
+          <span class="zh">RiRoPE协同设计位置编码与稀疏注意力内核</span>
+        </a>
+      </h3>
+      <p class="authors">Lei Zhu, Zexuan Qiu, Zhiwei Li, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2611.37952" target="_blank" rel="noopener">arXiv:2611.37952</a> · 2026-11-27T18:59:26Z</p>
+      <p class="summary">
+        <span class="en">RiRoPE assigns consecutively reindexed positions to each query&#x27;s selected tokens during both training and inference, bounding relative distances by the sparse-attention budget. Structure-aware rotation reuse and fused kernels address the loss of rotated-key reuse caused by query-dependent positions. This makes positional encoding part of the sparse-compute design problem, but the supplied abstract provides no benchmark numbers for speed, memory use or context-length accuracy.</span>
+        <span class="zh">RiRoPE在训练与推理阶段，都为每个查询选中的token按原顺序重新连续编号，使相对位置距离受稀疏注意力预算约束。研究通过结构感知的旋转复用与融合内核，处理查询相关位置导致的已旋转Key难以复用问题。这将位置编码纳入稀疏计算的协同设计，但所提供摘要没有给出速度、内存占用或长上下文准确率的基准数字。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2611.37708" target="_blank" rel="noopener">
+          <span class="en">ServeCast predicts LLM serving performance from microbenchmarks</span>
+          <span class="zh">ServeCast利用微基准预测LLM服务性能</span>
+        </a>
+      </h3>
+      <p class="authors">Emilio Incerto, Lishan Yang, Yu Sun, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2611.37708" target="_blank" rel="noopener">arXiv:2611.37708</a> · 2026-11-27T16:29:38Z</p>
+      <p class="summary">
+        <span class="en">ServeCast models admission, prefill and decoding under GPU memory limits using explicit model and hardware parameters plus three microbenchmark-calibrated timing coefficients. Across three GPUs, six LLMs and three trace-derived workloads, target-calibrated predictions have aggregate mean absolute percentage errors of 6.4% for throughput, 11.9% for time to first token and 7.5% for time per output token. It also supports transferring coefficients between models on the same GPU, but those quoted errors describe target-calibrated evaluation rather than proving identical accuracy after transfer.</span>
+        <span class="zh">ServeCast通过显式模型参数、硬件参数及3个由微基准校准的时间系数，模拟GPU显存约束下的请求准入、预填充与解码。在覆盖3种GPU、6个LLM和3组来自轨迹的工作负载的评估中，经目标模型校准后的吞吐量、首token时延及每输出token时延预测，其汇总平均绝对百分比误差分别为6.4%、11.9%和7.5%。它还支持在同一GPU上跨模型迁移系数，但上述误差属于目标校准评估，不能证明迁移后具有相同准确度。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-01 01:14 UTC · <a href="../2026-12-01.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-01 01:14 UTC · <a href="../2026-12-01.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

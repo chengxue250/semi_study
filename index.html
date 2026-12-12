@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-12">
+<meta name="generator" content="semi-news-daily">
+<title>AI Demand Reshapes Memory and Hardware Ownership — Semi News 2026-12-12</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Saturday, December 12, 2026</span>
+      <span class="zh">2026年12月12日 星期六</span>
+    </div>
+    <h1>
+      <span class="en">AI Demand Reshapes Memory and Hardware Ownership</span>
+      <span class="zh">AI需求重塑存储供给与硬件持有方式</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Long memory commitments and higher accelerator launch prices show how supply costs shape AI deployment. Nvidia&#x27;s move toward rentals and new US quantum-technology licensing requirements add ownership and market access to the industry&#x27;s constraints.</span>
+      <span class="zh">长期存储订单与加速器上市价格上调，反映出供给成本正在影响AI部署。Nvidia转向租赁的动向及美国新增的量子技术出口许可要求，又将硬件持有方式与市场准入纳入产业约束。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPcjlSZmNGa2F2eG5iY2NNUVBiNkh4R0pCV3hFbDloVlRfeTU5VktnazBnZi1WRnVhLWNGV2k4UDRGaWgzcG45RlZJTjdoQlZqOFJLN0hZVS1GeVNIWU5peEY2bGJwaXgweGpua2cwOE1OdjNMeHNvQ2hOeWh0NTJMbDlibl9TbExIM1pYRGFGX3I4bUJWWGViekJHelZabDB2VGFyN0xleDB3b2h5?oc=5" target="_blank" rel="noopener">
+          <span class="en">Nvidia&#x27;s shift toward rentals brings aging-hardware risk</span>
+          <span class="zh">Nvidia转向租赁，需承担硬件老化风险</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Reuters</span> · 4h ago</span>
+        <span class="zh"><span class="source">Reuters</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Nvidia is shifting some chip business from sales toward rentals, taking on the risk of aging hardware, Reuters reports. Retaining ownership changes who bears the cost when a newer accelerator generation makes installed systems less competitive. The commercial question extends beyond access to chips to utilization and residual asset value.</span>
+        <span class="zh">据Reuters报道，Nvidia正将部分芯片业务从销售转向租赁，并承担硬件老化带来的风险。保留硬件所有权，会改变新一代加速器推出、已部署系统竞争力下降时由谁承担成本。其商业影响因此从芯片获取延伸至设备利用率和资产残值。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.theregister.com/systems/2026/12/11/meta-nvidia-team-up-to-juice-pytorch-training-performance-for-muse/5316245" target="_blank" rel="noopener">
+          <span class="en">Meta and Nvidia report up to 2× PyTorch training gains from software</span>
+          <span class="zh">Meta与Nvidia称软件优化可使PyTorch训练性能最高提升至2倍</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The Register</span> · 3h ago</span>
+        <span class="zh"><span class="source">The Register</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Meta and Nvidia report up to 2× better training performance from software optimization for Muse, according to The Register. The report also cites performance up to 4× on Vera Rubin GPUs, a separate figure involving the latest hardware. The software result highlights a route to getting more training work from accelerators, while the two headline gains should be read with their different comparison conditions.</span>
+        <span class="zh">据The Register报道，Meta与Nvidia称，针对Muse的软件优化可将训练性能最高提升至2倍。报道还提到Vera Rubin GPU上的性能最高可达4倍，这是涉及最新硬件的另一项数据。软件层面的结果显示，提高加速器训练产出仍有优化空间，但两项提升数字需要结合各自不同的比较条件理解。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPQjk5Ui1PUkhGa2wyUlFnY0xrZkZ5RDNxY2ZSQWhlSlFwWVNfNUpaSVNqSjhTLXJXVzZNQ0NBMTQ2NEsxVFYwVnRRalM4OWR2NXBaQ1N6SURYWURuSVlKV09Ld05aOTRQTV9TWU5oZGFrUHVUdWh1X3FrWGl6VUt1cloxcU9yLVAwaWpxdlcyVWlFdXZqNXdKRW1rWnZlVlBxdXlfM1lzaGJYa0UyMlJvT2F2WFZNMWM4TkJ3?oc=5" target="_blank" rel="noopener">
+          <span class="en">College Station school district advances $22.6 billion semiconductor project</span>
+          <span class="zh">College Station学区推进226亿美元半导体项目</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Community Impact</span> · 8h ago</span>
+        <span class="zh"><span class="source">Community Impact</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">College Station ISD has advanced a semiconductor project valued at $22.6 billion, Community Impact reports. The district-level step is a local milestone for a large manufacturing proposal. The project value does not establish installed production capacity or a date for commercial wafer output.</span>
+        <span class="zh">据Community Impact报道，College Station独立学区推进了一个价值226亿美元的半导体项目。这项学区层面的进展，是大型制造项目规划在当地推进的一个节点。项目金额本身并不能说明已安装产能，也不能据此确定商业化晶圆生产时间。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory</span>
+      <span class="zh">存储</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQRmtPLVF4RUl6Ukg4RFg1TjdGNEpQMnB4a1A3SGNjcXNaRnpVV0VQN3FkaHRORW1sb1N6MjNKU0Z6dUdtQ2t2ZUVDMEt4NXZjbzlmVHV0ZDQtSTczYVhONFlfbklFdjRIZ3NIckJKd3hjVWVKank1ejk3QkdKaGNxQnRRZzA3Sl95bEtKTjNhQnFCZw?oc=5" target="_blank" rel="noopener">
+          <span class="en">SK hynix says DRAM and HBM are booked through 2029</span>
+          <span class="zh">SK hynix称DRAM与HBM订单已排至2029年</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Yahoo Finance</span> · 3h ago</span>
+        <span class="zh"><span class="source">Yahoo Finance</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SK hynix says its DRAM and HBM are booked through 2029, according to Yahoo Finance. Such a long order horizon would make securing memory commitments an early requirement for accelerator deployment plans. The headline does not specify volumes or contract terms, so bookings alone do not establish future realized prices or revenue.</span>
+        <span class="zh">据Yahoo Finance报道，SK hynix称其DRAM与HBM订单已排至2029年。如此长的订单覆盖期，意味着规划加速器部署时可能需要更早落实存储供货。报道标题未说明订购数量或合同条款，因此不能仅凭订单排期推算未来实际售价或营收。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE9rZXJDQWhqYVA3SFFrTlZYYkdpeEpjNnlNNjdscm81S0JpbHIxN0dhRXA3Q2pqQjNjRkhWcHRCVXl5Ym51UVYwaU5ST2I2QnpLamRYN2J3ajVCZlllU3R4NXpISHV3RU95OXd0V19DMTFRcUFnNTZKQ0pn?oc=5" target="_blank" rel="noopener">
+          <span class="en">Amazon reportedly discusses Trainium4 memory with SK hynix and Samsung</span>
+          <span class="zh">据报道，Amazon与SK hynix及Samsung洽谈Trainium4存储供应</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">TIKR.com</span> · 8h ago</span>
+        <span class="zh"><span class="source">TIKR.com</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Amazon is in talks with SK hynix and Samsung about memory for Trainium4, TIKR reports. The discussions put memory sourcing alongside chip design as a dependency for the custom accelerator roadmap. Talks do not establish awarded contracts, and the report&#x27;s focus on two suppliers does not by itself rule out Micron.</span>
+        <span class="zh">据TIKR报道，Amazon正与SK hynix和Samsung洽谈Trainium4的存储供应。相关磋商表明，除芯片设计外，存储采购也是自研加速器路线图的一项依赖条件。洽谈尚不等于合同授予，报道聚焦两家供应商，也不能据此认定Micron已被排除。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi7wFBVV95cUxOZW9DSmVOUWg1a2t3M3d6TWRsRUdWMHhJX29jeUMxWXI4bkpUcDFMRU5VQ3Y2OWtkM1BxczVNZkZzcHhyNFd2NzJONWtUVHV2TWFkRWp6Z3dyZHdYRXZOTTZ0bTBCR3FBRFVOYVQ3NlJBRFk1Y0FqY3d2LTdSTVVMckg5SzVRZkxLVmtpbnctZENTekhaRkRiOGxWRG5BZWJ2LWl5Q21TOHNNaEx2TFdYT0NsOHZreHg0YllYUzM3U1lmdjdJbjZQTmI1MmtiOG5MdGRxUGhSWUhCYzN3NlpuVHlvbWdDTzJPMHlQSlRuWQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">Lam Research and UC Berkeley expand semiconductor research and workforce partnership</span>
+          <span class="zh">Lam Research与加州大学伯克利分校扩大半导体研究及人才培养合作</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">University of California, Berkeley</span> · 5h ago</span>
+        <span class="zh"><span class="source">University of California, Berkeley</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Lam Research and UC Berkeley Engineering are expanding their partnership to support semiconductor innovation and workforce development, the university reports. The agreement links a fabrication-equipment supplier with engineering research and training. Its significance lies in developing technical capabilities and talent; the supplied announcement does not quantify funding or new tool capacity.</span>
+        <span class="zh">加州大学伯克利分校表示，Lam Research与该校工程学院将扩大合作，支持半导体创新和人才培养。这项合作将制造设备供应商与工程研究、人才培训连接起来。其意义在于积累技术能力与人才，所提供的公告未量化资金规模或新增设备产能。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Geopolitics</span>
+      <span class="zh">政策与地缘政治</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNFp6WHRQUVpHU0Fxb3p5NmtnbWFIZzV4amUwZmVZWWxHa0g0dE51ZEhjT1gyamdwazNtT1Z1dmJTOWR1emxRa3FBczB2cU15bEFsaG43ZEltX2ZualU3Y2NZUTVjNmtmQlRyQ0ZVWmxYSTl0M2RUR01PMXpacXh6TDE0dDlUX2pQRkZLUzFJVEF4RWlfbHlqTlh1ME9FeTgyMUNXSm9BZFlQRGJzdWlrdG4tNFhQLTdSeXljWFYwbWE?oc=5" target="_blank" rel="noopener">
+          <span class="en">US plans export licenses for quantum-related technology</span>
+          <span class="zh">美国拟对量子相关技术实施出口许可要求</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Reuters</span> · 3h ago</span>
+        <span class="zh"><span class="source">Reuters</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">The US will require export licenses for quantum-related technology amid concerns about encryption, Reuters reports. The move adds licensing scrutiny to technology that could support future quantum-computing capabilities. The supplied report does not identify the full product scope or destination coverage, so it should not be read as a blanket ban on quantum exports.</span>
+        <span class="zh">据Reuters报道，美国将出于加密安全方面的担忧，对量子相关技术提出出口许可要求。这一举措将使可能支撑未来量子计算能力的技术受到额外许可审查。所提供的报道未列出完整产品范围或目的地覆盖情况，因此不宜将其理解为对量子技术出口的全面禁令。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.eetimes.com/canadas-dual-use-chip-push-hinges-on-turning-tests-into-orders/" target="_blank" rel="noopener">
+          <span class="en">Canada&#x27;s dual-use chip effort faces the test-to-order gap</span>
+          <span class="zh">加拿大军民两用芯片发展面临从测试到订单的转化难题</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times</span> · 2h ago</span>
+        <span class="zh"><span class="source">EE Times</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Conference panelists say Canadian chip innovators need real customers and clear mission requirements to turn tests into military orders, EE Times reports. Public funding alone does not resolve the procurement gap. The discussion points to customer qualification and defined use cases as necessary steps toward commercial adoption of dual-use technology.</span>
+        <span class="zh">据EE Times报道，与会专家认为，加拿大芯片创新企业需要真实客户和明确的任务需求，才能将测试成果转化为军方订单。公共资金本身无法解决采购环节的缺口。这场讨论表明，客户验证与明确应用场景，是军民两用技术走向商业落地的必要步骤。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">Challengers &amp; New Silicon</span>
+      <span class="zh">新势力与新硅</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5vemZtQ2pSamNnREdacGNTcHF3VDFobU53NThDSER4cHg4VU5PN3BBT3ZybElDbzQtTXpCcVpTZzVsbGJHamtkNFNrWF9OOVdqem5wcXozSFgwQ2NSdDgwcG8wOE1YZzA?oc=5" target="_blank" rel="noopener">
+          <span class="en">HyperAccel raises Bertha launch price by up to 50% as memory costs rise</span>
+          <span class="zh">存储成本上涨，HyperAccel将Bertha上市价格最高上调50%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The Elec</span> · 8h ago</span>
+        <span class="zh"><span class="source">The Elec</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">HyperAccel has raised Bertha&#x27;s launch price by up to 50% as memory costs surge, The Elec reports. The adjustment shows memory procurement costs feeding directly into a challenger accelerator&#x27;s customer pricing. It also makes the full system bill a central part of evaluating alternatives to established AI hardware.</span>
+        <span class="zh">据The Elec报道，随着存储成本大幅上涨，HyperAccel将Bertha的上市价格最高上调50%。这一调整显示，存储采购成本正直接传导至新兴加速器厂商的客户报价。在评估主流AI硬件的替代方案时，整机成本因此成为关键因素。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/china-wants-to-challenge-dram-with-revolutionary-2d-memory-chips-that-could-consume-99-less-energy-when-writing-data/" target="_blank" rel="noopener">
+          <span class="en">Lenovo-backed startup pursues 2D nonvolatile memory with lower write energy</span>
+          <span class="zh">Lenovo支持的初创公司探索低写入能耗二维非易失存储</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 3h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Changying Ultra-Memory, a startup backed by Lenovo, is pursuing 2D memory intended to combine DRAM-like speed with nonvolatile storage, Wccftech reports, citing 36Kr. The report describes a claim of up to 99% lower write energy. That combination would address a useful gap between DRAM and NAND, but the supplied excerpt does not establish the comparison baseline, array-scale results or production readiness.</span>
+        <span class="zh">Wccftech援引36Kr报道称，Lenovo支持的初创公司Changying Ultra-Memory正在研发二维存储，希望兼具接近DRAM的速度与非易失存储能力。报道提到写入能耗最高降低99%的主张。这样的组合有望填补DRAM与NAND之间的部分性能空档，但所提供的节选未说明比较基准、阵列级结果或量产成熟度。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-12 01:15 UTC · <a href="archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-12 01:15 UTC · <a href="archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
