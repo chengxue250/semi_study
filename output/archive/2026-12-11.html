@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-11">
+<meta name="generator" content="semi-news-daily">
+<title>AI Demand Widens Supply and Compliance Burdens — Semi News 2026-12-11</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Friday, December 11, 2026</span>
+      <span class="zh">2026年12月11日 星期五</span>
+    </div>
+    <h1>
+      <span class="en">AI Demand Widens Supply and Compliance Burdens</span>
+      <span class="zh">AI需求加重供应与合规压力</span>
+    </h1>
+    <p class="dek">
+      <span class="en">SK hynix reworks its memory back-end network as Cerebras lifts its outlook and chip developers secure new work. Nvidia&#x27;s anti-smuggling pledge and stalled export-control legislation put distribution rules alongside manufacturing capacity on the industry&#x27;s agenda.</span>
+      <span class="zh">SK hynix调整存储后道布局，Cerebras上调业绩展望，芯片开发商获得新订单。Nvidia承诺防范芯片走私，而出口管制立法遇阻，销售合规与制造产能同时成为产业关注的焦点。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1UUXl4MHI0Mi1ZVnZXN2hEQ2pJNjdhamtuRUNyYVlJeDkxNERneEs0Uy04ajZuUkFkWXZVa3gxMmJjTWt5dktrWkk1ajlTeTRWQTRxWHA5RzBoUzV3SHJ5RXF5NU9Ealk?oc=5" target="_blank" rel="noopener">
+          <span class="en">ASICLAND wins $16.5 million AI chip development contract with Dnotitia</span>
+          <span class="zh">ASICLAND获得Dnotitia的1650万美元AI芯片开发合同</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The Elec</span> · 55m ago</span>
+        <span class="zh"><span class="source">The Elec</span> · 55分钟前</span>
+      </div>
+      <p class="summary">
+        <span class="en">ASICLAND has secured a $16.5 million AI chip development contract with Dnotitia, according to The Elec. The agreement turns a named customer&#x27;s chip plans into paid development work, providing a concrete signal of demand for custom AI silicon. A development contract alone does not establish production volumes or a shipping date.</span>
+        <span class="zh">据The Elec报道，ASICLAND获得Dnotitia一份价值1650万美元的AI芯片开发合同。明确客户的芯片计划转化为付费开发项目，为定制AI芯片需求提供了具体信号。开发合同本身尚不能说明量产规模或出货时间。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.servethehome.com/intel-arc-pro-b70-review-fighting-for-workstation-inference/" target="_blank" rel="noopener">
+          <span class="en">Intel Arc Pro B70 brings 32GB of VRAM to workstation inference</span>
+          <span class="zh">Intel Arc Pro B70以32GB显存切入工作站推理</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">ServeTheHome</span> · 1h ago</span>
+        <span class="zh"><span class="source">ServeTheHome</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">ServeTheHome reviews Intel&#x27;s Arc Pro B70, a Battlemage workstation GPU with 32GB of VRAM aimed at graphics and AI inference. That memory capacity is relevant to local inference because model weights and runtime state must fit within the available memory budget. The supplied review excerpt does not establish comparative inference throughput or cost per token.</span>
+        <span class="zh">ServeTheHome评测了Intel Arc Pro B70，这款基于Battlemage的工作站GPU配备32GB显存，面向图形处理与AI推理。对本地推理而言，模型权重和运行时状态需要容纳在可用显存内，因此这一容量具有实际意义。所提供的评测节选尚不能证明其相对推理吞吐量或单token成本。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOanJXUzQ1eXhpZV9XLU51Ny1xMWVYcThEQ1FWR1h2YnB6TUJwMHVqLWIxQ01selMxY2ppb1VIbzloZ1dMeVMxUFFNMzhuZVdlaDgtODVKWnNmTUc3cXBOdXNLOWs0dzV2ZGdjUVNYWXh6UDFLcFQwb3RwM21jNU9FRXhENlpCYzd5WDZuXzRYa3hkY19IY194YjVPZklOLVNZMEV1a0hn?oc=5" target="_blank" rel="noopener">
+          <span class="en">Nexstrom partners with ITRI on 2D semiconductor adoption in Taiwan</span>
+          <span class="zh">Nexstrom携手工研院推动二维半导体在台湾落地</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Yahoo Finance</span> · 2h ago</span>
+        <span class="zh"><span class="source">Yahoo Finance</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Nexstrom is expanding into Taiwan and partnering with ITRI to move its 2D semiconductor technology toward foundry adoption, according to a release carried by Yahoo Finance. The collaboration targets the transition from materials development to integration into manufacturing processes. Foundry adoption remains the stated goal; the supplied item does not demonstrate a qualified production process.</span>
+        <span class="zh">据Yahoo Finance刊载的公告，Nexstrom正拓展台湾业务，并与工研院合作，推动其二维半导体技术进入晶圆代工体系。合作指向从材料研发到制造工艺整合的衔接。进入代工体系仍是项目目标，所提供的条目尚不能证明其工艺已通过量产认证。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory</span>
+      <span class="zh">存储</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQS3J0bzZvWk1qY3JmM0RJblNyZTZDTF9nc19MaE43dnUzYjV5NFNoQVZDeDlWWVNGdlhVSjRFbU5FS0d0ZllLZUFuVTE1T2JHZFFlY3NFenktTnJjNVFJX2ZxM240U3hpOFBobEFCUzlqYnZ0Vjd1cXRsOUxIVnhRMFVmb0MzZ1doQnhQUkxRc2tuZjNQdEJfVnpidl8xWmZTRWc?oc=5" target="_blank" rel="noopener">
+          <span class="en">SK hynix divides its back-end network between HBM and commodity memory</span>
+          <span class="zh">SK hynix按HBM与通用存储重整后道布局</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Seoul Economic Daily</span> · 4h ago</span>
+        <span class="zh"><span class="source">Seoul Economic Daily</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SK hynix is reshaping its back-end network around HBM in South Korea and the United States and commodity memory in Southeast Asia, Seoul Economic Daily reports. The geographic division matters because advanced HBM packaging and conventional memory back-end operations serve different manufacturing requirements. The report describes a network strategy rather than a quantified increase in finished-chip output.</span>
+        <span class="zh">据Seoul Economic Daily报道，SK hynix正重整后道网络，将HBM布局重点放在韩国和美国，将通用存储重点放在东南亚。这一地域分工具有意义，因为HBM先进封装与常规存储后道业务对应不同的制造要求。该报道反映的是网络布局策略，尚不能据此量化成品芯片产量的增幅。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOVTVlb0p5dEFRQVlyaVBvUGt4MFhreW9FZmZyQkkzX2pCYWF2bHBOdi1mdWVoLVNnMmNGNldQaEs3MHRrX1hYek1lMF9ReGpPSWQ3NlB3TUxGZlhjaVNVTmdqdjFlTnJha1JnVTBtMUhnTFpYOW9RbU9iUXFqZHBsNWt0WkUyZjNHdnhEbGNhYW5UMDdWbEgyWndTd1h3OXdCRkHSAacBQVVfeXFMT3RROVNqYUM0ZlBLelVsYmt3T1QzSWw5YUZCUGhZUUhudTJJaFJFYzk4U0toMUw1RWlrLVJ4cUE3aFV5SGVqcU5jSjdhUDNaMVlSNFFRNTFJUS0xX1dQVTJfQS1YUThRSXdnWWt2cGZlTW5BZHlob3Y0NTZNOFZWczJxMElRYTBJTzhqdC02V2ZsX20yTmFtRmpZVDRIV25obUp5VWoyRjQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">SK hynix explores HBM with built-in compute</span>
+          <span class="zh">SK hynix探索集成计算功能的HBM</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">TechPowerUp</span> · 30m ago</span>
+        <span class="zh"><span class="source">TechPowerUp</span> · 30分钟前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SK hynix is exploring HBM with built-in compute to offload work from GPUs, according to TechPowerUp. Moving suitable operations closer to stored data could reduce transfers between memory and the accelerator. This is an exploration of an architectural direction; the supplied item provides no shipping schedule or measured performance gains.</span>
+        <span class="zh">据TechPowerUp报道，SK hynix正探索在HBM中集成计算功能，以分担GPU的部分工作。将适合的运算移至数据存储位置附近，有望减少存储与加速器之间的数据传输。这仍属于架构方向的探索，所提供的条目没有给出出货时间或实测性能提升。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNYjc4UXZpc3VHSWlLNUZoRUtjTGJYRF9qUkVSNzFkQTdLSVI0amxpMHNNRDZuRW1FaHhMMS1DUUprTEZYZVVqeS1UNlluWDZIUkxuZURBR2RtenRmZ0plLTVuczFhRFo3aGxYN1NUUVFyQ1BicEdxWW5pUFFxM2lNOE8tVkRRWldGOHpRY0lkckVFNEpkcW8tYWE1emFhYWhqb3Jv?oc=5" target="_blank" rel="noopener">
+          <span class="en">Sinbon sees semiconductor equipment demand extending through 2030</span>
+          <span class="zh">信邦看好半导体设备需求延续至2030年</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">DigiTimes</span> · 1h ago</span>
+        <span class="zh"><span class="source">DigiTimes</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Sinbon expects semiconductor equipment demand to extend through 2030, with DigiTimes also reporting capital spending rising more than fivefold. The outlook points to investment in the equipment supply chain beyond the immediate order cycle. The supplied headline does not specify the spending comparison period or base, so the multiple cannot be translated into an absolute capacity increase.</span>
+        <span class="zh">信邦预计半导体设备需求将延续至2030年，DigiTimes同时报道其资本开支增至5倍以上。这一展望反映出设备供应链面向当前订单周期以外的投资安排。所提供的标题未说明开支比较期或基数，因此不能将该倍数换算为绝对产能增幅。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Export Controls</span>
+      <span class="zh">政策与出口管制</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxQN0lMSFRXWHBQNk8tZ0dfM0JCeDM3dXh6bTJGTUFvYldkenc3N19VZ2gxM1VGWXRpMmJLbFdIenY0cFB5N3hSRU9DZzFEUmNVeEdJYmhBb1J0RkpPTVM2dV9IcTZWcENCMHphTlJsN2tZRXZKNDJ0NDVVYVRSUnBCT0h4bXFLR1NVMWc?oc=5" target="_blank" rel="noopener">
+          <span class="en">Jensen Huang pledges changes to Nvidia&#x27;s chip business to prevent smuggling</span>
+          <span class="zh">黄仁勋承诺调整Nvidia芯片业务以防范走私</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The New York Times</span> · 2h ago</span>
+        <span class="zh"><span class="source">The New York Times</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Jensen Huang has pledged to reshape Nvidia&#x27;s chip business to prevent smuggling, The New York Times reports. The commitment puts the company&#x27;s sales and distribution practices at the center of the export-control debate. Its practical impact will depend on the measures implemented and their ability to prevent diversion through intermediaries.</span>
+        <span class="zh">据The New York Times报道，黄仁勋承诺调整Nvidia芯片业务，以防范走私。这一承诺将公司的销售与分销方式推至出口管制讨论的中心。实际效果取决于具体措施的落实，以及能否阻止芯片经中间商转移。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbnZpRk95X0NfakEzUGFxMHRveGVVSW92bkhuSTdGTkNLbTBDUEJUZGxvVDlHMGhIM284YUwyeGl3Uk15TmRhWWQ1dmRwbmJmeEU0aV9ISHlXTkZHR0dCOExPeVc0LW9yYURwdnVmbnlYbUs2d1lJREE1MlB4bE1wS1RpWExuZ0xhNzBMY1NOSmpuRUkydkRmU1NWWU1jamtJSjJZaGJvRFIwZU3SAbABQVVfeXFMUEtFMmRnTUdDV2E5eW5UVlIzRkZ0MlJqMGZBaEgwRG4zTE45WUVEbnl6SGVVeEt0NEV4TmRlM3I5YXBlV181cjRYMFo3bXNoZEN5TkliaW10LWtTSWc2WEhmeXBFbXVFc1RJM3FwcGpWMGVjVTJuYnZjNUFFYjgyOWpicDhIUFlfZ0JxaldacHZFUlFSTzlxOU0xZ3BqRW04WFBETUNTbkxMNGtrSzRfVmk?oc=5" target="_blank" rel="noopener">
+          <span class="en">Chip export-control bills face uncertainty after House defense measure stalls</span>
+          <span class="zh">众议院国防授权议案受阻，芯片出口管制法案前景不明</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">CNBC</span> · 8h ago</span>
+        <span class="zh"><span class="source">CNBC</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Chip export-control bills face an uncertain path after the House failed to advance a defense authorization measure, CNBC reports. The setback matters because the broader legislation offers a route for passing chip-related provisions. It is a legislative delay and does not by itself change existing export restrictions.</span>
+        <span class="zh">据CNBC报道，众议院未能推进一项国防授权议案，使芯片出口管制法案的通过路径面临不确定性。相关芯片条款可借助这一综合议案推进，因此该挫折影响了立法进程。这属于立法延误，本身并不改变现行出口限制。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="earnings">
+    <h2>
+      <span class="en">Earnings &amp; Markets</span>
+      <span class="zh">业绩与市场</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxQVDVscnJoSnJCTUtLUGJLX3JnOXp5Wjk1Y29OdFBIUjBOWmhVR1RacTlNR2J1cU9EQmZZUVlKYVFGNzRxbFhsOE1VY21BVDJjOUFTeHk2T2dxdnBNd1dXbEdtM09ubWRIZVBUMEs4bEZtdVBaVl9lQ3BCdlhFMTBDUWs1X21qWXEwbDZtRGlIMkVaUGtOVTVhcVl5dVRaVkJZY2hfVUplM0hkRFR1VWY4c20xSVBScUFaTHBGTUV6SWZzSE05RnhuWlNHMVY?oc=5" target="_blank" rel="noopener">
+          <span class="en">TSMC&#x27;s November revenue rises 63.5% but falls short of October</span>
+          <span class="zh">台积电11月营收增长63.5%，但低于10月</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">TradingView</span> · 5h ago</span>
+        <span class="zh"><span class="source">TradingView</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TradingView reports a 63.5% rise in TSMC&#x27;s November revenue, alongside a decline from October, while its shares moved lower. The figures distinguish strong revenue growth on the report&#x27;s comparison basis from softer sequential momentum. Monthly sales provide a demand checkpoint but do not establish quarterly margins or earnings.</span>
+        <span class="zh">TradingView报道称，台积电11月营收增长63.5%，但低于10月，公司股价走低。这组数据表明，按报道采用的比较口径，营收仍有较高增幅，但环比动能有所减弱。月度销售数据可以观察需求变化，却不能直接说明季度利润率或盈利水平。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">Challengers &amp; New Silicon</span>
+      <span class="zh">新势力与新硅</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxPUFdRSWdkSDRzVkxIc2lqMm8ycjVRNmdJM2JTcTh0ejRuQUhremFaSEJSOHhWeXVMR1d5NUVFVUJ3VjJYLVUzOHlxNWtZbDZtZ1FWcnBYSTN2dVRTYVcxX1dBcTVoRHoxc2pxRk56RWVIVF9kNG55bTloZFJxME1JU3NvUzlSZC0xYkdOSUtnTFNjV2JqTDNqeVdocGtNNW54Vk1wREJFdUFiQ0E3MUVKX1VlZDVuUQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">Cerebras raises outlook and targets triple revenue in 2027 with $26 billion backlog</span>
+          <span class="zh">Cerebras上调展望，凭260亿美元积压订单预计2027年营收增至3倍</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">investingLive</span> · 5h ago</span>
+        <span class="zh"><span class="source">investingLive</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Cerebras has raised its 2026 outlook and expects revenue to triple in 2027 as its backlog reaches $26 billion, investingLive reports. The forecast points to a larger commercial opportunity for its wafer-scale computing approach alongside GPU-based systems. Backlog is a forward indicator rather than recognized revenue, so delivery timing remains central to the growth outlook.</span>
+        <span class="zh">据investingLive报道，Cerebras上调2026年业绩展望，并在积压订单达到260亿美元的背景下，预计2027年营收增至3倍。这一预测表明，在GPU系统之外，其晶圆级计算路线的商业机会正在扩大。积压订单属于前瞻指标，尚未确认为营收，因此交付节奏仍是增长预期能否兑现的关键。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-11 01:14 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-11 01:14 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

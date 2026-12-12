@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-11">
+<meta name="edition-date" content="2026-12-12">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Efficiency Depends on Scheduling, Sparsity and Reliability — Semi Research 2026-12-11</title>
+<title>Memory Movement and Verification Shape Efficient Computing — Semi Research 2026-12-12</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,16 +319,16 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Friday, December 11, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月11日 星期五</span>
+      <span class="en">Research digest · Saturday, December 12, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月12日 星期六</span>
     </div>
     <h1>
-      <span class="en">Efficiency Depends on Scheduling, Sparsity and Reliability</span>
-      <span class="zh">调度、稀疏性与可靠性共同决定计算效率</span>
+      <span class="en">Memory Movement and Verification Shape Efficient Computing</span>
+      <span class="zh">数据搬运与验证能力影响计算效率</span>
     </h1>
     <p class="dek">
-      <span class="en">This reading queue connects time-domain search and event-driven FPGA computing with FP4 reliability, mixed-depth serving and model compression. The selected preprints also examine why GPU power forecasts and algorithmic savings need careful interpretation before translating them into system benefits.</span>
-      <span class="zh">本期阅读队列涵盖时域搜索、事件驱动FPGA计算、FP4可靠性、混合深度服务和模型压缩。入选预印本还提醒读者，将GPU功耗预测和算法层面的节省转化为系统收益，需要核对评估条件与适用边界。</span>
+      <span class="en">This queue examines flash-backed inference, smaller caches and leaner training schedules alongside RTL checking and synthesis reasoning. The selected preprints distinguish algorithmic savings from hardware evidence and test where model-generated designs still need tool-based verification.</span>
+      <span class="zh">本期阅读队列涵盖闪存辅助推理、更小的缓存与更精简的训练调度，并关注RTL检查和综合语义推理。入选预印本区分算法节省与硬件证据，也检验模型生成的设计在哪些环节仍需工具验证。</span>
     </p>
     <div class="window">
       <span class="en">Look-back window: 7 days · 8 paper(s)</span>
@@ -336,75 +336,24 @@
     </div>
   </header>
 
-    <section class="area" id="circuits">
+    <section class="area" id="accelerators">
     <h2>
-      <span class="en">Circuits &amp; Reliability</span>
-      <span class="zh">电路与可靠性</span>
+      <span class="en">AI Accelerators &amp; Memory Systems</span>
+      <span class="zh">AI加速器与存储系统</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.15449" target="_blank" rel="noopener">
-          <span class="en">Time-Domain Similarity Search on a Reconfigurable CAM with Latch-Based Top-1 and Fixed-Radius Selection</span>
-          <span class="zh">基于可重构CAM与锁存式Top-1及固定半径选择的时域相似度搜索</span>
+        <a href="https://arxiv.org/abs/2612.17137" target="_blank" rel="noopener">
+          <span class="en">Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU</span>
+          <span class="zh">面向单GPU大容量LLM推理的高带宽闪存延迟容忍集成架构</span>
         </a>
       </h3>
-      <p class="authors">Md Mizanur Rahaman Nayan, Azad J Naeemi</p>
+      <p class="authors">Hakam Atassi, Noa Zilberman, Amro Awad</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.15449" target="_blank" rel="noopener">arXiv:2612.15449</a> · 2026-12-09T18:43:20Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.17137" target="_blank" rel="noopener">arXiv:2612.17137</a> · 2026-12-10T17:15:23Z</p>
       <p class="summary">
-        <span class="en">A reconfigurable CAM search engine performs candidate selection directly on time-domain distances using level-sensitive latches and a programmable search window. The reported TSMC 28nm implementation reaches 2.1ns latency and 0.51pJ per search, with 7.4× lower energy and 17.4× smaller area than a winner-takes-all tree at matched 92% CIFAR-10 accuracy. For 16 CAM chunks with up to four connections per row, its interconnect reduces transmission-gate count by 79.2% relative to all-to-all connectivity. This preprint targets both distance computation and selection overhead; the supplied abstract does not identify the results as measured silicon.</span>
-        <span class="zh">该可重构CAM搜索引擎利用电平敏感锁存器和可编程搜索窗口，直接根据时域距离完成候选选择。论文报告的TSMC 28nm实现达到2.1ns延迟和每次搜索0.51pJ能耗；在CIFAR-10准确率同为92%的条件下，相比赢家通吃树，能耗降低至约1/7.4，面积缩小至约1/17.4。对于16个CAM分块、每行最多4个连接的配置，其互连相较全连接减少79.2%的传输门。这篇预印本同时处理距离计算和选择开销，但所提供的摘要未明确结果是否来自硅片实测。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.15379" target="_blank" rel="noopener">
-          <span class="en">FR-FP4: Designing a Fault-Resilient FP4 Quantization for LLMs</span>
-          <span class="zh">FR-FP4：面向大语言模型的抗故障FP4量化设计</span>
-        </a>
-      </h3>
-      <p class="authors">Swastik Bhattacharya, Dipali Jain, Amisha Srivastava, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.15379" target="_blank" rel="noopener">arXiv:2612.15379</a> · 2026-12-09T17:52:40Z</p>
-      <p class="summary">
-        <span class="en">FR-FP4 redesigns a four-bit floating-point quantization format using bit-flip fault-injection experiments to balance accuracy, numerical fidelity and fault tolerance. The study addresses a reliability cost that can offset low-precision memory and energy savings when additional protection is needed. Its evidence concerns injected faults in quantized models; the supplied abstract truncates the numerical improvement claim, so no gain magnitude is reproduced here.</span>
-        <span class="zh">FR-FP4利用比特翻转故障注入实验重新设计4位浮点量化格式，以兼顾模型准确率、数值保真度和容错能力。该研究关注低精度计算的一项隐性代价：若必须增加保护机制，显存和能耗收益可能被部分抵消。其证据来自量化模型的故障注入实验；所提供的摘要未完整保留性能改善数字，因此这里不引用提升幅度。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="accelerators">
-    <h2>
-      <span class="en">AI Accelerators &amp; Systems</span>
-      <span class="zh">AI加速器与系统</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.15178" target="_blank" rel="noopener">
-          <span class="en">SHARP: Sparse Hardware for Accurate Recurrent Processing</span>
-          <span class="zh">SHARP：支持高准确率循环处理的稀疏硬件</span>
-        </a>
-      </h3>
-      <p class="authors">Riccardo Revalor, Adam H. Ross, Jalees Rehman, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.15178" target="_blank" rel="noopener">arXiv:2612.15178</a> · 2026-12-09T15:45:40Z</p>
-      <p class="summary">
-        <span class="en">SHARP implements event-driven recurrent spiking neural networks with dendritic neurons on an AMD Alveo U55C FPGA, charging one multiply-accumulate per neuron per spike regardless of branch count. The preprint reports up to 19× higher throughput and 45× lower energy than a compiled GPU at batch 1, falling to 1.9× and 4.3× at batch 64. Formally verified primitives match an FP32 reference bit for bit, while dendrites add 15.1 accuracy points on average. The batch dependence is essential when judging whether these gains transfer to a deployment&#x27;s throughput requirements.</span>
-        <span class="zh">SHARP在AMD Alveo U55C FPGA上实现带树突神经元的事件驱动循环脉冲神经网络，每次脉冲对每个神经元只需一次乘加，开销不随分支数增加。预印本报告，在batch为1时，相比经编译优化的GPU，吞吐量最高提升至19倍、能耗降低至1/45；batch为64时，对应优势降至1.9倍和4.3倍。经过形式化验证的基础模块与FP32参考实现逐位一致，树突结构平均增加15.1个准确率百分点。评估这些收益能否适用于实际部署时，批量大小带来的差异至关重要。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.15332" target="_blank" rel="noopener">
-          <span class="en">Minute-Scale Forecasting of AI Data-Center Power and Cooling Load Using GPU-Level Telemetry</span>
-          <span class="zh">利用GPU级遥测实现AI数据中心功耗与制冷负载的分钟级预测</span>
-        </a>
-      </h3>
-      <p class="authors">Kristian Dalland, Hannan Chen, Kyongmin Yeo, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.15332" target="_blank" rel="noopener">arXiv:2612.15332</a> · 2026-12-09T17:19:04Z</p>
-      <p class="summary">
-        <span class="en">A bottom-up predictor-corrector forecasts individual GPU power trajectories and aggregates them, motivated by a finding that within-job fluctuations explain 88% of squared five-minute changes in aggregate GPU power. Using MIT Supercloud telemetry with 30 days of data and six held-out test days, it reports mean absolute errors of 1.3% and 2.1% of average GPU load at five- and 30-minute horizons. This could support cooling operation and grid coordination, but tests with a simulated cooling plant show that better GPU-load forecasts do not consistently improve cooling-power predictions. The preprint therefore separates workload prediction accuracy from demonstrated facility-level benefit.</span>
-        <span class="zh">该自下而上的预测校正框架先预测单个GPU的功耗轨迹，再汇总为总需求；研究发现，运行中作业内的波动贡献了GPU总功耗五分钟变化平方值的88%。研究使用MIT Supercloud的30天遥测数据及6个留出测试日，在5分钟和30分钟预测跨度上，平均绝对误差分别为平均GPU负载的1.3%和2.1%。该方法可为制冷运行和电网协调提供参考，但模拟制冷系统测试显示，更准确的GPU负载预测并不总能改善制冷功耗预测。因此，这篇预印本区分了负载预测精度与已获验证的设施级收益。</span>
+        <span class="en">HBFetch stores MoE experts in high-bandwidth flash and migrates selected experts into HBM before use, while keeping write-heavy data such as the KV cache in HBM. The preprint describes HBF as 16× denser than HBM but with 100–1000× higher read latency, and exploits idle HBM bandwidth during one decoder layer to stage the next layer&#x27;s experts. Keeping GPU core accesses in HBM targets the capacity bottleneck without directly exposing computation to flash reads. The supplied abstract does not provide end-to-end performance results or identify a measured hardware implementation.</span>
+        <span class="zh">HBFetch将MoE专家权重存入高带宽闪存，并在使用前把选中的专家迁移至HBM，同时将KV cache等写入密集型数据保留在HBM中。预印本称，HBF密度为HBM的16倍，但读取延迟高出100至1000倍，因此利用当前解码层执行时空闲的HBM带宽，提前搬入下一层所需专家。让GPU计算核心始终访问HBM，旨在缓解容量瓶颈，同时避免计算直接等待闪存读取。所提供的摘要未给出端到端性能结果，也未明确是否有硬件实测实现。</span>
       </p>
     </article>
   </section>
@@ -415,62 +364,119 @@
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.15467" target="_blank" rel="noopener">
-          <span class="en">MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design</span>
-          <span class="zh">MixLoop：通过模型与系统协同设计实现循环语言模型的混合深度服务</span>
+        <a href="https://arxiv.org/abs/2612.17260" target="_blank" rel="noopener">
+          <span class="en">PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training</span>
+          <span class="zh">PipeTempo：面向异步流水线并行训练的分阶段梯度累积</span>
         </a>
       </h3>
-      <p class="authors">Yongjun He, Boran Han, Annan Yu, et al.</p>
+      <p class="authors">Artavazd Maranjyan, Philip Zmushko, Dan Alistarh, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.15467" target="_blank" rel="noopener">arXiv:2612.15467</a> · 2026-12-09T18:50:22Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.17260" target="_blank" rel="noopener">arXiv:2612.17260</a> · 2026-12-10T18:34:15Z</p>
       <p class="summary">
-        <span class="en">MixLoop combines recurrence-depth-specific low-rank adapters with loop-level scheduling and depth-aware memory management to serve looped language models under heterogeneous compute budgets. Sharing a recurrent backbone while adapting each target depth makes the accuracy-latency trade-off a joint model and serving decision. The approach is relevant when requests need different amounts of repeated computation rather than a uniform execution depth. The supplied preprint abstract does not include the final quantitative evaluation, so throughput gains remain unquantified here.</span>
-        <span class="zh">MixLoop将针对不同循环深度的低秩适配器、循环级调度和深度感知内存管理结合起来，为计算预算不同的请求提供循环语言模型服务。各目标深度共享循环主干并分别适配，使准确率与延迟之间的取舍同时进入模型和服务系统设计。对于需要不同重复计算次数、无法统一执行深度的请求，这一路线具有系统意义。所提供的预印本摘要未包含完整定量评估，因此这里不列出吞吐量提升数字。</span>
+        <span class="en">PipeTempo sets each pipeline stage&#x27;s gradient-accumulation interval from its local delay, allowing later stages to update with smaller batches more often. It limits local staleness to one update and keeps at most two weight versions per stage. This separates high concurrent GPU utilization from a uniformly large optimizer-update batch, addressing the loss of update frequency under a fixed token budget. The convergence result depends on stated mathematical assumptions, and the supplied experimental excerpt does not quantify the final model-quality gain.</span>
+        <span class="zh">PipeTempo根据各流水线阶段的局部延迟设置梯度累积间隔，使后续阶段能用更小批量、更高频率更新。该方法将局部参数陈旧程度限制在一次更新内，每个阶段最多保留两版权重。它将GPU高并发利用率与统一的大优化器更新批量解耦，针对固定token预算下更新次数减少的问题。其收敛结论依赖论文给定的数学假设，所提供的实验节选未量化最终模型质量的改善幅度。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.15200" target="_blank" rel="noopener">
-          <span class="en">LORE: Learning to Omit Redundant Experts</span>
-          <span class="zh">LORE：学习移除冗余专家</span>
+        <a href="https://arxiv.org/abs/2612.17189" target="_blank" rel="noopener">
+          <span class="en">Weighted Copula-Veto for Robust and Efficient Layer Pruning of Large Language Models</span>
+          <span class="zh">基于加权Copula否决机制的大语言模型稳健高效层剪枝</span>
         </a>
       </h3>
-      <p class="authors">Haoyue Tan, Shengnan Wang, Youhui Bai, et al.</p>
+      <p class="authors">Miyeon Kim, Yoonseo Chung, Richeng Xuan, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.15200" target="_blank" rel="noopener">arXiv:2612.15200</a> · 2026-12-09T15:56:10Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.17189" target="_blank" rel="noopener">arXiv:2612.17189</a> · 2026-12-10T17:47:18Z</p>
       <p class="summary">
-        <span class="en">LORE trains mixture-of-experts models to tolerate expert removal before pruning, using differentiated routing costs and an auxiliary loss that encourages replaceable experts to transfer tokens to adaptable peers. This targets the memory footprint of stored experts while accounting for both expert popularity and irreplaceable functions. The preprint evaluates OLMoE-7B and Qwen3-30B on seven benchmarks across four domains, with separate fine-tuning for each domain. That adaptation requirement matters when assessing whether the compression transfers to general-purpose serving.</span>
-        <span class="zh">LORE在剪枝前先训练混合专家模型适应专家移除，通过差异化路由成本和辅助损失，引导可替代专家将token转交给能够承接任务的其他专家。该方法着眼于专家权重的存储占用，同时考虑专家的使用频率与不可替代功能。预印本在OLMoE-7B和Qwen3-30B上，针对4个领域的7项基准进行评估，并为每个领域分别微调。判断这种压缩能否用于通用服务时，需要计入这一适配条件。</span>
+        <span class="en">CoVeR combines complementary pruning metrics with a conservative veto rule that protects a layer when even one metric strongly opposes removing it. An adaptive low-rank module then reconstructs the removed layer dynamics. On LLaMA2 and Qwen3 at 20–60% sparsity, the preprint reports competitive or leading accuracy with roughly 4× fewer trainable parameters than standard baselines. That parameter reduction concerns adaptation cost; it is not a reported 4× inference speedup.</span>
+        <span class="zh">CoVeR通过保守否决规则融合互补的剪枝指标：只要有一个指标强烈反对删除某层，就保留该层。随后，自适应低秩模块重建被移除层的动态行为。预印本报告，在LLaMA2与Qwen3、20%至60%稀疏度下，该方法达到领先或有竞争力的准确率，可训练参数约为常规基线的1/4。这一参数缩减对应适配成本，不能解读为推理速度提升4倍。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.15336" target="_blank" rel="noopener">
-          <span class="en">Rethinking Calibration for Vision-Language Model Weight Pruning</span>
-          <span class="zh">重新审视视觉语言模型权重剪枝的校准方法</span>
+        <a href="https://arxiv.org/abs/2612.17080" target="_blank" rel="noopener">
+          <span class="en">LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers</span>
+          <span class="zh">LoopExit：结合缓存共享的循环Transformer预填充提前退出</span>
         </a>
       </h3>
-      <p class="authors">Hanyun Cui, Fansen Meng, Yuan Meng, et al.</p>
+      <p class="authors">Jiayu Qin, Shipeng Bai, You Wu, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.15336" target="_blank" rel="noopener">arXiv:2612.15336</a> · 2026-12-09T17:23:17Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.17080" target="_blank" rel="noopener">arXiv:2612.17080</a> · 2026-12-10T16:51:39Z</p>
       <p class="summary">
-        <span class="en">A study across five vision-language backbones and four benchmarks finds that task-matched calibration data is an unreliable guide to pruning quality, while joint and factorized calibration streams are not interchangeable. A shared multimodal stream can favor visual-token fidelity at the expense of text representations, and the preferred stream depends on whether the language model underwent multimodal adaptation. The result makes calibration strategy part of resource-constrained deployment rather than a fixed preprocessing choice. It does not by itself demonstrate that a given sparsity pattern produces faster hardware execution.</span>
-        <span class="zh">一项覆盖5种视觉语言主干和4项基准的研究发现，校准数据与任务匹配并不能可靠预测剪枝质量，联合校准与分解校准的数据流也不能互换。共享多模态数据流可能在提高视觉token保真度的同时损害文本表示，而何种数据流更合适，取决于语言模型是否经过多模态适配。研究表明，校准策略应作为资源受限部署的一部分加以设计，而不应固定为预处理步骤。这一结果本身尚不能证明特定稀疏模式能加快硬件执行。</span>
+        <span class="en">LoopExit lets most prompt tokens exit midway through a looped Transformer&#x27;s prefill and shares midpoint KV state, while retaining every recurrence round during decoding. The preprint reports nearly halving prefill computation and persistent KV storage without adding parameters. Across eight-round dense models with 144M–770M parameters, it reports 1.1–1.4% lower decode perplexity than standard loops and checkpoint adaptation using 2–10% extra tokens. These results concern the evaluated looped architectures, so transfer to larger production models remains a separate question.</span>
+        <span class="zh">LoopExit让大部分提示token在循环Transformer预填充过程中提前退出，并共享中间轮次的KV状态，同时在解码阶段保留全部循环轮次。预印本称，无需增加参数即可将预填充计算量和持久KV存储量减少近一半。在参数量为144M至770M、循环8轮的稠密模型上，解码困惑度相比标准循环模型降低1.1%至1.4%，适配预训练检查点需额外使用2%至10%的token。这些结果对应所评估的循环架构，能否迁移至更大的生产模型仍需单独验证。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.15221" target="_blank" rel="noopener">
-          <span class="en">DiZO: Sample-Heterogeneity-Aware Direction Reweighting for Zeroth-Order Fine-Tuning of Large Language Models</span>
-          <span class="zh">DiZO：感知样本异质性的方向重加权大语言模型零阶微调</span>
+        <a href="https://arxiv.org/abs/2612.17084" target="_blank" rel="noopener">
+          <span class="en">Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models</span>
+          <span class="zh">固定内存、长上下文：面向未修改语言模型的语义引力场</span>
         </a>
       </h3>
-      <p class="authors">Jinxiong Xu, Rui Xu, Shuyu Yin, et al.</p>
+      <p class="authors">Curtis Siemens</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.15221" target="_blank" rel="noopener">arXiv:2612.15221</a> · 2026-12-09T16:09:29Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.17084" target="_blank" rel="noopener">arXiv:2612.17084</a> · 2026-12-10T16:52:27Z</p>
       <p class="summary">
-        <span class="en">DiZO reweights perturbation directions in zeroth-order fine-tuning by estimating signal-to-noise ratios from per-sample finite differences across multiple directions. It uses cross-direction variance to distinguish hard and easy examples, then combines descent signals from hard examples with noise estimates from easy ones. Because zeroth-order optimization avoids storing backpropagation activations, the method addresses a route to lower-memory adaptation on constrained devices. The supplied preprint excerpt does not quantify memory savings or total training cost, which also depends on repeated forward evaluations.</span>
-        <span class="zh">DiZO依据多个扰动方向上的逐样本有限差分估计信噪比，对零阶微调的扰动方向重新赋权。它先用跨方向方差区分难易样本，再结合难样本的下降信号与易样本的噪声估计。零阶优化无需保存反向传播所需的激活，因此该方法对应资源受限设备上降低微调内存需求的一条路径。所提供的预印本节选未量化内存节省或总训练成本，后者还取决于反复前向评估的开销。</span>
+        <span class="en">Semantic Gravity Fields replaces the resident KV cache with a fixed-size state and stores exact details in an external disk memory for later recall, without retraining the model. On Gemma 4 E2B, the preprint reports about 19 MB of resident state from 4K to 4M tokens and a RULER score of 87.1 versus 72.5 for full KV at 128K. The distinction between resident memory and disk-backed recall is central: the fixed-size claim does not mean all storage is constant. The supplied abstract does not establish recall latency or end-to-end serving throughput.</span>
+        <span class="zh">语义引力场用固定大小的状态替代驻留KV cache，将精确细节保存在外部磁盘存储中以便后续召回，无需重新训练模型。预印本报告，在Gemma 4 E2B上，从4K至4M token的驻留状态约为19 MB；在128K长度时，RULER得分为87.1，完整KV基线为72.5。理解结果时必须区分驻留内存与磁盘支持的召回机制，固定大小并不意味着全部存储开销恒定。所提供的摘要未说明召回延迟或端到端服务吞吐量。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="eda">
+    <h2>
+      <span class="en">EDA &amp; Design Verification</span>
+      <span class="zh">EDA与设计验证</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.17179" target="_blank" rel="noopener">
+          <span class="en">From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking</span>
+          <span class="zh">从覆盖率到功能检查：SystemVerilog测试平台激励与检查的后训练方法</span>
+        </a>
+      </h3>
+      <p class="authors">Cristian Gutierrez-Gomez, Arnau Ayguade, Bernat Homs, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.17179" target="_blank" rel="noopener">arXiv:2612.17179</a> · 2026-12-10T17:41:48Z</p>
+      <p class="summary">
+        <span class="en">CheckmateRTL trains SystemVerilog testbench generation to detect incorrect behavior as well as drive coverage, using hidden populations of netlist-level mutations. It combines teacher distillation with reinforcement learning and six verifiable rewards covering syntax, stimulus and checking. Evaluations use 9B and 27B models on non-agentic CVDP tasks, targeting the gap between exercising a circuit and identifying a fault. The supplied excerpt truncates the comparative results, so no numerical advantage over other models is stated here.</span>
+        <span class="zh">CheckmateRTL利用隐藏的网表级变异设计集合，训练SystemVerilog测试平台生成模型，使其既能推动覆盖率，也能识别错误行为。该方法结合教师蒸馏与强化学习，通过6项可验证奖励覆盖语法、激励和检查目标。研究在CVDP非智能体任务上评估9B和27B模型，针对的是让电路被执行与真正发现故障之间的差距。所提供的节选未完整保留比较结果，因此这里不引用相对其他模型的定量优势。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.17157" target="_blank" rel="noopener">
+          <span class="en">Do LLMs Speak RTL? A Report on RTL Interpretation and Logic Synthesis Reasoning</span>
+          <span class="zh">LLM懂RTL吗？关于RTL解释与逻辑综合推理的研究报告</span>
+        </a>
+      </h3>
+      <p class="authors">Samuel Pagliarini, Mayler Martins</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.17157" target="_blank" rel="noopener">arXiv:2612.17157</a> · 2026-12-10T17:29:08Z</p>
+      <p class="summary">
+        <span class="en">A study tests four frontier models on flip-flop inference, clock gating, toggle propagation and reset style, checking their answers against Cadence Genus. Across ten targeted counterexamples and eight cryptographic cores, the models handle straightforward RTL better than constructs whose meaning depends on synthesis semantics. GPT-5.6 Sol matches Genus on six of the ten counterexamples, while the other three models match only the baseline case. The preprint shows why fluent RTL generation cannot substitute for synthesis-grounded checking, although its benchmark is deliberately targeted rather than a broad design workload.</span>
+        <span class="zh">该研究让4个前沿模型判断触发器推断、时钟门控、翻转传播与复位方式，并以Cadence Genus结果核对答案。在10个针对性反例和8个密码学核心上，模型对直观RTL的判断优于那些依赖综合语义的代码结构。GPT-5.6 Sol在10个反例中有6个与Genus完全一致，其余3个模型仅在基线案例上吻合。预印本表明，流畅生成RTL不能替代基于综合工具的核验，不过这套基准是针对性测试，尚不能代表广泛的设计工作负载。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Computing</span>
+      <span class="zh">量子计算</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.17060" target="_blank" rel="noopener">
+          <span class="en">Exact Quadratic Functional Boosting for IQP Circuit Born Machines</span>
+          <span class="zh">面向IQP电路Born机的精确二次泛函提升方法</span>
+        </a>
+      </h3>
+      <p class="authors">Emiliano Tolotti, Oriol Balló-Gimbernat, Laia Domingo, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.17060" target="_blank" rel="noopener">arXiv:2612.17060</a> · 2026-12-10T16:37:05Z</p>
+      <p class="summary">
+        <span class="en">This work derives an exact quadratic residual objective for ensembles of shallow IQP circuit Born machines, avoiding the point-mass degeneracy of first-order boosting under squared MMD. Its dual-MMD loss balances attraction to data, repulsion from the existing ensemble and a self-energy penalty. Training uses classically estimable Pauli-Z moments without sampling the quantum circuit, offering a way to add expressivity without deeper circuits. The supplied excerpt references 20-qubit benchmarks but does not establish a hardware-measured quantum advantage.</span>
+        <span class="zh">该研究为浅层IQP电路Born机集成推导出精确的二次残差目标，避免平方MMD下的一阶提升方法退化为点质量分布。其双MMD损失平衡对数据的吸引、对现有集成分布的排斥，以及自能惩罚。训练使用可经典估计的Pauli-Z矩，无需对量子电路采样，为不增加电路深度而提高表达能力提供了一条路径。所提供的节选提到20量子比特基准，但未证明硬件实测的量子优势。</span>
       </p>
     </article>
   </section>
@@ -498,8 +504,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-11 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-11 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-12 01:15 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-12 01:15 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
