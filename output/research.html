@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-13">
+<meta name="edition-date" content="2026-12-17">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Memory Control and Verification Shape Efficient Hardware — Semi Research 2026-12-13</title>
+<title>Operating conditions reshape performance benchmarks — Semi Research 2026-12-17</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,92 +319,125 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Sunday, December 13, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月13日 星期日</span>
+      <span class="en">Research digest · Thursday, December 17, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月17日 星期四</span>
     </div>
     <h1>
-      <span class="en">Memory Control and Verification Shape Efficient Hardware</span>
-      <span class="zh">存储控制与验证塑造高效硬件</span>
+      <span class="en">Operating conditions reshape performance benchmarks</span>
+      <span class="zh">工作条件如何影响性能评估</span>
     </h1>
     <p class="dek">
-      <span class="en">This reading queue connects low-bit compute-in-memory and storage-side processing with GPU bandwidth control, circuit behavior and verified RTL optimization. All selections are arXiv preprints; the summaries distinguish architectural proposals, simulations and formal results from measured silicon.</span>
-      <span class="zh">本期阅读队列将低位宽存算一体、存储侧处理，与GPU带宽控制、电路行为及可验证RTL优化联系起来。入选论文均为arXiv预印本，摘要区分架构方案、仿真与形式化结果，以及芯片实测证据。</span>
+      <span class="en">Device mismatch eliminates nearly half the analog layouts that pass nominal tests. In edge inference, changing the detection model shifts the same shared processor’s throughput ceiling sixfold.</span>
+      <span class="zh">引入器件失配后，近半数原本通过标称条件测试的模拟及混合信号电路版图未能过关。在边缘推理实验中，仅更换检测模型，同一台共享处理器的吞吐量上限就相差六倍。</span>
     </p>
     <div class="window">
-      <span class="en">Look-back window: 7 days · 9 paper(s)</span>
-      <span class="zh">回溯窗口: 7天 · 9篇</span>
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
     </div>
   </header>
 
-    <section class="area" id="accelerators">
+    <section class="area" id="eda">
+    <h2>
+      <span class="en">Electronic Design Automation</span>
+      <span class="zh">电子设计自动化</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.24915" target="_blank" rel="noopener">
+          <span class="en">AMS-LayoutBench tests AI-generated analog layouts under device mismatch</span>
+          <span class="zh">AMS-LayoutBench 评估器件失配对AI生成模拟电路版图的影响</span>
+        </a>
+      </h3>
+      <p class="authors">T. Gou, Q. Yang, V. Xu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24915" target="_blank" rel="noopener">arXiv:2612.24915</a> · 2026-12-15T17:19:13Z</p>
+      <p class="summary">
+        <span class="en">Only 39 of 77 layouts that passed nominal simulation still passed when researchers introduced device mismatch. Four AI agents made 216 attempts across 18 analog and mixed-signal netlists in SKY130. The benchmark also scores individual connections, so repairing one open circuit earns credit even if another remains.</span>
+        <span class="zh">在标称条件仿真中通过测试的77份版图里，引入器件失配后只有39份仍然过关。研究团队让4个AI智能体针对 SKY130 工艺的18份模拟及混合信号电路网表，共尝试生成版图216次。该基准还对连通性逐项评分，即使仍有其他开路，修复一处断线也能得分。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="accelerators">
     <h2>
       <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
       <span class="zh">AI加速器与存算一体</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.16186" target="_blank" rel="noopener">
-          <span class="en">ASIQ: Adaptive-Scale Integer Quantization and FeFET-RRAM Computing-in-Memory Co-Design</span>
-          <span class="zh">ASIQ：自适应尺度整数量化与FeFET-RRAM存算一体协同设计</span>
+        <a href="https://arxiv.org/abs/2612.24451" target="_blank" rel="noopener">
+          <span class="en">Three roadside units share one processor for edge inference</span>
+          <span class="zh">三台路侧单元共享一台处理器进行边缘推理</span>
         </a>
       </h3>
-      <p class="authors">Wenshuai Yao, Wenyong Zhou, Zhiyuan Ning, et al.</p>
+      <p class="authors">R. Walcher, D. Kimovski, K. Horvath</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.16186" target="_blank" rel="noopener">arXiv:2612.16186</a> · 2026-12-10T06:09:22Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24451" target="_blank" rel="noopener">arXiv:2612.24451</a> · 2026-12-15T13:20:02Z</p>
       <p class="summary">
-        <span class="en">ASIQ combines low-bit integer mantissas with discrete adaptive scales, storing scales in FeFET threshold-voltage states and mantissas in RRAM conductance states within a 1FeFET-1RRAM cell. Threshold-selective cumulative readout and local shift accumulation support different weight scales within a shared array. This targets the loss of small-weight resolution caused by outliers without requiring higher RRAM precision for the entire weight. The supplied abstract ends before the evaluation results and does not establish measured-array energy, accuracy or fabrication readiness.</span>
-        <span class="zh">ASIQ将低位宽整数尾数与离散自适应尺度结合，在1FeFET-1RRAM单元中分别利用FeFET阈值电压状态存储尺度、RRAM电导状态存储尾数。阈值选择性累积读出与局部移位累加，使同一阵列能够支持不同权重尺度。该设计针对离群权重挤压小幅值权重分辨率的问题，同时避免为完整权重提高RRAM精度要求。所提供的摘要在评估结果前截断，未确立阵列实测能耗、准确率或工艺成熟度。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.16627" target="_blank" rel="noopener">
-          <span class="en">HESTIA: Storage-Centric Co-Design for Queries on Homomorphically Encrypted Databases</span>
-          <span class="zh">HESTIA：面向同态加密数据库查询的存储中心协同设计</span>
-        </a>
-      </h3>
-      <p class="authors">Mayank Kabra, Harshita Gupta, Phillip Widdowson, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.16627" target="_blank" rel="noopener">arXiv:2612.16627</a> · 2026-12-10T12:12:41Z</p>
-      <p class="summary">
-        <span class="en">HESTIA splits wide database columns into small fixed-width digits before homomorphic encryption, replacing deep comparisons with several shallower comparisons in a storage-centric design. The preprint identifies 100–1000× encrypted-data expansion as a reason storage I/O dominates large scans. Moving suitable work toward the SSD addresses that data-movement cost while the digit layout targets the tradeoff between equality and range comparisons. The supplied excerpt does not provide end-to-end speedup or energy measurements.</span>
-        <span class="zh">HESTIA在同态加密前，将较宽的数据库列拆成固定宽度的小数位，在以存储为中心的设计中，用多次较浅的比较替代深层比较。预印本指出，加密后数据体积膨胀100至1000倍，使存储I/O成为大规模扫描的主导开销。将适合的工作移至SSD侧，旨在减少数据搬运，而数位布局则针对等值比较与范围比较之间的权衡。所提供的节选未给出端到端加速比或能耗测量。</span>
+        <span class="en">Offloading object detection from three roadside units to a shared processor over Wi-Fi 6E cut end-to-end latency by up to two seconds for demanding models compared with local execution. Across 648 configurations, aggregate throughput saturated at about 18 FPS for YOLOv5n, 9 for YOLOv5s and 3 for YOLOv5m. These are the frame rates available to all three units combined.</span>
+        <span class="zh">三台路侧单元通过 Wi-Fi 6E 将目标检测任务卸载至同一台处理器。运行计算量较大的模型时，端到端延迟较本地执行最多缩短2秒。团队测试了648种配置，发现 YOLOv5n、YOLOv5s 和 YOLOv5m 的吞吐量上限分别约为每秒18、9和3帧，均为三台设备合计的帧率。</span>
       </p>
     </article>
   </section>
   <section class="area" id="circuits">
     <h2>
-      <span class="en">Circuits &amp; Reliability</span>
-      <span class="zh">电路与可靠性</span>
+      <span class="en">Circuits &amp; Readout</span>
+      <span class="zh">电路与信号读出</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.15989" target="_blank" rel="noopener">
-          <span class="en">Graph-Aware Frequency Compensation in Ring-Oscillator Potts Machines</span>
-          <span class="zh">环形振荡器Potts机中感知图结构的频率补偿</span>
+        <a href="https://arxiv.org/abs/2612.24573" target="_blank" rel="noopener">
+          <span class="en">Nanowire detector holds timing jitter to 47 ps at a billion counts per second</span>
+          <span class="zh">纳米线探测器在每秒10亿次计数下将时间抖动控制在47皮秒</span>
         </a>
       </h3>
-      <p class="authors">Joyce Berdkan, Zhiqiang Yi, Weidong Cao</p>
+      <p class="authors">D. Wang, J. Huang, H. Liu, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.15989" target="_blank" rel="noopener">arXiv:2612.15989</a> · 2026-12-10T01:55:46Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24573" target="_blank" rel="noopener">arXiv:2612.24573</a> · 2026-12-15T14:37:37Z</p>
       <p class="summary">
-        <span class="en">A degree-based bias correction compensates graph-induced oscillator detuning in a three-state ring-oscillator Potts machine. In SKY130 transistor-level simulations, a correction calibrated on wheel graphs raises optimal-solution counts from 0/20 to 19/20 on a held-out wheel and from 24/100 to 86/100 across five frustrated random graphs. The result matters because frequency locking alone can still produce suboptimal cuts. These are simulation results, and the abstract explicitly notes that compensation is not universally effective.</span>
-        <span class="zh">该研究通过基于节点度数的偏置修正，补偿三态环形振荡器Potts机中由图结构引起的振荡器失谐。在SKY130晶体管级仿真中，用轮图标定的修正方法，将未参与标定的轮图最优解次数从0/20提高至19/20，并将5个受挫随机图的最优解次数从24/100提高至86/100。这一结果的意义在于，频率锁定本身仍可能收敛至次优割。上述结果来自仿真，摘要也明确指出补偿并非对所有情形都有效。</span>
+        <span class="en">A single-photon detector with 32 parallel superconducting nanowires achieved 47 ps of timing jitter at an aggregate rate of one billion counts per second. At low count rates, jitter averaged 17.1 ps. The team matched the readout circuit’s memory time to the nanowires’ recovery time and used pole-zero compensation to limit timing errors at high rates.</span>
+        <span class="zh">由32根超导纳米线并联构成的单光子探测器在总计数率达到每秒10亿次时，时间抖动为47皮秒。低计数率下的平均抖动为17.1皮秒。团队将读出电路的记忆时间常数与纳米线恢复时间相匹配，并采用零极点补偿，抑制高计数率下的定时误差。</span>
       </p>
     </article>
+  </section>
+  <section class="area" id="devices">
+    <h2>
+      <span class="en">Devices &amp; Materials</span>
+      <span class="zh">器件与材料</span>
+    </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.16187" target="_blank" rel="noopener">
-          <span class="en">Taxonomy of Memory Circuit Elements and Their Topological Invariants</span>
-          <span class="zh">记忆电路元件的分类及其拓扑不变量</span>
+        <a href="https://arxiv.org/abs/2612.24453" target="_blank" rel="noopener">
+          <span class="en">Measured emission thresholds in semiconductor films can exceed ten times the intrinsic value</span>
+          <span class="zh">半导体薄膜的放大自发辐射实测阈值可超过本征阈值十倍</span>
         </a>
       </h3>
-      <p class="authors">N. Astin, M. Di Ventra, Y. V. Pershin</p>
+      <p class="authors">G. Merklin, E. Jean-Woldemar, I. Hantonne, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.16187" target="_blank" rel="noopener">arXiv:2612.16187</a> · 2026-12-10T06:09:45Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24453" target="_blank" rel="noopener">arXiv:2612.24453</a> · 2026-12-15T13:21:25Z</p>
       <p class="summary">
-        <span class="en">This work classifies hysteresis curves of memory circuit elements using a symbolic code that captures winding numbers, crossings and different kinds of self-tangency. It accommodates both regular and irregular curves and is applied to theoretical and experimental examples. The framework offers a way to compare how circuit behavior persists under noise and parameter changes. It is a characterization method rather than a demonstration of improved memory density, endurance or switching energy.</span>
-        <span class="zh">该研究用符号编码对记忆电路元件的滞回曲线分类，描述绕数、交叉点及不同类型的自相切。该方法兼容规则与不规则曲线，并应用于理论和实验曲线实例。它为比较电路行为在噪声与参数变化下的稳定程度提供了分析工具。研究贡献属于表征方法，未展示存储密度、耐久性或开关能耗的改善。</span>
+        <span class="en">Experiments on organic semiconductor films and numerical modeling show that the observed onset of amplified spontaneous emission can exceed the waveguide transparency threshold by more than a factor of ten. The apparent threshold depends strongly on the product of pump stripe length and passive waveguide loss, with little sensitivity to stripe width. Comparing candidate laser materials therefore requires accounting for measurement geometry.</span>
+        <span class="zh">有机半导体薄膜实验与数值模拟表明，观测到的放大自发辐射起始阈值可能达到波导透明阈值的十倍以上。表观阈值主要取决于泵浦条带长度与无源波导损耗系数的乘积，条带宽度影响较小。因此，比较不同激光候选材料时，需要考虑测试几何条件的差异。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Photonics</span>
+      <span class="zh">量子光子学</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.24700" target="_blank" rel="noopener">
+          <span class="en">Transferring frequency stability between lasers 180 nm apart</span>
+          <span class="zh">在波长相差180纳米的激光器之间传递频率稳定度</span>
+        </a>
+      </h3>
+      <p class="authors">M. Polverino, S. Welinski, V. Crozatier, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24700" target="_blank" rel="noopener">arXiv:2612.24700</a> · 2026-12-15T15:39:39Z</p>
+      <p class="summary">
+        <span class="en">Researchers transferred frequency stability between lasers separated by 180 nm in wavelength, keeping the controlled laser’s relative frequency instability below 10⁻¹⁰ over intervals up to 2,000 seconds. An unbalanced interferometer and an acousto-optic tunable filter preserved the lock over hundreds of megahertz of tuning, allowing a quantum optics setup to adjust frequency while maintaining stability.</span>
+        <span class="zh">研究人员在波长相差180纳米的两台激光器之间传递频率稳定度，在最长2000秒的时间尺度上，受控激光器的相对频率不稳定度低于10⁻¹⁰。非平衡干涉仪与声光可调滤波器配合，使激光器在数百兆赫的调谐范围内保持锁定，便于量子光学实验在稳频的同时调节频率。</span>
       </p>
     </article>
   </section>
@@ -415,89 +448,47 @@
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.16243" target="_blank" rel="noopener">
-          <span class="en">KVCC: Compiling KV Cache Optimizations into Production Inference Engines</span>
-          <span class="zh">KVCC：将KV cache优化编译进生产推理引擎</span>
+        <a href="https://arxiv.org/abs/2612.24657" target="_blank" rel="noopener">
+          <span class="en">CoSearch uses SSD-resident edge codes to cut vector search memory</span>
+          <span class="zh">CoSearch 利用 SSD 上的边编码降低向量检索内存占用</span>
         </a>
       </h3>
-      <p class="authors">Yuyang Huang, Yuhan Liu, Rui Zhang, et al.</p>
+      <p class="authors">K. Lu, Z. Pan, Y. Ishikawa, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.16243" target="_blank" rel="noopener">arXiv:2612.16243</a> · 2026-12-10T07:06:27Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24657" target="_blank" rel="noopener">arXiv:2612.24657</a> · 2026-12-15T15:20:21Z</p>
       <p class="summary">
-        <span class="en">KVCC supplies a DSL, compiler and runtime that translate PyTorch-like KV-cache optimization code into programs for unmodified inference engines. It expresses changes to cache shape, data type and content through a shared set of operations implemented as engine-specific plugins. This targets the integration and maintenance work that often keeps research optimizations out of production systems. The supplied abstract does not quantify runtime overhead or establish compatibility with every optimization and engine version.</span>
-        <span class="zh">KVCC提供DSL、编译器与运行时，将类似PyTorch的KV cache优化代码转成可在未修改的推理引擎中执行的程序。它用一组共享基本操作表达缓存形状、数据类型和内容的变化，再通过各引擎对应的插件实现。这针对的是研究优化进入生产系统时经常遇到的集成与维护负担。所提供的摘要未量化运行时开销，也未证明其兼容所有优化方法和引擎版本。</span>
+        <span class="en">With no in-memory point codes, CoSearch delivered roughly twice PipeANN’s geometric mean query throughput at 95% recall for top-100 search while reducing peak search memory by 60–88%. It uses edge codes stored with parent nodes on SSD to refine candidate rankings before issuing more reads. With equal standard point-code budgets, it issued 15–74% fewer random I/Os than PipeANN.</span>
+        <span class="zh">在内存中不存放节点编码时，CoSearch 在 Top-100 检索、召回率95%的条件下，每秒查询量的几何平均值约为 PipeANN 的两倍，检索峰值内存占用降低60%至88%。它利用 SSD 上与父节点一同存储的边编码，在发起下一轮读取前更新候选节点排序。在相同的标准节点编码预算下，其随机 I/O 次数较 PipeANN 减少15%至74%。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.16178" target="_blank" rel="noopener">
-          <span class="en">Edro: Microsecond-Scale Memory Bandwidth Control on Shared GPUs</span>
-          <span class="zh">Edro：共享GPU上的微秒级存储带宽控制</span>
+        <a href="https://arxiv.org/abs/2612.24502" target="_blank" rel="noopener">
+          <span class="en">TileStream uses video coding cost to allocate visual tokens</span>
+          <span class="zh">TileStream 按视频编码开销分配视觉 token</span>
         </a>
       </h3>
-      <p class="authors">Xiayang Jin, Yawen Wang, Francis Y. Yan</p>
+      <p class="authors">K. Zhang, W. Liu, W. Huang, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.16178" target="_blank" rel="noopener">arXiv:2612.16178</a> · 2026-12-10T05:59:31Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24502" target="_blank" rel="noopener">arXiv:2612.24502</a> · 2026-12-15T13:54:31Z</p>
       <p class="summary">
-        <span class="en">Edro places a persistent contention sensor on the GPU and injects a software memory gate into background kernels to regulate bandwidth at microsecond timescales. Small memory probes detect contention through rising latency, triggering throttling of background traffic. The feedback loop targets interference that compute partitioning and memory-capacity isolation cannot address for co-located LLM workloads. The supplied excerpt ends before the performance results, so the throughput gain and sensing overhead are not quantified here.</span>
-        <span class="zh">Edro在GPU上部署常驻争用传感器，并向后台内核注入软件访存门控，以微秒级时间尺度调节带宽。小型访存探针通过延迟上升检测争用，随后触发对后台流量的节流。这一反馈环针对LLM任务共置时，仅划分计算资源和隔离显存容量仍无法解决的干扰。所提供的节选在性能结果前截断，因此这里不量化吞吐量收益与探测开销。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="eda">
-    <h2>
-      <span class="en">EDA &amp; Formal Verification</span>
-      <span class="zh">EDA与形式验证</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.16515" target="_blank" rel="noopener">
-          <span class="en">OptiLean: Trusted Agentic Hardware Optimization under Formal Specifications</span>
-          <span class="zh">OptiLean：形式化规范约束下的可信智能体硬件优化</span>
-        </a>
-      </h3>
-      <p class="authors">Felix Arnold, Giulio Girelli, Ryan Amaudruz, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.16515" target="_blank" rel="noopener">arXiv:2612.16515</a> · 2026-12-10T10:39:09Z</p>
-      <p class="summary">
-        <span class="en">OptiLean accepts an agent&#x27;s hardware optimization only after checking a Lean proof against a fixed specification. Functional combinators and hierarchical contract composition help scale verification across core and network levels. A compute-array case study reports area and completion-time improvements while verifying functionality and a worst-case completion-time bound. The abstract gives no numerical improvement, and the proof guarantee remains tied to the formal specification being checked.</span>
-        <span class="zh">OptiLean只有在依据固定规范检查Lean证明后，才接受智能体提出的硬件优化。函数式组合子与分层契约组合帮助验证从核心扩展至网络层级。计算阵列案例报告了面积和完成时间的改善，同时验证功能正确性及最坏情况完成时间上界。摘要未给出改善幅度，证明保证的范围也取决于接受检查的形式化规范。</span>
+        <span class="en">TileStream merges predictable image regions into coarse tiles and retains finer detail where the codec spends more bits. This keeps every sampled frame fully covered while reusing a pretrained RGB encoder. The team adapted Qwen3.5-9B to both offline video questions and streaming interaction in a single post-training stage using about 10.2 billion tokens.</span>
+        <span class="zh">TileStream 将易于预测的相邻图像区域合并为大块，在编码耗费较多比特的区域保留更细的分块。这样既能覆盖每个采样帧的全部画面，又能复用预训练 RGB 编码器。团队使用约102亿个 token，通过单阶段后训练让 Qwen3.5-9B 同时支持离线视频问答和流式交互。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.16181" target="_blank" rel="noopener">
-          <span class="en">Vigil: Scalable Deductive Liveness Verification for RTL</span>
-          <span class="zh">Vigil：可扩展的RTL演绎式活性验证</span>
+        <a href="https://arxiv.org/abs/2612.24604" target="_blank" rel="noopener">
+          <span class="en">Speech-only language models favor more parameters as compute grows</span>
+          <span class="zh">算力预算增加时，纯语音语言模型更适合优先扩大参数规模</span>
         </a>
       </h3>
-      <p class="authors">Jingyu Ke, Boxuan Liang, Jingyang Li, et al.</p>
+      <p class="authors">A. Moumen, E. S. Dhekane, D. Busbridge, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.16181" target="_blank" rel="noopener">arXiv:2612.16181</a> · 2026-12-10T06:02:22Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24604" target="_blank" rel="noopener">arXiv:2612.24604</a> · 2026-12-15T14:52:55Z</p>
       <p class="summary">
-        <span class="en">Vigil builds deductive RTL liveness verification around a sound certificate calculus for full Linear Temporal Logic. Boolean history variables encode past obligations, recasting specifications and fairness assumptions into a form checked through elimination of fair bad cycles. The approach targets deadlock, livelock and starvation that can persist even when safety invariants hold. The supplied excerpt does not include benchmark results, leaving its practical scaling advantage unquantified here.</span>
-        <span class="zh">Vigil基于适用于完整线性时序逻辑的可靠证书演算，构建RTL演绎式活性验证。它用布尔历史变量编码过去的时序义务，将规范与公平性假设转化为通过排除公平坏环进行检查的形式。该方法针对的是安全不变量成立时仍可能存在的死锁、活锁与饥饿。所提供的节选不含基准测试结果，因此这里不量化其实际可扩展性优势。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="quantum">
-    <h2>
-      <span class="en">Quantum Computing</span>
-      <span class="zh">量子计算</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.16538" target="_blank" rel="noopener">
-          <span class="en">Banana Codes: High-Rate Planar Quantum Error Correction</span>
-          <span class="zh">Banana码：高编码率平面量子纠错</span>
-        </a>
-      </h3>
-      <p class="authors">Yosi Atia, Dorit Aharonov, Zvika Brakerski, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.16538" target="_blank" rel="noopener">arXiv:2612.16538</a> · 2026-12-10T11:04:05Z</p>
-      <p class="summary">
-        <span class="en">Banana codes form a non-CSS quantum error-correcting family with 5ℓ physical qubits, 2ℓ logical qubits and distance 3, arranged around five-qubit cells on a heavy-hexagonal lattice. Their 40% encoding rate approaches the cited approximately 42.9% asymptotic bound for weight-5 stabilizers, and a planar construction preserves the rate asymptotically. Including syndrome and flag qubits lowers the first extraction circuit&#x27;s net rate to 2/11. The distinction matters for hardware overhead estimates, and a fixed distance-3 construction does not by itself demonstrate scalable fault-tolerant computation.</span>
-        <span class="zh">Banana码是一族非CSS量子纠错码，以重六边形晶格上的五量子比特单元组织结构，用5ℓ个物理量子比特编码2ℓ个逻辑量子比特，码距为3。其40%的编码率接近论文引用的、权重为5的稳定子对应约42.9%的渐近上界，平面构造在渐近意义下保留该编码率。计入综合征与标志量子比特后，第一种提取电路的净编码率降至2/11。这一区别直接影响硬件开销估算，而固定码距为3的构造本身尚不能证明可扩展的容错计算能力。</span>
+        <span class="en">Across more than 50 configurations, researchers found that the optimal parameter count for speech-only models grew with compute to the power of 0.70, while the optimal training data volume grew with an exponent of 0.34. The results suggest allocating more of an expanded compute budget to model capacity. Tests on models up to 7 billion parameters put loss predictions within 0.25% of measured values.</span>
+        <span class="zh">研究人员测试了50多种配置，发现随着计算预算增加，纯语音模型的最优参数量和最优训练数据量分别按预算的0.70次方和0.34次方增长。这意味着新增算力宜更多用于扩大模型容量。团队在最大70亿参数的模型上验证了这一规律，损失预测值与实测值的误差在0.25%以内。</span>
       </p>
     </article>
   </section>
@@ -525,8 +516,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-13 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-13 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-17 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-17 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
