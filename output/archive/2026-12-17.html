@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-17">
+<meta name="generator" content="semi-news-daily">
+<title>TSMC and Samsung expand chipmaking in Texas — Semi News 2026-12-17</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Thursday, December 17, 2026</span>
+      <span class="zh">2026年12月17日 星期四</span>
+    </div>
+    <h1>
+      <span class="en">TSMC and Samsung expand chipmaking in Texas</span>
+      <span class="zh">台积电与三星加码得州芯片制造</span>
+    </h1>
+    <p class="dek">
+      <span class="en">TSMC plans a $22.6 billion fab in Brazos County, while Samsung is adding $37 billion to its investment in Austin and Taylor. In Arizona, Intel has picked Bechtel to finish Fab 62.</span>
+      <span class="zh">台积电计划斥资226亿美元在得州布拉索斯县建厂，三星则向奥斯汀和泰勒两地追加投资370亿美元。在亚利桑那州，英特尔选定柏克德承建 Fab 62 的剩余工程。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.eetimes.com/tsmc-to-build-22-6b-fab-in-texas/" target="_blank" rel="noopener">
+          <span class="en">TSMC plans a $22.6 billion advanced fab in Texas</span>
+          <span class="zh">台积电拟投资226亿美元在得州建设先进制程晶圆厂</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times</span> · 6h ago</span>
+        <span class="zh"><span class="source">EE Times</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TSMC has selected Brazos County, Texas, for a planned $22.6 billion wafer fab. The project would give the foundry its first major US manufacturing expansion outside Arizona as demand for AI chips grows.</span>
+        <span class="zh">台积电选定得州布拉索斯县，计划投资226亿美元建设晶圆厂。随着AI芯片需求增长，该项目若落地，将成为台积电首次在亚利桑那州以外大规模扩建美国制造产能。</span>
+      </p>
+    </article>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOWm5MN0xQblZ1XzJscnZZZlRscXJqT0pQZEZPcnk2NVZDVWt4NUdNNW5ldkVtNXpNWHA0WDFwN0g4VVV4VV9yYVQxbUViYy00S2MxS050Y2FBS2J2d2o1ZnlUbGZIak9odjdKUWg4MkhGYmQyM0hhNjdrQllkVFZWd09IalRGd0FBOGNiNktuSkZnSjFaZmJQLURXU3VfMGtEVzVUYnJvdDB4cXE0YVBrZmZkYlhsWmt1Ymc1SXFqNXJqY291?oc=5" target="_blank" rel="noopener">
+          <span class="en">Samsung adds $37 billion to its Austin and Taylor chip investments</span>
+          <span class="zh">三星向奥斯汀和泰勒的半导体项目追加370亿美元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Community Impact</span> · 39m ago</span>
+        <span class="zh"><span class="source">Community Impact</span> · 39分钟前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Samsung is increasing its semiconductor investment across Austin and Taylor, Texas, by $37 billion. The increase at the two sites brings Samsung’s total US semiconductor investment plans to $133 billion, according to figures reported by The Chosun Ilbo.</span>
+        <span class="zh">三星将在得州奥斯汀和泰勒两地的半导体项目上合计追加投资370亿美元。据《朝鲜日报》报道，增资后三星在美国的半导体投资计划总额达到1330亿美元。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQVTNveF9nUjdKcXhEUFNPTG1LeGt3WVJWY21Bc252ODExWGZIdmU1YTExZFNJYU5BVWFhSXBBbV9uU3p3eEpOYVhmLVItMVo1QlpzSFk1ZHNaaGdFTWZVZk12c3VLMmttTGZJeDZPX2tSNjVIT1lmOWpiNHlXUU9mblRuLXpBNlZ3M2h1dk43cU9wcmh5QW43WVZzS3E5UEtydWMtZldlREQ0T3pMdEtpVkVtaw?oc=5" target="_blank" rel="noopener">
+          <span class="en">Intel picks Bechtel to finish Arizona’s Fab 62</span>
+          <span class="zh">英特尔选定柏克德完成亚利桑那州 Fab 62 建设</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">citybiz</span> · 3h ago</span>
+        <span class="zh"><span class="source">citybiz</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Intel has chosen Bechtel to complete construction of Fab 62 in Arizona. The next milestones for the plant are equipment installation and process qualification, which will determine when the fab can start contributing production capacity.</span>
+        <span class="zh">英特尔选定柏克德（Bechtel）负责亚利桑那州 Fab 62 晶圆厂的剩余建设工程。该厂何时能贡献产能，还要看设备进场安装和工艺验证的进度。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/intel-nova-lake-desktop-cpu-die-shot-next-gen-28-core-chip-with-bfc-cache/" target="_blank" rel="noopener">
+          <span class="en">Nova Lake die photo shows 28 cores and BFC cache</span>
+          <span class="zh">英特尔 Nova Lake 裸片照片显示28个核心及 BFC 缓存</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 3h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Wccftech published a die photo of a 28-core Nova Lake desktop processor with BFC cache. Intel has confirmed plans to use its 18A-P process for compute tiles, but the report says some variants will use TSMC processes. The split makes the mix of models sold important to how much wafer demand Intel retains in-house.</span>
+        <span class="zh">Wccftech 公布了英特尔 Nova Lake 桌面处理器的裸片照片，可见28个核心和 BFC 缓存。英特尔已确认计划采用自家 18A-P 工艺制造计算芯粒，报道还称部分型号将采用台积电工艺。各型号的销量占比将影响英特尔能将多少晶圆订单留在自家工厂。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxPWUhPQ29RYkRpWkRFaDMyVnpraDNxcWNwX2JkTE9YYkZ1b3JQUjVWMjBocFRZeGV0Ykhma1ZUUVI3VmEyM1NDVV96U2l2OHJ6MWw2bk1BeVNuYjhqbHZlYXJ1XzdQS2xSdGtIakRZbHNmelZKd00tVWlYbzZuWk1pTEFsT0gwOHZMZGI0SVE3STdTTHpWNktKNkJBZHA4cDl0UDB1VC1TWVlWUnExeDNrWWNqMmtIMEwtbnowRTFRZ1lQWGxaN1Y4SkFxaW0?oc=5" target="_blank" rel="noopener">
+          <span class="en">Global chip equipment sales forecast to hit $279 billion in 2028</span>
+          <span class="zh">预计2028年全球半导体设备销售额将达2790亿美元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Circuits Assembly</span> · 3h ago</span>
+        <span class="zh"><span class="source">Circuits Assembly</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Global semiconductor equipment sales could reach a record $279 billion in 2028, according to a forecast reported by Circuits Assembly. For equipment suppliers, the timing of orders depends on when chipmakers start outfitting the fabs they are announcing today.</span>
+        <span class="zh">据《Circuits Assembly》报道，全球半导体设备销售额预计将在2028年达到创纪录的2790亿美元。对设备供应商而言，近期公布的建厂计划何时转化为订单，取决于芯片厂商何时启动设备采购和安装。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory &amp; Storage</span>
+      <span class="zh">内存与存储</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://semiwiki.com/events/377500-iedm-2026-highlights-in-advanced-logic-memory-and-3d-integration/" target="_blank" rel="noopener">
+          <span class="en">IEDM puts memory bandwidth alongside 3D integration and power delivery</span>
+          <span class="zh">IEDM 聚焦存储带宽、三维集成与供电技术</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">SemiWiki</span> · 7h ago</span>
+        <span class="zh"><span class="source">SemiWiki</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">The IEDM 2026 press briefing highlighted memory bandwidth, advanced packaging and power delivery alongside logic scaling. These technologies jointly determine how much data a processor can draw from stacked memory within its power budget. Organizers accepted 275 of a record 931 submissions and added one late-news paper across 42 sessions.</span>
+        <span class="zh">IEDM 2026 在新闻发布会上将存储带宽、先进封装和供电技术与逻辑器件微缩列为重点。这些技术共同决定了处理器在给定功耗预算下能以多高速率从堆叠存储器读取数据。本届会议收到创纪录的931篇投稿，录用275篇，另增收1篇最新成果论文，共安排42场技术会议。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Geopolitics</span>
+      <span class="zh">政策与地缘政治</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOXdGcmRKNHFIcjFaUUxTdHFtOG03WEdzV1cyeElRWGw3YXhzMzMwZmtJRExVSWxDVGRhTlJ0dnhjclVKUmU0QXNSUjFkS2JvaTRKeVB3ZG93VXBHMVY2LUFJbXAyQ2lERnY2VHhBYjh3eThxaDZvZ1oyckxBVGhEZjhXb3VUc29XUXNDblF1WkJpTXlHbmJ3bGViTEJLWHp3dEhBeEUyYzE5WVU2SExRYWV3X1pEaGxG?oc=5" target="_blank" rel="noopener">
+          <span class="en">US Commerce Department expedited Nvidia reviews as others waited, Post reports</span>
+          <span class="zh">《华盛顿邮报》称美国商务部加快英伟达审批，其他企业面临延误</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The Washington Post</span> · 4h ago</span>
+        <span class="zh"><span class="source">The Washington Post</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">The US Commerce Department fast-tracked Nvidia’s export reviews while other companies faced delays, The Washington Post reports. Differences in review times can affect which chip suppliers can commit to delivery dates for overseas customers.</span>
+        <span class="zh">据《华盛顿邮报》报道，美国商务部加快了对英伟达出口申请的审查，其他企业的申请则遭遇延误。审批周期的差异会影响芯片供应商能否向海外客户承诺具体交货日期。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/tech-industry/data-centers/toronto-passes-1-year-ban-on-ai-data-centers-following-concerns-about-electricity-bills-noise-among-others-city-council-votes-22-2-in-favor-of-temporary-moratorium" target="_blank" rel="noopener">
+          <span class="en">Toronto pauses large data center projects for one year</span>
+          <span class="zh">多伦多暂停大型数据中心项目一年</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 5h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Toronto’s city council voted 22–2 to impose a one-year moratorium on data centers larger than 54,000 square feet. The vote followed concerns over electricity bills and noise, leaving developers of large AI facilities facing delays or a search for sites outside the city.</span>
+        <span class="zh">多伦多市议会以22票赞成、2票反对通过决议，暂停面积超过5.4万平方英尺（约5017平方米）的数据中心项目一年。电费上涨和噪声等担忧促成了这项决定，计划在当地部署大型AI集群的企业将面临选址限制。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.theregister.com/offbeat/2026/12/16/nvidia-cargo-theft-bust-by-cali-cops-200m-plus-in-stolen-chips-recovered/5317105" target="_blank" rel="noopener">
+          <span class="en">California police recover more than $200 million in stolen Nvidia chips</span>
+          <span class="zh">加州警方追回价值逾2亿美元的被盗英伟达芯片</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The Register</span> · 7h ago</span>
+        <span class="zh"><span class="source">The Register</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">California police recovered more than $200 million worth of stolen Nvidia chips and suspect an organized group targeted truckloads of AI hardware. The scale of the theft highlights the risk of concentrating high-value accelerators in a handful of shipments.</span>
+        <span class="zh">加州警方追回了价值超过2亿美元的被盗英伟达芯片，怀疑有犯罪团伙专门盯上整车运输的AI硬件。涉案货值显示，仅几车加速器就可能让货主在运输环节承担巨额损失风险。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">Emerging Chipmakers</span>
+      <span class="zh">新兴芯片厂商</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.eetasia.com/symatics-develops-compiler-led-processor-architecture-for-low-latency-ai-inference/" target="_blank" rel="noopener">
+          <span class="en">Symatics designs an inference processor around its compiler</span>
+          <span class="zh">Symatics 以编译器为核心设计推理处理器</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times Asia</span> · 1h ago</span>
+        <span class="zh"><span class="source">EE Times Asia</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Singapore startup Symatics is developing a processor architecture that puts the compiler at the center of its effort to cut AI inference latency. For workloads with tight response deadlines, the key test will be how quickly the system returns an individual result under load.</span>
+        <span class="zh">新加坡初创公司 Symatics 正在开发由编译器主导的处理器架构，目标是缩短AI推理延迟。对于响应时间要求严格的应用，关键在于系统在高负载下处理单次请求并返回结果需要多久。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-17 01:14 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-17 01:14 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

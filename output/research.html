@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-17">
+<meta name="edition-date" content="2026-12-18">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Operating conditions reshape performance benchmarks — Semi Research 2026-12-17</title>
+<title>Language models reuse more of each forward pass — Semi Research 2026-12-18</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,16 +319,16 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Thursday, December 17, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月17日 星期四</span>
+      <span class="en">Research digest · Friday, December 18, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月18日 星期五</span>
     </div>
     <h1>
-      <span class="en">Operating conditions reshape performance benchmarks</span>
-      <span class="zh">工作条件如何影响性能评估</span>
+      <span class="en">Language models reuse more of each forward pass</span>
+      <span class="zh">语言模型如何复用每次前向计算的结果</span>
     </h1>
     <p class="dek">
-      <span class="en">Device mismatch eliminates nearly half the analog layouts that pass nominal tests. In edge inference, changing the detection model shifts the same shared processor’s throughput ceiling sixfold.</span>
-      <span class="zh">引入器件失配后，近半数原本通过标称条件测试的模拟及混合信号电路版图未能过关。在边缘推理实验中，仅更换检测模型，同一台共享处理器的吞吐量上限就相差六倍。</span>
+      <span class="en">SinkLoop cuts prefix cache storage and prefill computation by 63–68% in looped models. ReTree recovers branches that the target model has already scored, while multi-mask training lets several examples share one context.</span>
+      <span class="zh">SinkLoop将循环深度模型的前缀缓存占用和预填充计算量均削减了63%至68%。ReTree复用目标模型已打分的候选分支，多掩码训练则让多个训练样本共享同一段上下文。</span>
     </p>
     <div class="window">
       <span class="en">Look-back window: 7 days · 8 paper(s)</span>
@@ -336,159 +336,129 @@
     </div>
   </header>
 
-    <section class="area" id="eda">
+    <section class="area" id="ai-research">
     <h2>
-      <span class="en">Electronic Design Automation</span>
-      <span class="zh">电子设计自动化</span>
+      <span class="en">AI Research &amp; Inference Systems</span>
+      <span class="zh">AI研究与推理系统</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.24915" target="_blank" rel="noopener">
-          <span class="en">AMS-LayoutBench tests AI-generated analog layouts under device mismatch</span>
-          <span class="zh">AMS-LayoutBench 评估器件失配对AI生成模拟电路版图的影响</span>
+        <a href="https://arxiv.org/abs/2612.26528" target="_blank" rel="noopener">
+          <span class="en">SinkLoop reuses shallow KV caches in recurrent-depth language models</span>
+          <span class="zh">SinkLoop在循环深度语言模型中复用浅层KV缓存</span>
         </a>
       </h3>
-      <p class="authors">T. Gou, Q. Yang, V. Xu, et al.</p>
+      <p class="authors">Z. Zhang, X. Li, S. Li, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.24915" target="_blank" rel="noopener">arXiv:2612.24915</a> · 2026-12-15T17:19:13Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.26528" target="_blank" rel="noopener">arXiv:2612.26528</a> · 2026-12-16T13:05:44Z</p>
       <p class="summary">
-        <span class="en">Only 39 of 77 layouts that passed nominal simulation still passed when researchers introduced device mismatch. Four AI agents made 216 attempts across 18 analog and mixed-signal netlists in SKY130. The benchmark also scores individual connections, so repairing one open circuit earns credit even if another remains.</span>
-        <span class="zh">在标称条件仿真中通过测试的77份版图里，引入器件失配后只有39份仍然过关。研究团队让4个AI智能体针对 SKY130 工艺的18份模拟及混合信号电路网表，共尝试生成版图216次。该基准还对连通性逐项评分，即使仍有其他开路，修复一处断线也能得分。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="accelerators">
-    <h2>
-      <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
-      <span class="zh">AI加速器与存算一体</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.24451" target="_blank" rel="noopener">
-          <span class="en">Three roadside units share one processor for edge inference</span>
-          <span class="zh">三台路侧单元共享一台处理器进行边缘推理</span>
-        </a>
-      </h3>
-      <p class="authors">R. Walcher, D. Kimovski, K. Horvath</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.24451" target="_blank" rel="noopener">arXiv:2612.24451</a> · 2026-12-15T13:20:02Z</p>
-      <p class="summary">
-        <span class="en">Offloading object detection from three roadside units to a shared processor over Wi-Fi 6E cut end-to-end latency by up to two seconds for demanding models compared with local execution. Across 648 configurations, aggregate throughput saturated at about 18 FPS for YOLOv5n, 9 for YOLOv5s and 3 for YOLOv5m. These are the frame rates available to all three units combined.</span>
-        <span class="zh">三台路侧单元通过 Wi-Fi 6E 将目标检测任务卸载至同一台处理器。运行计算量较大的模型时，端到端延迟较本地执行最多缩短2秒。团队测试了648种配置，发现 YOLOv5n、YOLOv5s 和 YOLOv5m 的吞吐量上限分别约为每秒18、9和3帧，均为三台设备合计的帧率。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="circuits">
-    <h2>
-      <span class="en">Circuits &amp; Readout</span>
-      <span class="zh">电路与信号读出</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.24573" target="_blank" rel="noopener">
-          <span class="en">Nanowire detector holds timing jitter to 47 ps at a billion counts per second</span>
-          <span class="zh">纳米线探测器在每秒10亿次计数下将时间抖动控制在47皮秒</span>
-        </a>
-      </h3>
-      <p class="authors">D. Wang, J. Huang, H. Liu, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.24573" target="_blank" rel="noopener">arXiv:2612.24573</a> · 2026-12-15T14:37:37Z</p>
-      <p class="summary">
-        <span class="en">A single-photon detector with 32 parallel superconducting nanowires achieved 47 ps of timing jitter at an aggregate rate of one billion counts per second. At low count rates, jitter averaged 17.1 ps. The team matched the readout circuit’s memory time to the nanowires’ recovery time and used pole-zero compensation to limit timing errors at high rates.</span>
-        <span class="zh">由32根超导纳米线并联构成的单光子探测器在总计数率达到每秒10亿次时，时间抖动为47皮秒。低计数率下的平均抖动为17.1皮秒。团队将读出电路的记忆时间常数与纳米线恢复时间相匹配，并采用零极点补偿，抑制高计数率下的定时误差。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="devices">
-    <h2>
-      <span class="en">Devices &amp; Materials</span>
-      <span class="zh">器件与材料</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.24453" target="_blank" rel="noopener">
-          <span class="en">Measured emission thresholds in semiconductor films can exceed ten times the intrinsic value</span>
-          <span class="zh">半导体薄膜的放大自发辐射实测阈值可超过本征阈值十倍</span>
-        </a>
-      </h3>
-      <p class="authors">G. Merklin, E. Jean-Woldemar, I. Hantonne, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.24453" target="_blank" rel="noopener">arXiv:2612.24453</a> · 2026-12-15T13:21:25Z</p>
-      <p class="summary">
-        <span class="en">Experiments on organic semiconductor films and numerical modeling show that the observed onset of amplified spontaneous emission can exceed the waveguide transparency threshold by more than a factor of ten. The apparent threshold depends strongly on the product of pump stripe length and passive waveguide loss, with little sensitivity to stripe width. Comparing candidate laser materials therefore requires accounting for measurement geometry.</span>
-        <span class="zh">有机半导体薄膜实验与数值模拟表明，观测到的放大自发辐射起始阈值可能达到波导透明阈值的十倍以上。表观阈值主要取决于泵浦条带长度与无源波导损耗系数的乘积，条带宽度影响较小。因此，比较不同激光候选材料时，需要考虑测试几何条件的差异。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="quantum">
-    <h2>
-      <span class="en">Quantum Photonics</span>
-      <span class="zh">量子光子学</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.24700" target="_blank" rel="noopener">
-          <span class="en">Transferring frequency stability between lasers 180 nm apart</span>
-          <span class="zh">在波长相差180纳米的激光器之间传递频率稳定度</span>
-        </a>
-      </h3>
-      <p class="authors">M. Polverino, S. Welinski, V. Crozatier, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.24700" target="_blank" rel="noopener">arXiv:2612.24700</a> · 2026-12-15T15:39:39Z</p>
-      <p class="summary">
-        <span class="en">Researchers transferred frequency stability between lasers separated by 180 nm in wavelength, keeping the controlled laser’s relative frequency instability below 10⁻¹⁰ over intervals up to 2,000 seconds. An unbalanced interferometer and an acousto-optic tunable filter preserved the lock over hundreds of megahertz of tuning, allowing a quantum optics setup to adjust frequency while maintaining stability.</span>
-        <span class="zh">研究人员在波长相差180纳米的两台激光器之间传递频率稳定度，在最长2000秒的时间尺度上，受控激光器的相对频率不稳定度低于10⁻¹⁰。非平衡干涉仪与声光可调滤波器配合，使激光器在数百兆赫的调谐范围内保持锁定，便于量子光学实验在稳频的同时调节频率。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="ai-research">
-    <h2>
-      <span class="en">Hardware-Relevant AI Research</span>
-      <span class="zh">硬件相关AI研究</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.24657" target="_blank" rel="noopener">
-          <span class="en">CoSearch uses SSD-resident edge codes to cut vector search memory</span>
-          <span class="zh">CoSearch 利用 SSD 上的边编码降低向量检索内存占用</span>
-        </a>
-      </h3>
-      <p class="authors">K. Lu, Z. Pan, Y. Ishikawa, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.24657" target="_blank" rel="noopener">arXiv:2612.24657</a> · 2026-12-15T15:20:21Z</p>
-      <p class="summary">
-        <span class="en">With no in-memory point codes, CoSearch delivered roughly twice PipeANN’s geometric mean query throughput at 95% recall for top-100 search while reducing peak search memory by 60–88%. It uses edge codes stored with parent nodes on SSD to refine candidate rankings before issuing more reads. With equal standard point-code budgets, it issued 15–74% fewer random I/Os than PipeANN.</span>
-        <span class="zh">在内存中不存放节点编码时，CoSearch 在 Top-100 检索、召回率95%的条件下，每秒查询量的几何平均值约为 PipeANN 的两倍，检索峰值内存占用降低60%至88%。它利用 SSD 上与父节点一同存储的边编码，在发起下一轮读取前更新候选节点排序。在相同的标准节点编码预算下，其随机 I/O 次数较 PipeANN 减少15%至74%。</span>
+        <span class="en">SinkLoop reduced prefix KV cache storage and prefill FLOPs by 63–68% across four Ouro and Huginn models. It processes the first four positions at full depth to preserve their attention weights, then selectively runs deeper loops for the 10% of tokens that draw the most attention from the question. LongBench multi-hop F1 scores matched full-depth results within paired 95% confidence intervals.</span>
+        <span class="zh">在Ouro和Huginn系列的四款模型上，SinkLoop将前缀KV缓存占用和预填充浮点运算量均削减了63%至68%。为保持序列开头的注意力权重，该方法对前四个位置执行全部循环，再按需对问题最关注的10%词元执行更深层的计算。在LongBench多跳推理任务上，与全深度计算相比，F1分数的配对差值在95%置信水平下无显著差异。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.24502" target="_blank" rel="noopener">
-          <span class="en">TileStream uses video coding cost to allocate visual tokens</span>
-          <span class="zh">TileStream 按视频编码开销分配视觉 token</span>
+        <a href="https://arxiv.org/abs/2612.26137" target="_blank" rel="noopener">
+          <span class="en">TideCache corrects cached keys and values after token insertions and deletions</span>
+          <span class="zh">TideCache在词元插入和删除后校正KV缓存</span>
         </a>
       </h3>
-      <p class="authors">K. Zhang, W. Liu, W. Huang, et al.</p>
+      <p class="authors">D. Lee, C. H. Lee, S. Yoon</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.24502" target="_blank" rel="noopener">arXiv:2612.24502</a> · 2026-12-15T13:54:31Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.26137" target="_blank" rel="noopener">arXiv:2612.26137</a> · 2026-12-16T08:31:47Z</p>
       <p class="summary">
-        <span class="en">TileStream merges predictable image regions into coarse tiles and retains finer detail where the codec spends more bits. This keeps every sampled frame fully covered while reusing a pretrained RGB encoder. The team adapted Qwen3.5-9B to both offline video questions and streaming interaction in a single post-training stage using about 10.2 billion tokens.</span>
-        <span class="zh">TileStream 将易于预测的相邻图像区域合并为大块，在编码耗费较多比特的区域保留更细的分块。这样既能覆盖每个采样帧的全部画面，又能复用预训练 RGB 编码器。团队使用约102亿个 token，通过单阶段后训练让 Qwen3.5-9B 同时支持离线视频问答和流式交互。</span>
+        <span class="en">TideCache lets variable-length diffusion language models reuse KV states after an edit shifts token positions, without additional training. It corrects rotary encoding phases to match the new positions and refreshes representations affected by changes in the surrounding text. Both steps matter because an insertion can change a token’s context even after its position is corrected.</span>
+        <span class="zh">TideCache无需额外训练，即可让变长扩散语言模型在增删词元后继续复用KV缓存。它根据新位置校正旋转位置编码的相位，并刷新因双向上下文变化而偏移的词元表示。即使位置信息已校正，插入的内容仍可能改变相邻词元的语义表示，因此还需进行内容校正。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.24604" target="_blank" rel="noopener">
-          <span class="en">Speech-only language models favor more parameters as compute grows</span>
-          <span class="zh">算力预算增加时，纯语音语言模型更适合优先扩大参数规模</span>
+        <a href="https://arxiv.org/abs/2612.27029" target="_blank" rel="noopener">
+          <span class="en">Fast-weight memory recalls information beyond the context window</span>
+          <span class="zh">快权重外部记忆帮助模型找回上下文窗口之外的信息</span>
         </a>
       </h3>
-      <p class="authors">A. Moumen, E. S. Dhekane, D. Busbridge, et al.</p>
+      <p class="authors">S. Yuan, H. Wang, K. Benti</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.24604" target="_blank" rel="noopener">arXiv:2612.24604</a> · 2026-12-15T14:52:55Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.27029" target="_blank" rel="noopener">arXiv:2612.27029</a> · 2026-12-16T17:37:31Z</p>
       <p class="summary">
-        <span class="en">Across more than 50 configurations, researchers found that the optimal parameter count for speech-only models grew with compute to the power of 0.70, while the optimal training data volume grew with an exponent of 0.34. The results suggest allocating more of an expanded compute budget to model capacity. Tests on models up to 7 billion parameters put loss predictions within 0.25% of measured values.</span>
-        <span class="zh">研究人员测试了50多种配置，发现随着计算预算增加，纯语音模型的最优参数量和最优训练数据量分别按预算的0.70次方和0.34次方增长。这意味着新增算力宜更多用于扩大模型容量。团队在最大70亿参数的模型上验证了这一规律，损失预测值与实测值的误差在0.25%以内。</span>
+        <span class="en">An external neural memory let fixed-window language models recall information long after it had dropped out of context in long-sequence benchmarks. The method writes information into fast weights without computing gradients at test time, keeping inference memory usage constant as the sequence grows.</span>
+        <span class="zh">在长序列基准测试中，借助外部神经记忆模块，固定窗口语言模型能在信息移出上下文窗口很久后将其找回。该方法把信息写入快权重，无需在推理时计算梯度，推理内存占用也不会随序列长度增加而增长。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.26034" target="_blank" rel="noopener">
+          <span class="en">ReTree recovers branches already scored during speculative decoding</span>
+          <span class="zh">ReTree在推测解码中复用已打分的候选分支</span>
+        </a>
+      </h3>
+      <p class="authors">Y. Long, J. Li, H. Xu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.26034" target="_blank" rel="noopener">arXiv:2612.26034</a> · 2026-12-16T07:15:47Z</p>
+      <p class="summary">
+        <span class="en">ReTree improved the decoding speedup over DDTree by 9.3–10.5% on average across seven tasks with Qwen3-4B and Qwen3-8B at temperature zero and a 16-node budget. When verification hits a mismatch, it can switch to a sibling branch the target model has already scored. This increased the mean number of accepted tokens per round by 11.8–12.9% without expanding the tree or retraining the model.</span>
+        <span class="zh">在温度为0、候选树限额为16个节点的条件下，研究人员用Qwen3-4B和Qwen3-8B测试了七项任务。与DDTree相比，ReTree的平均解码加速比提高了9.3%至10.5%。验证遇到不匹配的词元时，ReTree可以转入目标模型已经打过分的同级分支。无需扩大候选树或重新训练模型，每轮平均接受的词元数就增加了11.8%至12.9%。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.26162" target="_blank" rel="noopener">
+          <span class="en">Ocyroe limits masked attention to the draft tree in long-context decoding</span>
+          <span class="zh">Ocyroe将长上下文推测解码中的注意力掩码限定在草稿树内</span>
+        </a>
+      </h3>
+      <p class="authors">H. Zeng, X. Wei, W. Hou, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.26162" target="_blank" rel="noopener">arXiv:2612.26162</a> · 2026-12-16T08:47:27Z</p>
+      <p class="summary">
+        <span class="en">Ocyroe achieved the longest accepted drafts among the methods tested on Qwen3-4B, 8B and 14B in thinking mode across reasoning, coding and agent benchmarks. It trains the draft model on complete generation trajectories to improve branch selection. During verification, it processes the long prefix without a tree mask and applies the mask only to the short draft suffix, limiting the cost as context grows.</span>
+        <span class="zh">在推理、编程和智能体基准测试中，使用思考模式的Qwen3-4B、8B和14B搭配Ocyroe时，每轮接受的草稿长度在参测方法中最长。Ocyroe利用完整生成轨迹训练草稿模型，改善候选分支的选择。验证时，长前缀部分无需使用树形掩码，只有较短的草稿后缀需要掩码，从而减轻上下文变长带来的计算负担。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.26865" target="_blank" rel="noopener">
+          <span class="en">Distilling recurrent transformers into fixed-depth models</span>
+          <span class="zh">将循环深度Transformer蒸馏为固定深度模型</span>
+        </a>
+      </h3>
+      <p class="authors">J. O&#x27;Neill, F. Reid</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.26865" target="_blank" rel="noopener">arXiv:2612.26865</a> · 2026-12-16T16:09:05Z</p>
+      <p class="summary">
+        <span class="en">Across ten tasks, 24- and 48-layer students distilled from Ouro-1.4B beat the teacher by 11.1 and 3.3 points respectively at equal numbers of layer evaluations. The authors unrolled repeated passes through a shared block into separate copies with independent weights. The resulting models use more parameters but get more accuracy from the same number of layer evaluations.</span>
+        <span class="zh">在十项任务中，按相同的网络层计算次数比较，从Ouro-1.4B蒸馏出的24层和48层学生模型得分分别比教师模型高11.1分和3.3分。研究人员将共享模块的多次循环展开为多个权重独立的副本。学生模型的参数量随之增加，但在执行相同次数的层计算时取得了更高的准确率。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.26899" target="_blank" rel="noopener">
+          <span class="en">Multi-mask training shares context across block diffusion examples</span>
+          <span class="zh">多掩码训练让分块扩散模型的多个样本共享上下文</span>
+        </a>
+      </h3>
+      <p class="authors">T. Pan, W. Zhao, Y. Sun, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.26899" target="_blank" rel="noopener">arXiv:2612.26899</a> · 2026-12-16T16:27:43Z</p>
+      <p class="summary">
+        <span class="en">Multi-mask training improved block diffusion pretraining results at a fixed compute budget despite using fewer distinct examples. Standard training spends half its computation on the clean context, while only masked tokens contribute to the loss. Sparse attention lets several masked versions read the same clean context in a single forward pass without seeing one another.</span>
+        <span class="zh">在计算预算相同的情况下，多掩码训练使用的独立样本更少，却改善了分块扩散语言模型的预训练效果。常规训练将一半算力用于处理未遮蔽的上下文，而只有被遮蔽的词元参与损失计算。借助稀疏注意力，多个掩码版本可在一次前向传播中读取同一份原文上下文，彼此之间仍保持隔离。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.26566" target="_blank" rel="noopener">
+          <span class="en">MoEP+ routes experts to different attention projections</span>
+          <span class="zh">MoEP+将不同专家分配到不同的注意力投影上</span>
+        </a>
+      </h3>
+      <p class="authors">N. E. Mustafa, V. Melkersson, P. Nugues</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.26566" target="_blank" rel="noopener">arXiv:2612.26566</a> · 2026-12-16T13:33:28Z</p>
+      <p class="summary">
+        <span class="en">MoEP+ beat the original MoEP on all eight zero-shot benchmarks at the same training budget in BabyLM’s 10-million-word track. On BLiMP, two epochs were enough to surpass the baseline trained for ten. The model assigns experts to distinct attention projections and also changes the backbone, so the results measure the combined effect of several design choices.</span>
+        <span class="zh">在BabyLM语料上限为1000万词的赛道中，训练预算相同时，MoEP+在全部八项零样本基准测试中均优于原版MoEP。在BLiMP上，MoEP+仅训练两轮就超过了训练十轮的基线模型。由于研究人员既让不同专家分别处理不同的注意力投影，又调整了主干网络，实验结果反映的是多项设计改动的综合效果。</span>
       </p>
     </article>
   </section>
@@ -516,8 +486,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-17 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-17 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-18 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-18 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
