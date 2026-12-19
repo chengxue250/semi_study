@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-13">
+<meta name="generator" content="semi-news-daily">
+<title>AI Demand Tests Power, Memory and Manufacturing Capacity — Semi News 2026-12-13</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Sunday, December 13, 2026</span>
+      <span class="zh">2026年12月13日 星期日</span>
+    </div>
+    <h1>
+      <span class="en">AI Demand Tests Power, Memory and Manufacturing Capacity</span>
+      <span class="zh">AI需求考验电力、存储与制造承载力</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Texas power applications expose a gap between proposed data centers and committed customers, while storage suppliers and chipmakers face competing demands for capacity and talent. Today&#x27;s reports put the physical constraints behind AI expansion alongside the uncertainty in its demand forecasts.</span>
+      <span class="zh">得州用电申请暴露出拟建数据中心与已落实客户之间的落差，存储供应商和芯片制造商则面临产能与人才争夺。今日报道将AI扩张背后的实体资源约束，与需求预测中的不确定性放在一起审视。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher" target="_blank" rel="noopener">
+          <span class="en">Only one-third of Texas large-load applicants have customers lined up</span>
+          <span class="zh">得州大负荷用电申请者仅三分之一已落实客户</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 5h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">An ERCOT audit found that only 143 of 429 large-load applicants had an actual customer lined up, Tom&#x27;s Hardware reports in its coverage of proposed Texas data centers. The finding makes the application queue a weak proxy for committed AI infrastructure demand. For suppliers planning GPU and server capacity, the distinction between requested power and customer-backed projects matters.</span>
+        <span class="zh">Tom&#x27;s Hardware在得州拟建数据中心报道中援引ERCOT审查结果称，429个大负荷用电申请者中，仅143个已落实真实客户。这意味着申请队列难以直接代表已确定的AI基础设施需求。对于规划GPU和服务器产能的供应商，申请用电与有客户支撑的项目之间的区别十分关键。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/a-routine-baidu-bug-report-just-exposed-its-hidden-stash-of-6144-nvidia-b300-gpus-scrubbed-within-3-minutes-but-still-caught/" target="_blank" rel="noopener">
+          <span class="en">Baidu debugging records reportedly point to 6,144 Nvidia B300 GPUs</span>
+          <span class="zh">报道称百度调试记录指向6,144颗Nvidia B300 GPU</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 11h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 11小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Wccftech reports that public GitHub edit records associated with Baidu&#x27;s PaddlePaddle framework contained clues pointing to a cluster of 6,144 Nvidia B300 GPUs. Such references could make open-source troubleshooting records relevant to scrutiny of advanced accelerator access. The supplied excerpt does not independently establish the hardware&#x27;s location, acquisition route or operational status.</span>
+        <span class="zh">Wccftech报道称，与百度PaddlePaddle框架相关的公开GitHub编辑记录出现线索，指向一个包含6,144颗Nvidia B300 GPU的集群。这类记录可能使开源项目的故障排查资料成为审视先进加速器获取情况的线索。所提供的节选并未独立确认硬件所在地、获取途径或运行状态。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/gunnir-prepares-arc-pro-b70-in-compact-mxm-form-factor/" target="_blank" rel="noopener">
+          <span class="en">GUNNIR fits Arc Pro B70 into MXM with 32 Xe2 cores</span>
+          <span class="zh">GUNNIR将Arc Pro B70装入MXM模块，保留32个Xe2核心</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 7h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">GUNNIR showcased an MXM version of Intel&#x27;s Arc Pro B70 retaining 32 Xe2 cores and 256 XMX engines, Wccftech reports. The company also demonstrated Arc Pro B60 and B50 modules at Intel&#x27;s December 9–10 AI and workstation conference in China. The smaller format opens a packaging option for compact workstations, although retaining the compute configuration alone does not establish equivalent sustained performance or cooling requirements.</span>
+        <span class="zh">据Wccftech报道，GUNNIR展示了Intel Arc Pro B70的MXM版本，保留32个Xe2核心和256个XMX引擎。该公司还在12月9日至10日于中国举行的Intel AI与工作站会议上展示了Arc Pro B60和B50模块。更小的形态为紧凑型工作站提供了新的集成选择，但计算单元配置相同，并不意味着持续性能或散热要求也相同。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/tech-industry/data-centers/data-centers-consume-50-percent-of-dublins-power-as-ireland-hits-europes-highest-household-electricity-rates-thousands-march-to-protest-being-held-to-ransom-as-rates-are-28-percent-higher-than-european-median-un-calls-grid-strain-a-cautionary-example" target="_blank" rel="noopener">
+          <span class="en">Data centers account for half of Dublin&#x27;s electricity use, report says</span>
+          <span class="zh">报道称数据中心占都柏林用电量一半</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 10h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 10小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Tom&#x27;s Hardware cites a report putting data centers at 50% of Dublin&#x27;s electricity use and 23% of Ireland&#x27;s supply, alongside rising household electricity costs. These figures show how concentrated computing demand can become a grid-planning constraint. The supplied excerpt does not isolate how much of the household price increase is attributable to data centers.</span>
+        <span class="zh">Tom&#x27;s Hardware援引一份报告称，数据中心占都柏林用电量的50%、爱尔兰全国电力供应的23%，同期居民电费上涨。这些数字显示，集中部署的计算需求可能成为电网规划的约束。所提供的节选并未单独量化居民电价涨幅中有多少由数据中心造成。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPZ2g2OUlXczFEVlp0UWFzcmFXb2JpOFFzS2tSVUdhb0JPMUR2VDZoSjRob3FDbGRyVFZSbUZLaElXOEE4LW1PbmVvblZhNlYtb0Vrc2czTXN2cGtKVW1zVmZldUJKNGtHNnMzcXoxXzhPWVZoeGZrNnVXT2xuTXJCVl95N296d1BsaEE?oc=5" target="_blank" rel="noopener">
+          <span class="en">TSMC and TeraFab reportedly recruit Samsung&#x27;s Texas engineers</span>
+          <span class="zh">报道称TSMC与TeraFab争聘Samsung得州工程师</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">FourWeekMBA</span> · 11h ago</span>
+        <span class="zh"><span class="source">FourWeekMBA</span> · 11小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">FourWeekMBA reports that TSMC and TeraFab are courting Samsung&#x27;s Texas engineers, with a $200,000 offer cited in its headline. Competition for experienced staff could add pressure to the hiring needed for US manufacturing expansion. The candidate excerpt does not specify the role, compensation structure or number of engineers involved.</span>
+        <span class="zh">FourWeekMBA报道称，TSMC与TeraFab正在争聘Samsung的得州工程师，标题提到20万美元的报价。对有经验员工的争夺，可能增加美国制造扩张所需的人才招聘压力。候选节选未说明具体岗位、薪酬结构或涉及的工程师人数。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory &amp; Storage</span>
+      <span class="zh">内存与存储</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9RTUg3Wk5lSVZVS19PSFV0VU8wSzVYRGoyRVM2YmpUUjFKQ2l2aThOeDJaUTZ5Q0FEcFI0WDZVeGFsMGZoN2hLcVkxOWgzV29RWEk4ZG5yR2t2WkxDbHFzOHkyVjEwM3JfQzA4Q1NzbHc4VlZxVWc?oc=5" target="_blank" rel="noopener">
+          <span class="en">AI-driven DRAM pressure could add €4 billion to European auto costs</span>
+          <span class="zh">AI需求挤压DRAM供给，欧洲车企成本可能增加40亿欧元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">BigGo Finance</span> · 6h ago</span>
+        <span class="zh"><span class="source">BigGo Finance</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">BigGo Finance reports that DRAM capacity absorbed by AI servers could leave European automakers paying €4 billion more in 2027. The estimate points to a possible transmission of AI infrastructure demand into automotive component costs. It is a forecast; the supplied excerpt does not provide its pricing assumptions or distinguish memory grades and contract terms.</span>
+        <span class="zh">BigGo Finance报道称，AI服务器占用DRAM产能，可能使欧洲汽车制造商在2027年多支付40亿欧元。这一估算提示，AI基础设施需求可能向汽车零部件成本传导。这是预测值，所提供的节选未给出价格假设，也未区分存储规格与合同条款。</span>
+      </p>
+    </article>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage" target="_blank" rel="noopener">
+          <span class="en">Seagate commits four quarters of HDD output and tests higher prices</span>
+          <span class="zh">Seagate未来四个季度HDD产出已获承诺，继续试探更高报价</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 6h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Seagate has committed the HDD capacity it expects to produce over the next four quarters, Tom&#x27;s Hardware reports. It continues to offer additional production at higher prices to gauge customer demand. Forward commitments strengthen the supplier&#x27;s pricing position and make delivery availability a central issue for buyers expanding storage fleets.</span>
+        <span class="zh">据Tom&#x27;s Hardware报道，Seagate预计未来四个季度能够生产的HDD产能已获客户承诺。该公司仍在以更高价格提供额外产出，试探客户需求。远期承诺增强了供应商的议价能力，也使交付可得性成为扩充存储设备的买家必须关注的问题。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxPdVl5OUNULWlYMVJuSUNUUFBTbVJsUU13c1RIRkl2czBIbGdOelBDSTZ1ZzdNM2Z4Q0h3UzdIaHNXbzhISEFZRTFTR0EwSkdQTkp2ZWRfcVpTaGFHWUdDMDI2TXRyb3pQVVFpUWRveU1tTEtUQzhUQXJXX2lKX0dvT2R1Z3pRTmpWV3ZiTUVpZGdLUVYxb2pjczlSMlYxVEhfWnFfNVhlbTF2RG5oV3JvZG9qRURWRnE5NHVLTjNQVHFuQTlOV3hsTUk2LXZTV0tqRTg2MS1vdEFSUG1ISEpVVkZIZmRfWllrRzBOQUhheWhsWTRRSzZxLUNn0gH_AUFVX3lxTFB1Q21mbzQ1VkVHNl9hd2llcFhicHhTbkVORGNfX3VEdjZzSnNvaFgtX0RhTTZZTUtBek9YWnBTeDA5b1hGcmw3Ni1qWllLYVVGMVdJOUdOMlRqY0Q0NUk2dXRPMW8wYXNkSWItQk5OTXROLUYyWmZ2Uy1McmVLQm1fRUdPR3hfdmJqYzRuZ2hjYjNwRXg3S3VRN3kxQWRNb3pXVl8xWHJfLTM4Z255QnBoSGFVWHktQWhxNmx6VnpWbWZnTkNPeXBzVmx5R0RrbV9tU3JBRmNhak1hQVVWTzdTRWRRaUlWMTJvYWZUYUhYVHkxRnNqT3pCUFRWTDRQUQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">India&#x27;s semiconductor manufacturing push draws specialty chemical makers</span>
+          <span class="zh">印度半导体制造布局吸引特种化学品厂商</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">ET Electronics</span> · 5h ago</span>
+        <span class="zh"><span class="source">ET Electronics</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">ET Electronics reports that India&#x27;s semiconductor manufacturing push is attracting specialty chemical makers. The development suggests supplier interest is extending beyond fabrication facilities to the materials needed to operate them. The supplied excerpt identifies no investment amounts, qualified products or delivery dates, so it does not establish how much local supply is ready for production.</span>
+        <span class="zh">ET Electronics报道称，印度推进半导体制造的举措正在吸引特种化学品厂商。这表明供应商的关注正从制造设施延伸至其运营所需的材料。所提供的节选未列出投资金额、已通过认证的产品或交付日期，因此尚不能据此判断有多少本地供给已具备量产配套能力。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Geopolitics</span>
+      <span class="zh">政策与地缘政治</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSWlTbDg0ZkhkenZ5dUNxb1ZPVG9PSTV3TUc1WWZScmY0aWoteW1zYzFHRWRJQVljVnRlTVF6eW1SZ3BROGI3bTFLU01PZ2lianpsZHJEYUNVdTBaa2g2SzN6SGN2cjEwNVFXbmt0X2dhZFM5MDI3S1RjRkVOclJzemYyYmRPUkp5UTk4dUxMemQ3c0t1ME5BSGVlNFBZWGdYWlJ5bmRXTWcwb1U4YWRJVzYyRWlOZTE4b1FUUkVLLVh0cHlReXB1bU50UWJObkFUU0lueFp4WlYxZw?oc=5" target="_blank" rel="noopener">
+          <span class="en">MATCH Act&#x27;s place in defense bill raises foreign-government concerns</span>
+          <span class="zh">MATCH Act纳入国防法案，引发外国政府担忧</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Yahoo Finance Australia</span> · 5h ago</span>
+        <span class="zh"><span class="source">Yahoo Finance Australia</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Yahoo Finance Australia reports that the MATCH Act&#x27;s inclusion in a defense bill has unsettled foreign governments concerned about US overreach. The reaction makes international coordination an issue to watch alongside the bill&#x27;s domestic progress. The supplied excerpt does not specify operative provisions or implementation dates, so it does not establish new compliance obligations for particular suppliers.</span>
+        <span class="zh">Yahoo Finance Australia报道称，MATCH Act纳入国防法案，引发部分外国政府对美国越权的担忧。这一反应使国际协调成为法案在美国国内推进之外的另一观察重点。所提供的节选未列出具体生效条款或实施日期，因此不能据此认定特定供应商已承担新的合规义务。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="earnings">
+    <h2>
+      <span class="en">Earnings &amp; Markets</span>
+      <span class="zh">业绩与市场</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE5STzBqRkNXaGU2LVBKR2puZTNWN0tJU25LQ2p1cDNGaFpvTVdDLV9EVzdWTzlpLTdKdF9GMlVfSDJhbUZtbUl0MDNMRllwbDNZZVZ0X1BOc05zV3BrSlloMXBpN19pOWo5cnlCWG5tdHRGdlhmOXpzRy1tOEw?oc=5" target="_blank" rel="noopener">
+          <span class="en">Broadcom&#x27;s fiscal Q4 AI semiconductor revenue rises 245%, report says</span>
+          <span class="zh">报道称Broadcom第四财季AI半导体收入增长245%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Crypto Briefing</span> · 8h ago</span>
+        <span class="zh"><span class="source">Crypto Briefing</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Crypto Briefing reports a 245% increase in Broadcom&#x27;s AI semiconductor revenue for fiscal Q4 2026. The reported rise puts AI-related silicon demand at the center of the company&#x27;s quarterly story. The supplied excerpt does not state the comparison period, absolute revenue or margin contribution, limiting conclusions about the scale and profitability of that growth.</span>
+        <span class="zh">Crypto Briefing报道称，Broadcom在2026财年第四季度的AI半导体收入增长245%。这一报道将AI相关芯片需求置于该季度业绩的核心位置。所提供的节选未说明比较期间、收入绝对值或利润率贡献，因此尚不足以判断增长的具体规模与盈利质量。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-13 01:14 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-13 01:14 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

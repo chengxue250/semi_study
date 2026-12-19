@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-19">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Where should inference systems keep idle sessions? — Semi Research 2026-12-19</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="index.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Saturday, December 19, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月19日 星期六</span>
+    </div>
+    <h1>
+      <span class="en">Where should inference systems keep idle sessions?</span>
+      <span class="zh">推理系统该把空闲会话的状态存在哪里？</span>
+    </h1>
+    <p class="dek">
+      <span class="en">A burst of 200 agent sessions nearly wiped out prefix-cache hits in two inference engines. Other teams explore when to move state to shared storage, which speech tokens to evict and how to fit large models on consumer devices.</span>
+      <span class="zh">在两款推理引擎的实验中，短时间涌入的200个智能体会话让前缀缓存命中率几乎降至零。另有团队研究何时将会话状态转移到共享存储、语音模型该淘汰哪些 token，以及如何在消费级设备上运行大模型。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="ai-research">
+    <h2>
+      <span class="en">AI Research &amp; Inference Systems</span>
+      <span class="zh">AI研究与推理系统</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.29390" target="_blank" rel="noopener">
+          <span class="en">Prefix-cache thrashing and admission control in LLM agent serving</span>
+          <span class="zh">大模型智能体服务中的前缀缓存抖动与准入控制</span>
+        </a>
+      </h3>
+      <p class="authors">A. Valse, M. Samani, A. Jannesari</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29390" target="_blank" rel="noopener">arXiv:2612.29390</a> · 2026-12-17T18:50:32Z</p>
+      <p class="summary">
+        <span class="en">A one-minute burst of 200 sessions drove prefix-cache hits close to zero for the rest of the test in both SGLang and vLLM when demand exceeded each engine&#x27;s throughput without caching. Across the initial 30 runs with 7B and 8B models, the cache failed to recover every time. Capping concurrent sessions prevented the repeated evictions and recomputation that kept queues growing.</span>
+        <span class="zh">当请求负载超过引擎关闭缓存时的吞吐能力，1分钟内涌入200个会话就让 SGLang 和 vLLM 的前缀缓存命中率接近零，并持续到测试结束。首轮使用70亿和80亿参数模型的30次实验中，命中率均未恢复。限制并发会话数能避免缓存反复淘汰和重新计算，阻止队列持续增长。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.29155" target="_blank" rel="noopener">
+          <span class="en">A shared storage tier for agent inference state</span>
+          <span class="zh">为智能体推理状态引入共享存储层</span>
+        </a>
+      </h3>
+      <p class="authors">J. Terner, L. Pan, V. Tarasov, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29155" target="_blank" rel="noopener">arXiv:2612.29155</a> · 2026-12-17T17:06:47Z</p>
+      <p class="summary">
+        <span class="en">A capacity model shows how sessions waiting for tool calls or human input can collectively retain more KV state than a GPU fleet&#x27;s HBM and host DRAM can hold. The authors derive bounds on how much storage performance the inference servers could use. A shared external tier would let operators expand cache capacity independently of GPU purchases and avoid repeating prefill when sessions resume.</span>
+        <span class="zh">容量模型显示，智能体等待工具返回或用户输入时，所有会话保留的 KV 状态总量可能超过 GPU 集群的 HBM 与主机 DRAM 容量之和。作者推导了推理服务器可有效利用的存储性能上下界。借助外部共享存储层，运营方可以单独扩充缓存容量，无需增购 GPU，也能在会话恢复时避免重复执行预填充。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.29415" target="_blank" rel="noopener">
+          <span class="en">DuplexKV learns which speech tokens to evict from the KV cache</span>
+          <span class="zh">DuplexKV学习全双工语音模型的KV缓存淘汰策略</span>
+        </a>
+      </h3>
+      <p class="authors">J. Choi, S. Kim, B. Roh, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29415" target="_blank" rel="noopener">arXiv:2612.29415</a> · 2026-12-17T18:56:48Z</p>
+      <p class="summary">
+        <span class="en">Tests on MiniCPM-o 4.5 and Raon-SpeechChat show that the cost of evicting a speech token depends on its content and who spoke it. With a tight cache budget, a model can still take its turn on cue while losing the substance of the reply, a failure that next-token loss captures poorly. DuplexKV combines a learned gate with attention and recency, then uses judgments of complete replies to tune the gate.</span>
+        <span class="zh">对 MiniCPM-o 4.5 和 Raon-SpeechChat 的测试表明，淘汰一个语音 token 的影响取决于其内容以及说话者身份。缓存预算紧张时，模型仍可能在恰当时机接话，却丢失回答的关键内容，下一词元预测损失很难反映这种问题。DuplexKV 将可学习的门控机制与注意力和词元新近程度相结合，再用对完整回复的评价来调整门控。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.29160" target="_blank" rel="noopener">
+          <span class="en">ESPA distributes model weights across consumer-device memory tiers</span>
+          <span class="zh">ESPA在消费级设备上分层存放模型权重</span>
+        </a>
+      </h3>
+      <p class="authors">Z. Liu, Z. Xu, Y. Zhang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29160" target="_blank" rel="noopener">arXiv:2612.29160</a> · 2026-12-17T17:08:15Z</p>
+      <p class="summary">
+        <span class="en">ESPA uses a hierarchical expert cache called LUMI to run models larger than a device&#x27;s native memory while preserving bit-exact inference results. It processes input in chunks, predicts which experts will be reused and overlaps weight transfers with computation. This approach targets the cost of repeatedly moving weights on laptops and phones.</span>
+        <span class="zh">ESPA 借助分层专家缓存 LUMI，在设备本机内存不足以容纳整个模型时，仍能保持推理结果逐比特一致。系统分块处理输入，预测哪些专家会被再次调用，并让权重传输与计算并行进行。这一设计旨在降低笔记本电脑和手机反复搬运权重的开销。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.29311" target="_blank" rel="noopener">
+          <span class="en">ReAdam reformulates Adam&#x27;s optimizer state for low-bit quantization</span>
+          <span class="zh">ReAdam重构Adam优化器状态以适配低比特量化</span>
+        </a>
+      </h3>
+      <p class="authors">D. Prabhu, D. Jurafsky, P. Jyothi</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29311" target="_blank" rel="noopener">arXiv:2612.29311</a> · 2026-12-17T18:18:16Z</p>
+      <p class="summary">
+        <span class="en">ReAdam expresses Adam&#x27;s state as a gradient scale and a normalized update, preserving the original optimizer&#x27;s mathematics before quantization. The authors identify the square root of the second moment as an effective scale. Separating scale from the update makes low-bit compression less sensitive to outliers in the raw gradient moments.</span>
+        <span class="zh">ReAdam 将 Adam 的优化器状态改写为梯度尺度和归一化更新量，在量化前与原算法数学等价。作者发现，梯度二阶矩的平方根适合作为尺度因子。将尺度与更新量分开表示，有助于减轻原始梯度矩中的离群值对低比特压缩的影响。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="accelerators">
+    <h2>
+      <span class="en">AI Accelerators &amp; GPU Kernels</span>
+      <span class="zh">AI加速器与GPU内核</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.29125" target="_blank" rel="noopener">
+          <span class="en">CuVerFlo generates Rust CUDA kernels with machine-checked proofs</span>
+          <span class="zh">CuVerFlo生成Rust CUDA内核并自动检查其正确性证明</span>
+        </a>
+      </h3>
+      <p class="authors">M. Hasan, A. H. Emtiaj, X. Ji, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29125" target="_blank" rel="noopener">arXiv:2612.29125</a> · 2026-12-17T16:51:08Z</p>
+      <p class="summary">
+        <span class="en">CuVerFlo uses feedback from the Verus verifier to help a coding agent refine a Rust CUDA kernel and its correctness proof together. It rejects changes to the specification and unauthorized assumptions, then scans compiled PTX for instructions incompatible with the proof model. Comparing GPU outputs with a verified reference adds a check for discrepancies between the model and actual execution.</span>
+        <span class="zh">CuVerFlo 利用 Verus 验证器的反馈，引导编程智能体同步改进 Rust CUDA 内核及其正确性证明。系统拒绝改动原始规约或引入未经许可的假设，随后扫描编译生成的 PTX，查找与证明模型不兼容的指令。最后将 GPU 输出与已验证的参考实现比对，检查实际执行是否偏离模型。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">Circuits &amp; RF Design</span>
+      <span class="zh">电路与射频设计</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.29197" target="_blank" rel="noopener">
+          <span class="en">Parametric amplification in a single time-varying split-ring resonator</span>
+          <span class="zh">单个时变开口环谐振器中的参量放大</span>
+        </a>
+      </h3>
+      <p class="authors">T. T. Manassis, G. Valerio, T. D. Karamanos</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29197" target="_blank" rel="noopener">arXiv:2612.29197</a> · 2026-12-17T17:24:37Z</p>
+      <p class="summary">
+        <span class="en">The authors demonstrate parametric gain in a single edge-coupled split-ring resonator in simulations, using two varactor diodes between the rings to modulate capacitance. Full-wave simulations validate the equivalent circuit model. Analysis of exceptional points and maximum energy transfer identifies the operating conditions under which the modulation amplifies a signal.</span>
+        <span class="zh">研究团队在仿真中利用环间的两只变容二极管调制电容，在单个边耦合开口环谐振器中实现参量增益。全波仿真验证了等效电路模型。结合简并奇异点与最大能量传输分析，作者确定了调制能够放大信号的工作条件。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Sensing</span>
+      <span class="zh">量子传感</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.29171" target="_blank" rel="noopener">
+          <span class="en">Dynamic optical control improves pulse timing bounds in a Rydberg RF receiver</span>
+          <span class="zh">动态光控降低里德堡射频接收机的脉冲时延估计下界</span>
+        </a>
+      </h3>
+      <p class="authors">F. Munoz</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29171" target="_blank" rel="noopener">arXiv:2612.29171</a> · 2026-12-17T17:14:46Z</p>
+      <p class="summary">
+        <span class="en">In a four-level Rydberg receiver model, switching and holding the optical power lowered the local delay estimation bound from 2.031 ns to 1.150 ns at a 20 ns power rise time. Both the dynamic and optimized static controls used the same 20 MHz peak coupling limit. The model predicts a 4.943 dB information gain from changing the timing of the optical drive alone.</span>
+        <span class="zh">在四能级里德堡接收机模型中，当光功率上升时间为20 ns时，采用切换后保持光功率的策略，可将局部时延估计的克拉美–罗下界从2.031 ns降至1.150 ns。动态方案和经优化的静态方案都受相同的20 MHz峰值耦合强度限制。模型预测，仅调整光驱动的时序就能获得4.943 dB的信息增益。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-19 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-19 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

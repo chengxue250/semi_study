@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-03">
+<meta name="generator" content="semi-news-daily">
+<title>AI Expansion Tests Software, Interconnects and Memory — Semi News 2026-12-03</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Thursday, December 3, 2026</span>
+      <span class="zh">2026年12月3日 星期四</span>
+    </div>
+    <h1>
+      <span class="en">AI Expansion Tests Software, Interconnects and Memory</span>
+      <span class="zh">AI扩张考验软件、互连与存储</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Amazon&#x27;s Decart acquisition and Ayar–MediaTek optical engines put software efficiency and data movement at the center of AI infrastructure expansion. Memory signals diverge as TrendForce lowers its 2027 revenue forecasts and AMD warns that expensive RAM will weigh on client revenue.</span>
+      <span class="zh">Amazon收购Decart、Ayar与MediaTek推进光引擎，凸显软件效率与数据搬移在AI基础设施扩张中的地位。存储市场信号出现分化：TrendForce下调2027年收入预测，AMD则警告高价RAM将拖累客户端收入。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.eetimes.com/the-secret-sauce-why-amazon-is-paying-7-5b-for-decart/" target="_blank" rel="noopener">
+          <span class="en">Amazon&#x27;s $7.5 billion Decart deal strengthens the software case for Trainium</span>
+          <span class="zh">Amazon以75亿美元收购Decart，补强Trainium软件能力</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times</span> · 5h ago</span>
+        <span class="zh"><span class="source">EE Times</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Amazon is acquiring Decart for $7.5 billion as it prepares to sell Trainium chips beyond AWS, EE Times reports. The deal places software optimization alongside silicon design in Amazon&#x27;s accelerator strategy. Reaching customers outside its own cloud makes the efficiency and usability of the software stack more consequential to Trainium adoption.</span>
+        <span class="zh">据EE Times报道，Amazon以75亿美元收购Decart，同时准备将Trainium芯片销售范围扩展至AWS之外。这笔交易将软件优化与芯片设计一同纳入Amazon的加速器战略。面向自有云之外的客户后，软件栈的效率和易用性将更直接地影响Trainium的采用。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/microsoft-brings-neural-rendering-to-the-masses-with-directx-12-shader-model-6-10-delivering-up-to-10x-faster-neural-network-inference-in-evolve/" target="_blank" rel="noopener">
+          <span class="en">DirectX Shader Model 6.10 releases with a hardware-accelerated matrix API</span>
+          <span class="zh">DirectX Shader Model 6.10正式发布，引入硬件加速矩阵API</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 4h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Microsoft releases DirectX 12 Agility SDK 1.621 and Shader Model 6.10, bringing a unified hardware-accelerated matrix API out with the new shader model. The update also includes changes to GPU programming, ray tracing and shader management. A common matrix interface gives developers a more consistent route to integrating neural-network operations into graphics workloads.</span>
+        <span class="zh">Microsoft发布DirectX 12 Agility SDK 1.621与Shader Model 6.10，随新版着色器模型提供统一的硬件加速矩阵API。更新还涉及GPU编程、光线追踪与着色器管理。统一的矩阵接口为开发者将神经网络运算融入图形工作负载提供了更一致的路径。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.theregister.com/networks/2026/12/02/ayar-and-mediatek-say-tsmc-is-all-ready-to-start-cranking-out-next-gen-optical-engines/5314080" target="_blank" rel="noopener">
+          <span class="en">Ayar and MediaTek advance optical engines with TSMC</span>
+          <span class="zh">Ayar与MediaTek携手TSMC推进光引擎</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The Register</span> · 4h ago</span>
+        <span class="zh"><span class="source">The Register</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Ayar Labs and MediaTek say TSMC is ready to manufacture their next-generation optical engines, The Register reports. The effort targets photonic interconnects for larger AI systems and disaggregated datacenters. Manufacturing readiness brings the interconnect roadmap closer to deployment, although the supplied report excerpt gives no production volumes or customer shipment dates.</span>
+        <span class="zh">据The Register报道，Ayar Labs与MediaTek表示，TSMC已准备好制造其下一代光引擎。该项目面向更大规模AI系统及解耦式数据中心所需的光互连。制造准备就绪使互连路线图向部署迈进一步，但所提供报道摘录未给出产量或客户交付日期。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory</span>
+      <span class="zh">存储</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.eetasia.com/trendforce-cuts-2027-memory-revenue-forecasts-as-chinese-csp-orders-weaken/" target="_blank" rel="noopener">
+          <span class="en">TrendForce lowers 2027 memory revenue forecasts as Chinese cloud orders weaken</span>
+          <span class="zh">中国云厂商订单转弱，TrendForce下调2027年存储收入预测</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times Asia</span> · 3h ago</span>
+        <span class="zh"><span class="source">EE Times Asia</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TrendForce cuts its 2027 memory revenue forecasts, citing reduced procurement by Chinese cloud service providers and rising NAND supply. Those factors are expected to temper revenue growth rather than establish a uniform downturn across every memory product. The revision highlights how customer spending and supply additions can offset demand from expanding AI infrastructure.</span>
+        <span class="zh">TrendForce下调2027年存储收入预测，原因包括中国云服务商采购减少及NAND供应增加。这些因素预计将抑制收入增速，并不意味着所有存储产品都进入一致的下行周期。此次修正表明，客户支出变化与新增供应可能抵消AI基础设施扩张带来的部分需求。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.eetasia.com/everspin-pushes-for-lpddr-standard-to-expand-mram-adoption/" target="_blank" rel="noopener">
+          <span class="en">Everspin seeks an LPDDR standards path for MRAM</span>
+          <span class="zh">Everspin推动MRAM接入LPDDR标准体系</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times Asia</span> · 4h ago</span>
+        <span class="zh"><span class="source">EE Times Asia</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Everspin is pushing for LPDDR standardization to broaden MRAM adoption, while an exploratory JEDEC task group examines controller hard-IP support for newer LPDDR implementations. Controller compatibility could make it easier to integrate MRAM into systems using established memory interfaces. The work remains exploratory; it does not yet represent an adopted standard.</span>
+        <span class="zh">Everspin希望通过LPDDR标准化扩大MRAM应用，JEDEC的探索性工作组正研究如何以控制器硬IP支持较新的LPDDR实现。控制器兼容性有望降低采用既有存储接口的系统集成MRAM的难度。目前工作仍处于探索阶段，尚不代表相关标准已经获批。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1DeXoxb2FLazRWNUZ4MXVsOVlWUWRLYjNjeHprZ2RaemZxVFVJVDBFQ2w3NWxmYkpLd0c1UTdqX0xsNEg4Z0xJM0hSUjRFazNVVW5lMUlWNDBLU0RlaDY3eFViRXB0VkNmUThmUUxUOHY3X3hEd1E?oc=5" target="_blank" rel="noopener">
+          <span class="en">Fujifilm completes ¥25 billion semiconductor materials plant in Hsinchu</span>
+          <span class="zh">Fujifilm完成新竹半导体材料新厂，投资250亿日元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">BigGo Finance</span> · 2h ago</span>
+        <span class="zh"><span class="source">BigGo Finance</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Fujifilm completes a new semiconductor materials plant in Hsinchu, Taiwan, following a ¥25 billion investment, BigGo Finance reports. The report says the investment will more than double production capacity. The expansion adds local materials supply for Taiwan&#x27;s manufacturing base, though the candidate does not specify the capacity baseline or product breakdown.</span>
+        <span class="zh">据BigGo Finance报道，Fujifilm完成位于台湾新竹的半导体材料新厂，投资额为250亿日元。报道表示，这项投资将使产能增至原来的两倍以上。扩建为台湾制造基地增加了本地材料供应，但候选条目未说明产能比较基准及产品构成。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Geopolitics</span>
+      <span class="zh">政策与地缘政治</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQR1doX0lfd1d4aDd4cnJhYWpiRC1VSTZYSVgyV3dxNDFtLUxaOHR3QmJSalN6a1gzVE5BNmtWNExNYVNCcXVkRjFmQVl5QVRYeGk1OXotRmNuYU1Oa1cxQ0tTZFBzdTdvSVdYYS1KdDR6Ulh2TkFwNDh1eW1hWEF1OU4wdnVMeVNoM0gyMDhnN18zblhVbExRenBFa3gyMl9RbU9udGc3ZEhiOGo2?oc=5" target="_blank" rel="noopener">
+          <span class="en">Nvidia CEO returns to Capitol Hill as lawmakers question its top lawyer</span>
+          <span class="zh">Nvidia首席律师接受议员质询，黄仁勋再赴国会山</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Reuters</span> · 2h ago</span>
+        <span class="zh"><span class="source">Reuters</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Nvidia&#x27;s CEO returns to Capitol Hill as lawmakers question the company&#x27;s top lawyer, Reuters reports in its export-controls coverage. The scrutiny keeps compliance in focus for the AI-chip supplier and its sales channels. The supplied candidate reports congressional questioning without identifying a newly enacted export restriction.</span>
+        <span class="zh">据Reuters的出口管制相关报道，Nvidia首席律师接受议员质询之际，公司CEO再度前往国会山。这一审查使该AI芯片供应商及其销售渠道的合规问题继续受到关注。所提供候选条目报道的是国会质询，未指出有新的出口限制正式出台。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="earnings">
+    <h2>
+      <span class="en">Earnings &amp; Outlook</span>
+      <span class="zh">业绩与展望</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/pc-components/cpus/amd-cto-says-high-ram-prices-will-free-up-for-memory-for-servers-as-desktop-pc-market-declines-warns-of-decline-across-its-entire-set-of-skus-due-to-memory-shortage" target="_blank" rel="noopener">
+          <span class="en">AMD CTO expects client revenue to fall as RAM costs constrain PCs</span>
+          <span class="zh">RAM成本挤压PC市场，AMD CTO预计客户端收入下滑</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 4h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">AMD CTO Mark Papermaster says client revenue will decline over the next year as high RAM prices weigh on the desktop PC market, Tom&#x27;s Hardware reports. He also argues that weaker PC demand will free more memory for servers. The comments expose a tradeoff between client-system affordability and server memory availability, rather than providing a quantified revenue forecast.</span>
+        <span class="zh">据Tom&#x27;s Hardware报道，AMD CTO Mark Papermaster表示，高价RAM拖累台式PC市场，未来一年客户端收入将下滑。他同时认为，PC需求减弱将为服务器释放更多存储供应。这番表态揭示了客户端整机成本与服务器存储可获得性之间的取舍，但并未给出量化收入预测。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">Challengers &amp; New Silicon</span>
+      <span class="zh">新势力与新芯片</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOY1AzTFRiV1ozc0xHTldQOXUtVTJmanZaZ1VDTlFHZHI3RndxWmxLYkVpTTFfTEx5R01SSU1RbU9EUDU0WWNjQk1qOTlxQlJmYVVBeFdWeEF3cjFGTnkwdmc3aTl5ZUtGM21wM2VRdDEtc2plRmJXT190cmhCNkRKdXFQUWlabU9OTnRJZEVNa1g?oc=5" target="_blank" rel="noopener">
+          <span class="en">Groq appoints a former Google Cloud executive after Nvidia licensing deal</span>
+          <span class="zh">与Nvidia达成授权交易后，Groq任命前Google Cloud高管为CEO</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The Business Journals</span> · 6h ago</span>
+        <span class="zh"><span class="source">The Business Journals</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Groq appoints a former Google Cloud executive as CEO following its Nvidia licensing deal, The Business Journals reports. The leadership change is a concrete step in the company&#x27;s next phase after that agreement. The candidate does not disclose a revised chip roadmap or new customer commitments, leaving the operational impact to subsequent announcements.</span>
+        <span class="zh">据The Business Journals报道，与Nvidia达成授权交易后，Groq任命一位前Google Cloud高管为CEO。这次管理层调整是公司在协议之后进入下一阶段的具体举措。候选条目未披露调整后的芯片路线图或新增客户承诺，实际业务影响仍需后续公告说明。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.embedded.com/efinix-launches-titanium-ti125-fpga-development-kit-for-edge-ai/" target="_blank" rel="noopener">
+          <span class="en">Efinix ships a Ti125 FPGA development kit for edge AI</span>
+          <span class="zh">Efinix推出面向边缘AI的Ti125 FPGA开发套件</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Embedded.com</span> · 5h ago</span>
+        <span class="zh"><span class="source">Embedded.com</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Efinix makes its Titanium Ti125 FPGA development kit available for imaging, machine vision and edge-AI prototyping. The board uses the first shipped device in the Titanium Edge family and integrates high-speed sensor interfaces, external memory and USB. Combining these components gives developers a platform to evaluate sensor-to-compute designs before committing to a custom board.</span>
+        <span class="zh">Efinix推出Titanium Ti125 FPGA开发套件，供成像、机器视觉与边缘AI原型开发使用。开发板采用Titanium Edge系列首款已出货器件，集成高速传感器接口、外部存储与USB。这些组件为开发者在设计定制板卡之前评估从传感器到计算的完整方案提供了平台。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-03 01:13 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-03 01:13 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
