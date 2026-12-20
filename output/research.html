@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-19">
+<meta name="edition-date" content="2026-12-20">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Where should inference systems keep idle sessions? — Semi Research 2026-12-19</title>
+<title>AI systems reuse computation and shrink models — Semi Research 2026-12-20</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,16 +319,16 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Saturday, December 19, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月19日 星期六</span>
+      <span class="en">Research digest · Sunday, December 20, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月20日 星期日</span>
     </div>
     <h1>
-      <span class="en">Where should inference systems keep idle sessions?</span>
-      <span class="zh">推理系统该把空闲会话的状态存在哪里？</span>
+      <span class="en">AI systems reuse computation and shrink models</span>
+      <span class="zh">AI 系统复用计算结果，压缩模型规模</span>
     </h1>
     <p class="dek">
-      <span class="en">A burst of 200 agent sessions nearly wiped out prefix-cache hits in two inference engines. Other teams explore when to move state to shared storage, which speech tokens to evict and how to fit large models on consumer devices.</span>
-      <span class="zh">在两款推理引擎的实验中，短时间涌入的200个智能体会话让前缀缓存命中率几乎降至零。另有团队研究何时将会话状态转移到共享存储、语音模型该淘汰哪些 token，以及如何在消费级设备上运行大模型。</span>
+      <span class="en">Sharing visual features and cached prefixes sped up long-video reinforcement learning by about 2.9×. On a laptop, 4-bit quantization cut a 9B model’s memory use to 4.8 GB, with accuracy losses of up to 9.7 points.</span>
+      <span class="zh">复用视觉特征和前缀缓存后，长视频强化学习的端到端速度提升至约 2.9 倍。在笔记本电脑上，4 比特量化将一个 90 亿参数模型的内存占用降至 4.8 GB，准确率最多下降 9.7 个百分点。</span>
     </p>
     <div class="window">
       <span class="en">Look-back window: 7 days · 8 paper(s)</span>
@@ -336,147 +336,141 @@
     </div>
   </header>
 
-    <section class="area" id="ai-research">
+    <section class="area" id="accelerators">
     <h2>
-      <span class="en">AI Research &amp; Inference Systems</span>
-      <span class="zh">AI研究与推理系统</span>
+      <span class="en">AI Acceleration &amp; Edge Computing</span>
+      <span class="zh">AI 加速与边缘计算</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.29390" target="_blank" rel="noopener">
-          <span class="en">Prefix-cache thrashing and admission control in LLM agent serving</span>
-          <span class="zh">大模型智能体服务中的前缀缓存抖动与准入控制</span>
+        <a href="https://arxiv.org/abs/2612.29397" target="_blank" rel="noopener">
+          <span class="en">EVidRL reuses visual features and prefix caches across training stages</span>
+          <span class="zh">EVidRL 跨训练阶段复用视觉特征和前缀缓存</span>
         </a>
       </h3>
-      <p class="authors">A. Valse, M. Samani, A. Jannesari</p>
+      <p class="authors">F. Yan, A. Wang, H. Dai, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29390" target="_blank" rel="noopener">arXiv:2612.29390</a> · 2026-12-17T18:50:32Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29397" target="_blank" rel="noopener">arXiv:2612.29397</a> · 2026-12-17T18:52:00Z</p>
       <p class="summary">
-        <span class="en">A one-minute burst of 200 sessions drove prefix-cache hits close to zero for the rest of the test in both SGLang and vLLM when demand exceeded each engine&#x27;s throughput without caching. Across the initial 30 runs with 7B and 8B models, the cache failed to recover every time. Capping concurrent sessions prevented the repeated evictions and recomputation that kept queues growing.</span>
-        <span class="zh">当请求负载超过引擎关闭缓存时的吞吐能力，1分钟内涌入200个会话就让 SGLang 和 vLLM 的前缀缓存命中率接近零，并持续到测试结束。首轮使用70亿和80亿参数模型的30次实验中，命中率均未恢复。限制并发会话数能避免缓存反复淘汰和重新计算，阻止队列持续增长。</span>
+        <span class="en">EVidRL achieved end-to-end speedups of 2.94× and 2.90× in two long-video reinforcement learning configurations using the 305B-parameter DeepSeek-V4-Flash-Vision model. It shares visual features between trajectory generation and training, then routes related prompts to inference replicas that can reuse cached prefix keys and values. This cuts repeated work when multiple trajectories start from the same video.</span>
+        <span class="zh">在采用 3050 亿参数模型 DeepSeek-V4-Flash-Vision 的两种长视频强化学习配置中，EVidRL 分别实现了 2.94 倍和 2.90 倍的端到端加速。系统在轨迹生成与训练阶段之间共享视觉特征，并将相近的提示路由至能复用前缀 KV 缓存的推理副本。这样，多条轨迹共用同一段输入视频时，就能减少重复计算。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.29155" target="_blank" rel="noopener">
-          <span class="en">A shared storage tier for agent inference state</span>
-          <span class="zh">为智能体推理状态引入共享存储层</span>
+        <a href="https://arxiv.org/abs/2612.29033" target="_blank" rel="noopener">
+          <span class="en">HyperBeam uses a 132 KB model for beam selection</span>
+          <span class="zh">HyperBeam 用 132 KB 模型完成波束选择</span>
         </a>
       </h3>
-      <p class="authors">J. Terner, L. Pan, V. Tarasov, et al.</p>
+      <p class="authors">D. Lovelady, Z. Aljerme, B. Scott, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29155" target="_blank" rel="noopener">arXiv:2612.29155</a> · 2026-12-17T17:06:47Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29033" target="_blank" rel="noopener">arXiv:2612.29033</a> · 2026-12-17T16:08:43Z</p>
       <p class="summary">
-        <span class="en">A capacity model shows how sessions waiting for tool calls or human input can collectively retain more KV state than a GPU fleet&#x27;s HBM and host DRAM can hold. The authors derive bounds on how much storage performance the inference servers could use. A shared external tier would let operators expand cache capacity independently of GPU purchases and avoid repeating prefill when sessions resume.</span>
-        <span class="zh">容量模型显示，智能体等待工具返回或用户输入时，所有会话保留的 KV 状态总量可能超过 GPU 集群的 HBM 与主机 DRAM 容量之和。作者推导了推理服务器可有效利用的存储性能上下界。借助外部共享存储层，运营方可以单独扩充缓存容量，无需增购 GPU，也能在会话恢复时避免重复执行预填充。</span>
+        <span class="en">HyperBeam used just 132 KB and delivered 28× to 2,465× faster beam selection on CPUs and GPUs in tests on three terrestrial and satellite datasets. It encodes input features as high-dimensional vectors and searches a codebook of learned beam prototypes. Average top-1 accuracy stayed within 2% of the strongest neural baseline, with an average rate loss of 0.097 b/s/Hz.</span>
+        <span class="zh">在三个地面和卫星通信数据集上，HyperBeam 仅占用 132 KB，在 CPU 和 GPU 上实现了 28 至 2,465 倍的波束选择加速。该方法将输入特征编码为高维向量，再从学习得到的波束原型码本中检索匹配项。其平均 Top-1 准确率与最强神经网络基线相差不超过 2%，平均速率损失为 0.097 b/s/Hz。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.29415" target="_blank" rel="noopener">
-          <span class="en">DuplexKV learns which speech tokens to evict from the KV cache</span>
-          <span class="zh">DuplexKV学习全双工语音模型的KV缓存淘汰策略</span>
+        <a href="https://arxiv.org/abs/2612.29011" target="_blank" rel="noopener">
+          <span class="en">MultiProjHD merges clustering ensembles for single-model edge inference</span>
+          <span class="zh">MultiProjHD 合并聚类集成模型，边缘端仅需部署单个模型</span>
         </a>
       </h3>
-      <p class="authors">J. Choi, S. Kim, B. Roh, et al.</p>
+      <p class="authors">S. Sharma, A. Wang, T. Rosing, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29415" target="_blank" rel="noopener">arXiv:2612.29415</a> · 2026-12-17T18:56:48Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29011" target="_blank" rel="noopener">arXiv:2612.29011</a> · 2026-12-17T16:00:43Z</p>
       <p class="summary">
-        <span class="en">Tests on MiniCPM-o 4.5 and Raon-SpeechChat show that the cost of evicting a speech token depends on its content and who spoke it. With a tight cache budget, a model can still take its turn on cue while losing the substance of the reply, a failure that next-token loss captures poorly. DuplexKV combines a learned gate with attention and recency, then uses judgments of complete replies to tune the gate.</span>
-        <span class="zh">对 MiniCPM-o 4.5 和 Raon-SpeechChat 的测试表明，淘汰一个语音 token 的影响取决于其内容以及说话者身份。缓存预算紧张时，模型仍可能在恰当时机接话，却丢失回答的关键内容，下一词元预测损失很难反映这种问题。DuplexKV 将可学习的门控机制与注意力和词元新近程度相结合，再用对完整回复的评价来调整门控。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.29160" target="_blank" rel="noopener">
-          <span class="en">ESPA distributes model weights across consumer-device memory tiers</span>
-          <span class="zh">ESPA在消费级设备上分层存放模型权重</span>
-        </a>
-      </h3>
-      <p class="authors">Z. Liu, Z. Xu, Y. Zhang, et al.</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29160" target="_blank" rel="noopener">arXiv:2612.29160</a> · 2026-12-17T17:08:15Z</p>
-      <p class="summary">
-        <span class="en">ESPA uses a hierarchical expert cache called LUMI to run models larger than a device&#x27;s native memory while preserving bit-exact inference results. It processes input in chunks, predicts which experts will be reused and overlaps weight transfers with computation. This approach targets the cost of repeatedly moving weights on laptops and phones.</span>
-        <span class="zh">ESPA 借助分层专家缓存 LUMI，在设备本机内存不足以容纳整个模型时，仍能保持推理结果逐比特一致。系统分块处理输入，预测哪些专家会被再次调用，并让权重传输与计算并行进行。这一设计旨在降低笔记本电脑和手机反复搬运权重的开销。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.29311" target="_blank" rel="noopener">
-          <span class="en">ReAdam reformulates Adam&#x27;s optimizer state for low-bit quantization</span>
-          <span class="zh">ReAdam重构Adam优化器状态以适配低比特量化</span>
-        </a>
-      </h3>
-      <p class="authors">D. Prabhu, D. Jurafsky, P. Jyothi</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29311" target="_blank" rel="noopener">arXiv:2612.29311</a> · 2026-12-17T18:18:16Z</p>
-      <p class="summary">
-        <span class="en">ReAdam expresses Adam&#x27;s state as a gradient scale and a normalized update, preserving the original optimizer&#x27;s mathematics before quantization. The authors identify the square root of the second moment as an effective scale. Separating scale from the update makes low-bit compression less sensitive to outliers in the raw gradient moments.</span>
-        <span class="zh">ReAdam 将 Adam 的优化器状态改写为梯度尺度和归一化更新量，在量化前与原算法数学等价。作者发现，梯度二阶矩的平方根适合作为尺度因子。将尺度与更新量分开表示，有助于减轻原始梯度矩中的离群值对低比特压缩的影响。</span>
+        <span class="en">MultiProjHD improved clustering accuracy by up to 8% over unsupervised hyperdimensional computing baselines across five datasets while cutting the number of retained centroids by a factor of up to 7.7. It aligns independently projected clusters in a common space and merges their centroids. An embedded device can then run inference without storing the full ensemble.</span>
+        <span class="zh">在五个数据集上，MultiProjHD 相较于无监督超维计算基线将聚类准确率最多提高了 8%，保留的聚类中心数量最低降至原来的约 1/7.7。该方法先把独立投影得到的聚类对齐到统一空间，再合并聚类中心。嵌入式设备因此只需存储一个模型即可完成推理。</span>
       </p>
     </article>
   </section>
-  <section class="area" id="accelerators">
+  <section class="area" id="ai-research">
     <h2>
-      <span class="en">AI Accelerators &amp; GPU Kernels</span>
-      <span class="zh">AI加速器与GPU内核</span>
+      <span class="en">Model Compression &amp; Inference</span>
+      <span class="zh">模型压缩与推理</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.29125" target="_blank" rel="noopener">
-          <span class="en">CuVerFlo generates Rust CUDA kernels with machine-checked proofs</span>
-          <span class="zh">CuVerFlo生成Rust CUDA内核并自动检查其正确性证明</span>
+        <a href="https://arxiv.org/abs/2612.28947" target="_blank" rel="noopener">
+          <span class="en">Testing Bilge-9B and 4-bit quantization on a single laptop</span>
+          <span class="zh">在单台笔记本电脑上评测 Bilge-9B 及其 4 比特量化版本</span>
         </a>
       </h3>
-      <p class="authors">M. Hasan, A. H. Emtiaj, X. Ji, et al.</p>
+      <p class="authors">İ. Öcalan, F. Uçar, S. Karakaş</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29125" target="_blank" rel="noopener">arXiv:2612.29125</a> · 2026-12-17T16:51:08Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.28947" target="_blank" rel="noopener">arXiv:2612.28947</a> · 2026-12-17T15:37:59Z</p>
       <p class="summary">
-        <span class="en">CuVerFlo uses feedback from the Verus verifier to help a coding agent refine a Rust CUDA kernel and its correctness proof together. It rejects changes to the specification and unauthorized assumptions, then scans compiled PTX for instructions incompatible with the proof model. Comparing GPU outputs with a verified reference adds a check for discrepancies between the model and actual execution.</span>
-        <span class="zh">CuVerFlo 利用 Verus 验证器的反馈，引导编程智能体同步改进 Rust CUDA 内核及其正确性证明。系统拒绝改动原始规约或引入未经许可的假设，随后扫描编译生成的 PTX，查找与证明模型不兼容的指令。最后将 GPU 输出与已验证的参考实现比对，检查实际执行是否偏离模型。</span>
+        <span class="en">Quantizing Bilge-9B to 4 bits cut memory use from 16.9 GB to 4.8 GB on a laptop but reduced accuracy by up to 9.7 percentage points. In the comparison of three base models, Bilge led on Turkish grammar with 95.4% on TurBLiMP. Gemma-2-9b led on all six reading, commonsense and curriculum benchmarks, by as much as 17.6 points.</span>
+        <span class="zh">在笔记本电脑上，4 比特量化将 Bilge-9B 的内存占用从 16.9 GB 降至 4.8 GB，但准确率最多下降 9.7 个百分点。在三个基座模型中，Bilge 的土耳其语语法表现最佳，在 TurBLiMP 上的准确率为 95.4%。Gemma-2-9b 则在阅读理解、常识和课程知识共六项基准测试中全部领先，最大优势为 17.6 个百分点。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.29360" target="_blank" rel="noopener">
+          <span class="en">In-context learning predicts recovery after Transformer layer pruning</span>
+          <span class="zh">用上下文学习能力预测 Transformer 删层后的恢复效果</span>
+        </a>
+      </h3>
+      <p class="authors">G. Kim, S. Yun</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29360" target="_blank" rel="noopener">arXiv:2612.29360</a> · 2026-12-17T18:41:32Z</p>
+      <p class="summary">
+        <span class="en">Across more than 1,600 pruning and recovery runs on five language models, a probe of in-context learning predicted post-recovery quality better than immediate damage scores alone. The probe takes a few forward passes to measure how removing layers affects learning from examples. That makes it practical to screen layer combinations before spending compute on recovery training.</span>
+        <span class="zh">研究人员在五个语言模型上完成了超过 1,600 次剪枝与恢复实验，发现加入上下文学习能力测试后，比单看删层后的即时性能损失更能预测恢复训练后的模型表现。该测试只需几次前向传播，就能衡量删层对模型从示例中学习的能力有何影响。研究人员由此可以在投入算力做恢复训练前先筛选删层组合。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.28965" target="_blank" rel="noopener">
+          <span class="en">NewOrder prunes Earth observation encoders before fine-tuning</span>
+          <span class="zh">NewOrder 在微调前对遥感基础模型编码器进行剪枝</span>
+        </a>
+      </h3>
+      <p class="authors">M. Ai, A. L. Fan, X. He, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.28965" target="_blank" rel="noopener">arXiv:2612.28965</a> · 2026-12-17T15:46:40Z</p>
+      <p class="summary">
+        <span class="en">At roughly 50% encoder compression, NewOrder achieved the best mean score among pruning methods in 14 of 16 encoder–task combinations and beat the dense model in eight. The method progressively removes structures using representative calibration inputs and scores how much each removal affects outputs. Inference ran up to 1.73× faster and peak training memory fell by up to 33.4%, though average accuracy declined on Five-Billion-Pixels.</span>
+        <span class="zh">编码器压缩约 50% 后，NewOrder 在 16 种编码器与任务组合中有 14 种平均得分居各剪枝方法之首，其中 8 种超过了未剪枝模型。该方法利用有代表性的校准样本评估移除各个结构对输出的影响，逐步完成剪枝。推理速度最高达到原来的 1.73 倍，训练峰值内存占用最多下降 33.4%，但在 Five-Billion-Pixels 上的平均准确率有所下降。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.29421" target="_blank" rel="noopener">
+          <span class="en">ATOM allocates more tokens to complex 3D regions</span>
+          <span class="zh">ATOM 为细节丰富的三维区域分配更多 token</span>
+        </a>
+      </h3>
+      <p class="authors">T. Galliena, A. T. Wang, A. X. Chang</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29421" target="_blank" rel="noopener">arXiv:2612.29421</a> · 2026-12-17T18:57:40Z</p>
+      <p class="summary">
+        <span class="en">At its most accurate setting on ScanNet, ATOM used about 18% of Volt-B’s tokens and 18% of its floating-point operations. A lightweight predictor estimates masked points from their neighbors and places token boundaries where predictions change. This lets a point cloud encoder represent broad, uniform surfaces with few tokens while retaining detail in complex regions.</span>
+        <span class="zh">在 ScanNet 上准确率最高的配置下，ATOM 的 token 数和浮点运算量均约为 Volt-B 的 18%。轻量预测模型根据邻近点推断被遮蔽的点，并在预测结果发生变化的位置划分 token 边界。这样，点云编码器只需少量 token 就能表示大片均匀表面，同时保留复杂区域的细节。</span>
       </p>
     </article>
   </section>
-  <section class="area" id="circuits">
+  <section class="area" id="devices">
     <h2>
-      <span class="en">Circuits &amp; RF Design</span>
-      <span class="zh">电路与射频设计</span>
+      <span class="en">Materials &amp; Electronic Structure</span>
+      <span class="zh">材料与电子结构</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.29197" target="_blank" rel="noopener">
-          <span class="en">Parametric amplification in a single time-varying split-ring resonator</span>
-          <span class="zh">单个时变开口环谐振器中的参量放大</span>
+        <a href="https://arxiv.org/abs/2612.29050" target="_blank" rel="noopener">
+          <span class="en">HIVE flags likely errors in predicted Kohn–Sham Hamiltonians</span>
+          <span class="zh">HIVE 识别 Kohn–Sham 哈密顿量预测中的高误差样本</span>
         </a>
       </h3>
-      <p class="authors">T. T. Manassis, G. Valerio, T. D. Karamanos</p>
+      <p class="authors">M. Kong, B. Monserrat</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29197" target="_blank" rel="noopener">arXiv:2612.29197</a> · 2026-12-17T17:24:37Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.29050" target="_blank" rel="noopener">arXiv:2612.29050</a> · 2026-12-17T16:16:30Z</p>
       <p class="summary">
-        <span class="en">The authors demonstrate parametric gain in a single edge-coupled split-ring resonator in simulations, using two varactor diodes between the rings to modulate capacitance. Full-wave simulations validate the equivalent circuit model. Analysis of exceptional points and maximum energy transfer identifies the operating conditions under which the modulation amplifies a signal.</span>
-        <span class="zh">研究团队在仿真中利用环间的两只变容二极管调制电容，在单个边耦合开口环谐振器中实现参量增益。全波仿真验证了等效电路模型。结合简并奇异点与最大能量传输分析，作者确定了调制能够放大信号的工作条件。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="quantum">
-    <h2>
-      <span class="en">Quantum Sensing</span>
-      <span class="zh">量子传感</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.29171" target="_blank" rel="noopener">
-          <span class="en">Dynamic optical control improves pulse timing bounds in a Rydberg RF receiver</span>
-          <span class="zh">动态光控降低里德堡射频接收机的脉冲时延估计下界</span>
-        </a>
-      </h3>
-      <p class="authors">F. Munoz</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29171" target="_blank" rel="noopener">arXiv:2612.29171</a> · 2026-12-17T17:14:46Z</p>
-      <p class="summary">
-        <span class="en">In a four-level Rydberg receiver model, switching and holding the optical power lowered the local delay estimation bound from 2.031 ns to 1.150 ns at a 20 ns power rise time. Both the dynamic and optimized static controls used the same 20 MHz peak coupling limit. The model predicts a 4.943 dB information gain from changing the timing of the optical drive alone.</span>
-        <span class="zh">在四能级里德堡接收机模型中，当光功率上升时间为20 ns时，采用切换后保持光功率的策略，可将局部时延估计的克拉美–罗下界从2.031 ns降至1.150 ns。动态方案和经优化的静态方案都受相同的20 MHz峰值耦合强度限制。模型预测，仅调整光驱动的时序就能获得4.943 dB的信息增益。</span>
+        <span class="en">HIVE lowered the best reported mean absolute error for Hamiltonian prediction on three of four periodic materials benchmarks and matched it on the fourth. It averages successive estimates and uses their dispersion to rank predictions by likely error without extra model evaluations. That ranking can help researchers decide which structures warrant a costly density functional theory calculation.</span>
+        <span class="zh">HIVE 在四个周期性材料基准中的三个上刷新了哈密顿量预测平均绝对误差的最低纪录，在第四个上追平了最佳结果。该方法对各步估计值取平均，再用估计值的离散程度对样本按潜在误差排序，无需额外运行模型。研究人员可据此优先挑选值得用高成本密度泛函理论计算复核的结构。</span>
       </p>
     </article>
   </section>
@@ -504,8 +498,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-19 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-19 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-20 01:12 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-20 01:12 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
