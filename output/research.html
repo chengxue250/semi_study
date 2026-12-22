@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-20">
+<meta name="edition-date" content="2026-12-22">
 <meta name="generator" content="semi-news-daily (research)">
-<title>AI systems reuse computation and shrink models — Semi Research 2026-12-20</title>
+<title>AI systems put spare capacity to work — Semi Research 2026-12-22</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,158 +319,122 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Sunday, December 20, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月20日 星期日</span>
+      <span class="en">Research digest · Tuesday, December 22, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月22日 星期二</span>
     </div>
     <h1>
-      <span class="en">AI systems reuse computation and shrink models</span>
-      <span class="zh">AI 系统复用计算结果，压缩模型规模</span>
+      <span class="en">AI systems put spare capacity to work</span>
+      <span class="zh">AI系统如何用好闲置算力</span>
     </h1>
     <p class="dek">
-      <span class="en">Sharing visual features and cached prefixes sped up long-video reinforcement learning by about 2.9×. On a laptop, 4-bit quantization cut a 9B model’s memory use to 4.8 GB, with accuracy losses of up to 9.7 points.</span>
-      <span class="zh">复用视觉特征和前缀缓存后，长视频强化学习的端到端速度提升至约 2.9 倍。在笔记本电脑上，4 比特量化将一个 90 亿参数模型的内存占用降至 4.8 GB，准确率最多下降 9.7 个百分点。</span>
+      <span class="en">One serving system uses empty GPU batch slots to verify speculative tokens. On edge devices, another varies the number and precision of active experts to make each storage read count.</span>
+      <span class="zh">一项研究利用GPU批次中的空位验证推测生成的词元。另一项研究在端侧动态调整激活的专家数量和权重精度，减少从存储设备读取专家权重的开销。</span>
     </p>
     <div class="window">
-      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
-      <span class="zh">回溯窗口: 7天 · 8篇</span>
+      <span class="en">Look-back window: 7 days · 6 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 6篇</span>
     </div>
   </header>
 
     <section class="area" id="accelerators">
     <h2>
-      <span class="en">AI Acceleration &amp; Edge Computing</span>
-      <span class="zh">AI 加速与边缘计算</span>
+      <span class="en">GPU &amp; Edge Acceleration</span>
+      <span class="zh">GPU与端侧加速</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.29397" target="_blank" rel="noopener">
-          <span class="en">EVidRL reuses visual features and prefix caches across training stages</span>
-          <span class="zh">EVidRL 跨训练阶段复用视觉特征和前缀缓存</span>
+        <a href="https://arxiv.org/abs/2612.31105" target="_blank" rel="noopener">
+          <span class="en">Using padding slots for deterministic speculative decoding</span>
+          <span class="zh">利用填充位置实现确定性推测解码</span>
         </a>
       </h3>
-      <p class="authors">F. Yan, A. Wang, H. Dai, et al.</p>
+      <p class="authors">J. Park, C. Lee, M. Han</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29397" target="_blank" rel="noopener">arXiv:2612.29397</a> · 2026-12-17T18:52:00Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.31105" target="_blank" rel="noopener">arXiv:2612.31105</a> · 2026-12-18T16:31:53Z</p>
       <p class="summary">
-        <span class="en">EVidRL achieved end-to-end speedups of 2.94× and 2.90× in two long-video reinforcement learning configurations using the 305B-parameter DeepSeek-V4-Flash-Vision model. It shares visual features between trajectory generation and training, then routes related prompts to inference replicas that can reuse cached prefix keys and values. This cuts repeated work when multiple trajectories start from the same video.</span>
-        <span class="zh">在采用 3050 亿参数模型 DeepSeek-V4-Flash-Vision 的两种长视频强化学习配置中，EVidRL 分别实现了 2.94 倍和 2.90 倍的端到端加速。系统在轨迹生成与训练阶段之间共享视觉特征，并将相近的提示路由至能复用前缀 KV 缓存的推理副本。这样，多条轨迹共用同一段输入视频时，就能减少重复计算。</span>
+        <span class="en">On an Nvidia H200 running Qwen3-32B at 1–5 requests per second, the system cut mean end-to-end latency by 37.9–59.6% relative to CoRun. It verifies draft tokens in batch positions otherwise reserved for padding, keeping the target model’s execution shape fixed. Output tokens and their log probabilities were identical across the batching and speculation settings tested.</span>
+        <span class="zh">在单张英伟达H200上运行Qwen3-32B时，该系统在每秒1至5个请求的负载下，将平均端到端延迟较CoRun降低了37.9%至59.6%。系统利用批次中原本用于填充的位置验证草稿词元，保持目标模型的执行张量形状不变。在测试的不同组批和推测解码设置下，输出词元序列及各词元的对数概率均完全一致。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.29033" target="_blank" rel="noopener">
-          <span class="en">HyperBeam uses a 132 KB model for beam selection</span>
-          <span class="zh">HyperBeam 用 132 KB 模型完成波束选择</span>
+        <a href="https://arxiv.org/abs/2612.31103" target="_blank" rel="noopener">
+          <span class="en">Trading expert count against precision during on-device MoE inference</span>
+          <span class="zh">端侧MoE推理时动态权衡专家数量与权重精度</span>
         </a>
       </h3>
-      <p class="authors">D. Lovelady, Z. Aljerme, B. Scott, et al.</p>
+      <p class="authors">C. Lee, S. Kim, M. Han</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29033" target="_blank" rel="noopener">arXiv:2612.29033</a> · 2026-12-17T16:08:43Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.31103" target="_blank" rel="noopener">arXiv:2612.31103</a> · 2026-12-18T16:31:32Z</p>
       <p class="summary">
-        <span class="en">HyperBeam used just 132 KB and delivered 28× to 2,465× faster beam selection on CPUs and GPUs in tests on three terrestrial and satellite datasets. It encodes input features as high-dimensional vectors and searches a codebook of learned beam prototypes. Average top-1 accuracy stayed within 2% of the strongest neural baseline, with an average rate loss of 0.097 b/s/Hz.</span>
-        <span class="zh">在三个地面和卫星通信数据集上，HyperBeam 仅占用 132 KB，在 CPU 和 GPU 上实现了 28 至 2,465 倍的波束选择加速。该方法将输入特征编码为高维向量，再从学习得到的波束原型码本中检索匹配项。其平均 Top-1 准确率与最强神经网络基线相差不超过 2%，平均速率损失为 0.097 b/s/Hz。</span>
+        <span class="en">On Jetson Orin Nano and Google Pixel 11, Qwen3-30B-A3B decoded 2.45–4.15× as fast as with uniform 4-bit quantization and used 49.9–73.8% less energy per token. For each token and layer, the system predicts the error of different expert counts and weight precisions without running the candidate experts. A shared bit budget limits how much weight data the device needs to fetch.</span>
+        <span class="zh">在Jetson Orin Nano和Google Pixel 11上，Qwen3-30B-A3B的解码速度达到统一4位量化方案的2.45至4.15倍，单个词元的解码能耗降低49.9%至73.8%。系统针对每个词元和每一层，预测不同专家数量与权重精度组合的误差，无需实际运行候选专家。各层和词元共享比特预算，以控制设备需要读取的权重数据量。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.29011" target="_blank" rel="noopener">
-          <span class="en">MultiProjHD merges clustering ensembles for single-model edge inference</span>
-          <span class="zh">MultiProjHD 合并聚类集成模型，边缘端仅需部署单个模型</span>
+        <a href="https://arxiv.org/abs/2612.31146" target="_blank" rel="noopener">
+          <span class="en">FlashTransducer fuses kernels to reduce memory traffic in speech recognition</span>
+          <span class="zh">FlashTransducer通过内核融合减少语音识别中的显存访问</span>
         </a>
       </h3>
-      <p class="authors">S. Sharma, A. Wang, T. Rosing, et al.</p>
+      <p class="authors">M. Zhang, C. Williams</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29011" target="_blank" rel="noopener">arXiv:2612.29011</a> · 2026-12-17T16:00:43Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.31146" target="_blank" rel="noopener">arXiv:2612.31146</a> · 2026-12-18T16:53:38Z</p>
       <p class="summary">
-        <span class="en">MultiProjHD improved clustering accuracy by up to 8% over unsupervised hyperdimensional computing baselines across five datasets while cutting the number of retained centroids by a factor of up to 7.7. It aligns independently projected clusters in a common space and merges their centroids. An embedded device can then run inference without storing the full ensemble.</span>
-        <span class="zh">在五个数据集上，MultiProjHD 相较于无监督超维计算基线将聚类准确率最多提高了 8%，保留的聚类中心数量最低降至原来的约 1/7.7。该方法先把独立投影得到的聚类对齐到统一空间，再合并聚类中心。嵌入式设备因此只需存储一个模型即可完成推理。</span>
+        <span class="en">FlashTransducer’s shallow fusion sped up the RNN-T joint network and loss computation by up to 18% over Nvidia Apex without adding floating-point operations. The loss calculation needs just three scalars per alignment cell, so a deeper fusion can also avoid storing full vocabulary scores. That option saves memory at the cost of 33% more matrix multiplication work during recomputation.</span>
+        <span class="zh">与英伟达Apex相比，FlashTransducer的浅度融合方案让RNN-T联合网络和损失计算最多提速18%，且不增加浮点运算量。损失计算在对齐网格的每个位置只需三个标量，因此深度融合方案还可省去完整词表分数的存储。代价是反向传播时需要重算，使矩阵乘法的浮点运算量增加33%。</span>
       </p>
     </article>
   </section>
   <section class="area" id="ai-research">
     <h2>
-      <span class="en">Model Compression &amp; Inference</span>
-      <span class="zh">模型压缩与推理</span>
+      <span class="en">Model Compression &amp; Training</span>
+      <span class="zh">模型压缩与训练</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.28947" target="_blank" rel="noopener">
-          <span class="en">Testing Bilge-9B and 4-bit quantization on a single laptop</span>
-          <span class="zh">在单台笔记本电脑上评测 Bilge-9B 及其 4 比特量化版本</span>
+        <a href="https://arxiv.org/abs/2612.30995" target="_blank" rel="noopener">
+          <span class="en">Why weight errors miss fragile layers in language model compression</span>
+          <span class="zh">为何权重重构误差难以识别对压缩敏感的模型层</span>
         </a>
       </h3>
-      <p class="authors">İ. Öcalan, F. Uçar, S. Karakaş</p>
+      <p class="authors">J. Martínez Martín, J. Duch, A. Mata Ali, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.28947" target="_blank" rel="noopener">arXiv:2612.28947</a> · 2026-12-17T15:37:59Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.30995" target="_blank" rel="noopener">arXiv:2612.30995</a> · 2026-12-18T15:41:49Z</p>
       <p class="summary">
-        <span class="en">Quantizing Bilge-9B to 4 bits cut memory use from 16.9 GB to 4.8 GB on a laptop but reduced accuracy by up to 9.7 percentage points. In the comparison of three base models, Bilge led on Turkish grammar with 95.4% on TurBLiMP. Gemma-2-9b led on all six reading, commonsense and curriculum benchmarks, by as much as 17.6 points.</span>
-        <span class="zh">在笔记本电脑上，4 比特量化将 Bilge-9B 的内存占用从 16.9 GB 降至 4.8 GB，但准确率最多下降 9.7 个百分点。在三个基座模型中，Bilge 的土耳其语语法表现最佳，在 TurBLiMP 上的准确率为 95.4%。Gemma-2-9b 则在阅读理解、常识和课程知识共六项基准测试中全部领先，最大优势为 17.6 个百分点。</span>
+        <span class="en">Even mild compression of the layer-2 MLP in Qwen3-1.7B caused model performance to collapse. Standard weight reconstruction errors missed the risk, while errors weighted by activations or Fisher information flagged it. The authors use measured activations to rescale input channels before tensor decomposition and compensate for the scaling at inference without fine-tuning.</span>
+        <span class="zh">即使只对Qwen3-1.7B第2层的多层感知机做轻度压缩，模型性能也会急剧下降。常规权重重构误差未能预警，而按激活值或费希尔信息加权的误差指标能识别这一风险。作者在张量分解前依据实测激活值缩放输入通道，推理时再补偿缩放效应，无需微调。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.29360" target="_blank" rel="noopener">
-          <span class="en">In-context learning predicts recovery after Transformer layer pruning</span>
-          <span class="zh">用上下文学习能力预测 Transformer 删层后的恢复效果</span>
+        <a href="https://arxiv.org/abs/2612.31170" target="_blank" rel="noopener">
+          <span class="en">Batched Transformers forecast training loss with fewer parallel lanes</span>
+          <span class="zh">多路并行Transformer用少量分支预测完整模型的训练损失</span>
         </a>
       </h3>
-      <p class="authors">G. Kim, S. Yun</p>
+      <p class="authors">Y. Zhou, J. Wang, X. Fan, C. Wang</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29360" target="_blank" rel="noopener">arXiv:2612.29360</a> · 2026-12-17T18:41:32Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.31170" target="_blank" rel="noopener">arXiv:2612.31170</a> · 2026-12-18T17:12:45Z</p>
       <p class="summary">
-        <span class="en">Across more than 1,600 pruning and recovery runs on five language models, a probe of in-context learning predicted post-recovery quality better than immediate damage scores alone. The probe takes a few forward passes to measure how removing layers affects learning from examples. That makes it practical to screen layer combinations before spending compute on recovery training.</span>
-        <span class="zh">研究人员在五个语言模型上完成了超过 1,600 次剪枝与恢复实验，发现加入上下文学习能力测试后，比单看删层后的即时性能损失更能预测恢复训练后的模型表现。该测试只需几次前向传播，就能衡量删层对模型从示例中学习的能力有何影响。研究人员由此可以在投入算力做恢复训练前先筛选删层组合。</span>
+        <span class="en">In a preregistered test on a Transformer with 4.5 billion non-embedding parameters, a two-lane model forecast final loss within 1.3 millinats at the 68% interval. The forecast used 2.4% of the full training compute after a reusable calibration step costing another 14%. Keeping each parallel lane at its target width lets researchers extrapolate only the effect of adding lanes.</span>
+        <span class="zh">在一项预注册实验中，目标Transformer除嵌入层外有45亿个参数，双分支模型对最终损失的预测误差在68%区间内为1.3毫奈特。预测消耗的算力相当于完整训练的2.4%，此前可复用的校准步骤另消耗14%。每条并行分支都保持目标宽度，研究者只需外推增加分支数量对损失的影响。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.28965" target="_blank" rel="noopener">
-          <span class="en">NewOrder prunes Earth observation encoders before fine-tuning</span>
-          <span class="zh">NewOrder 在微调前对遥感基础模型编码器进行剪枝</span>
+        <a href="https://arxiv.org/abs/2612.31221" target="_blank" rel="noopener">
+          <span class="en">Jina improves multimodal embeddings while preserving model architecture</span>
+          <span class="zh">Jina在保持模型架构不变的同时提升多模态嵌入效果</span>
         </a>
       </h3>
-      <p class="authors">M. Ai, A. L. Fan, X. He, et al.</p>
+      <p class="authors">F. Hönicke, S. Sturua, Q. Herreros, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.28965" target="_blank" rel="noopener">arXiv:2612.28965</a> · 2026-12-17T15:46:40Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.31221" target="_blank" rel="noopener">arXiv:2612.31221</a> · 2026-12-18T17:48:26Z</p>
       <p class="summary">
-        <span class="en">At roughly 50% encoder compression, NewOrder achieved the best mean score among pruning methods in 14 of 16 encoder–task combinations and beat the dense model in eight. The method progressively removes structures using representative calibration inputs and scores how much each removal affects outputs. Inference ran up to 1.73× faster and peak training memory fell by up to 33.4%, though average accuracy declined on Five-Billion-Pixels.</span>
-        <span class="zh">编码器压缩约 50% 后，NewOrder 在 16 种编码器与任务组合中有 14 种平均得分居各剪枝方法之首，其中 8 种超过了未剪枝模型。该方法利用有代表性的校准样本评估移除各个结构对输出的影响，逐步完成剪枝。推理速度最高达到原来的 1.73 倍，训练峰值内存占用最多下降 33.4%，但在 Five-Billion-Pixels 上的平均准确率有所下降。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.29421" target="_blank" rel="noopener">
-          <span class="en">ATOM allocates more tokens to complex 3D regions</span>
-          <span class="zh">ATOM 为细节丰富的三维区域分配更多 token</span>
-        </a>
-      </h3>
-      <p class="authors">T. Galliena, A. T. Wang, A. X. Chang</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29421" target="_blank" rel="noopener">arXiv:2612.29421</a> · 2026-12-17T18:57:40Z</p>
-      <p class="summary">
-        <span class="en">At its most accurate setting on ScanNet, ATOM used about 18% of Volt-B’s tokens and 18% of its floating-point operations. A lightweight predictor estimates masked points from their neighbors and places token boundaries where predictions change. This lets a point cloud encoder represent broad, uniform surfaces with few tokens while retaining detail in complex regions.</span>
-        <span class="zh">在 ScanNet 上准确率最高的配置下，ATOM 的 token 数和浮点运算量均约为 Volt-B 的 18%。轻量预测模型根据邻近点推断被遮蔽的点，并在预测结果发生变化的位置划分 token 边界。这样，点云编码器只需少量 token 就能表示大片均匀表面，同时保留复杂区域的细节。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="devices">
-    <h2>
-      <span class="en">Materials &amp; Electronic Structure</span>
-      <span class="zh">材料与电子结构</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.29050" target="_blank" rel="noopener">
-          <span class="en">HIVE flags likely errors in predicted Kohn–Sham Hamiltonians</span>
-          <span class="zh">HIVE 识别 Kohn–Sham 哈密顿量预测中的高误差样本</span>
-        </a>
-      </h3>
-      <p class="authors">M. Kong, B. Monserrat</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.29050" target="_blank" rel="noopener">arXiv:2612.29050</a> · 2026-12-17T16:16:30Z</p>
-      <p class="summary">
-        <span class="en">HIVE lowered the best reported mean absolute error for Hamiltonian prediction on three of four periodic materials benchmarks and matched it on the fourth. It averages successive estimates and uses their dispersion to rank predictions by likely error without extra model evaluations. That ranking can help researchers decide which structures warrant a costly density functional theory calculation.</span>
-        <span class="zh">HIVE 在四个周期性材料基准中的三个上刷新了哈密顿量预测平均绝对误差的最低纪录，在第四个上追平了最佳结果。该方法对各步估计值取平均，再用估计值的离散程度对样本按潜在误差排序，无需额外运行模型。研究人员可据此优先挑选值得用高成本密度泛函理论计算复核的结构。</span>
+        <span class="en">Jina’s 950M- and 1.56B-parameter v5.1 omni embedding models gained 5.3 and 3.3 points respectively over v5-omni across five benchmarks on average. Video showed the largest gains at 12.0 and 8.4 points, while multilingual text and visual document retrieval held steady. Merging the task adapters after training preserves the previous architecture for deployment.</span>
+        <span class="zh">Jina的两款v5.1 omni嵌入模型分别有9.5亿和15.6亿个参数，在五项基准上的平均得分比v5-omni分别提高5.3分和3.3分。视频任务提升最大，分别提高12.0分和8.4分，多语言文本和视觉文档检索表现保持稳定。训练后合并任务适配器，部署时即可沿用上一版模型架构。</span>
       </p>
     </article>
   </section>
@@ -498,8 +462,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-20 01:12 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-20 01:12 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-22 01:12 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-22 01:12 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
