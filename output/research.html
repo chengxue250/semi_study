@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-22">
+<meta name="edition-date" content="2026-12-23">
 <meta name="generator" content="semi-news-daily (research)">
-<title>AI systems put spare capacity to work — Semi Research 2026-12-22</title>
+<title>What chip design benchmarks miss — Semi Research 2026-12-23</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,122 +319,164 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Tuesday, December 22, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月22日 星期二</span>
+      <span class="en">Research digest · Wednesday, December 23, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月23日 星期三</span>
     </div>
     <h1>
-      <span class="en">AI systems put spare capacity to work</span>
-      <span class="zh">AI系统如何用好闲置算力</span>
+      <span class="en">What chip design benchmarks miss</span>
+      <span class="zh">芯片设计基准测试遗漏了什么</span>
     </h1>
     <p class="dek">
-      <span class="en">One serving system uses empty GPU batch slots to verify speculative tokens. On edge devices, another varies the number and precision of active experts to make each storage read count.</span>
-      <span class="zh">一项研究利用GPU批次中的空位验证推测生成的词元。另一项研究在端侧动态调整激活的专家数量和权重精度，减少从存储设备读取专家权重的开销。</span>
+      <span class="en">An AI agent writes place-and-route tools that beat a commercial flow on seven RISC-V designs. A separate analog study finds that even layouts that pass routine verification often trail human designs under stress.</span>
+      <span class="zh">AI智能体编写的布局布线工具在7款RISC-V设计上跑赢商业流程。另一项模拟电路研究发现，即使通过常规验证，智能体生成的版图在应力测试中仍常常落后于人工设计。</span>
     </p>
     <div class="window">
-      <span class="en">Look-back window: 7 days · 6 paper(s)</span>
-      <span class="zh">回溯窗口: 7天 · 6篇</span>
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
     </div>
   </header>
 
-    <section class="area" id="accelerators">
+    <section class="area" id="eda">
     <h2>
-      <span class="en">GPU &amp; Edge Acceleration</span>
-      <span class="zh">GPU与端侧加速</span>
+      <span class="en">Electronic Design Automation</span>
+      <span class="zh">电子设计自动化</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.31105" target="_blank" rel="noopener">
-          <span class="en">Using padding slots for deterministic speculative decoding</span>
-          <span class="zh">利用填充位置实现确定性推测解码</span>
+        <a href="https://arxiv.org/abs/2612.35488" target="_blank" rel="noopener">
+          <span class="en">An LLM writes custom place-and-route tools for seven RISC-V designs</span>
+          <span class="zh">大模型为7款RISC-V设计编写专用布局布线工具</span>
         </a>
       </h3>
-      <p class="authors">J. Park, C. Lee, M. Han</p>
+      <p class="authors">Ming Chen, Chengrui Gao, Rong-Xi Tan, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.31105" target="_blank" rel="noopener">arXiv:2612.31105</a> · 2026-12-18T16:31:53Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.35488" target="_blank" rel="noopener">arXiv:2612.35488</a> · 2026-12-21T18:53:11Z</p>
       <p class="summary">
-        <span class="en">On an Nvidia H200 running Qwen3-32B at 1–5 requests per second, the system cut mean end-to-end latency by 37.9–59.6% relative to CoRun. It verifies draft tokens in batch positions otherwise reserved for padding, keeping the target model’s execution shape fixed. Output tokens and their log probabilities were identical across the batching and speculation settings tested.</span>
-        <span class="zh">在单张英伟达H200上运行Qwen3-32B时，该系统在每秒1至5个请求的负载下，将平均端到端延迟较CoRun降低了37.9%至59.6%。系统利用批次中原本用于填充的位置验证草稿词元，保持目标模型的执行张量形状不变。在测试的不同组批和推测解码设置下，输出词元序列及各词元的对数概率均完全一致。</span>
+        <span class="en">An LLM agent wrote C++ placement and routing tools that beat OpenROAD and a commercial flow on all five reported power, performance and area metrics. Across seven RISC-V designs at 45 nm and 7 nm, the tools met setup timing in 12 of 14 cases, compared with 10 for the commercial flow. The agent tailored the tools to each design, leaving open how well a single tool would generalize.</span>
+        <span class="zh">大模型智能体用C++编写的布局布线工具，在论文报告的5项功耗、性能和面积指标上均优于OpenROAD和一套商业流程。研究覆盖7款RISC-V设计及45 nm和7 nm两种工艺，在14个测试案例中，智能体编写的工具有12例满足建立时间要求，商业流程为10例。智能体为每款设计单独开发了工具，一套通用工具能否取得同样的成绩仍有待验证。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.31103" target="_blank" rel="noopener">
-          <span class="en">Trading expert count against precision during on-device MoE inference</span>
-          <span class="zh">端侧MoE推理时动态权衡专家数量与权重精度</span>
+        <a href="https://arxiv.org/abs/2612.35246" target="_blank" rel="noopener">
+          <span class="en">NetPilot turns natural language instructions into gate-level netlist edits</span>
+          <span class="zh">NetPilot将自然语言指令转化为门级网表操作</span>
         </a>
       </h3>
-      <p class="authors">C. Lee, S. Kim, M. Han</p>
+      <p class="authors">Yonghao Wang, Zebang Zhou, Yutao Wang, Chengxi Li</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.31103" target="_blank" rel="noopener">arXiv:2612.31103</a> · 2026-12-18T16:31:32Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.35246" target="_blank" rel="noopener">arXiv:2612.35246</a> · 2026-12-21T17:15:12Z</p>
       <p class="summary">
-        <span class="en">On Jetson Orin Nano and Google Pixel 11, Qwen3-30B-A3B decoded 2.45–4.15× as fast as with uniform 4-bit quantization and used 49.9–73.8% less energy per token. For each token and layer, the system predicts the error of different expert counts and weight precisions without running the candidate experts. A shared bit budget limits how much weight data the device needs to fetch.</span>
-        <span class="zh">在Jetson Orin Nano和Google Pixel 11上，Qwen3-30B-A3B的解码速度达到统一4位量化方案的2.45至4.15倍，单个词元的解码能耗降低49.9%至73.8%。系统针对每个词元和每一层，预测不同专家数量与权重精度组合的误差，无需实际运行候选专家。各层和词元共享比特预算，以控制设备需要读取的权重数据量。</span>
+        <span class="en">NetPilot completed 93.67% of instructions with Claude Haiku 4.5 and 82.97% with GPT-4o-mini across 458 instructions in 67 test cases. The agent delegates structural queries, formal verification and logic optimization to dedicated tools. The scores count individual instructions, so they do not establish how often an entire sequence of edits succeeds.</span>
+        <span class="zh">在67个测试用例的458条指令中，NetPilot搭配Claude Haiku 4.5的指令成功率为93.67%，搭配GPT-4o-mini时为82.97%。智能体调用专用工具执行网表结构查询、形式验证和逻辑优化。研究按单条指令统计成功率，尚无法据此推断完整的多步修改流程有多大概率成功。</span>
       </p>
     </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">Circuits &amp; Reliability</span>
+      <span class="zh">电路与可靠性</span>
+    </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.31146" target="_blank" rel="noopener">
-          <span class="en">FlashTransducer fuses kernels to reduce memory traffic in speech recognition</span>
-          <span class="zh">FlashTransducer通过内核融合减少语音识别中的显存访问</span>
+        <a href="https://arxiv.org/abs/2612.35410" target="_blank" rel="noopener">
+          <span class="en">BeyondDRC finds stress weaknesses in verified AI analog layouts</span>
+          <span class="zh">BeyondDRC揭示通过验证的AI模拟电路版图在应力测试中的弱点</span>
         </a>
       </h3>
-      <p class="authors">M. Zhang, C. Williams</p>
+      <p class="authors">Xintian Li, Zhishuai Zhang, Lu Jie</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.31146" target="_blank" rel="noopener">arXiv:2612.31146</a> · 2026-12-18T16:53:38Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.35410" target="_blank" rel="noopener">arXiv:2612.35410</a> · 2026-12-21T18:23:37Z</p>
       <p class="summary">
-        <span class="en">FlashTransducer’s shallow fusion sped up the RNN-T joint network and loss computation by up to 18% over Nvidia Apex without adding floating-point operations. The loss calculation needs just three scalars per alignment cell, so a deeper fusion can also avoid storing full vocabulary scores. That option saves memory at the cost of 33% more matrix multiplication work during recomputation.</span>
-        <span class="zh">与英伟达Apex相比，FlashTransducer的浅度融合方案让RNN-T联合网络和损失计算最多提速18%，且不增加浮点运算量。损失计算在对齐网格的每个位置只需三个标量，因此深度融合方案还可省去完整词表分数的存储。代价是反向传播时需要重算，使矩阵乘法的浮点运算量增加33%。</span>
+        <span class="en">Among agent-generated analog layouts that passed basic verification, 94.5% trailed an expert layout on at least one of five stress tests. BeyondDRC compared nine agents with human designers across 30 SkyWater SKY130A circuits in 270 runs. The tests model effects including electromigration and substrate coupling, exposing risks that routine checks missed before fabrication.</span>
+        <span class="zh">通过基础验证的智能体生成版图中，有94.5%在至少一项应力测试中落后于专家手工设计的版图。BeyondDRC选取30个采用SkyWater SKY130A工艺的模拟电路，开展270次测试，对比9个智能体与人工设计的表现。5项应力测试涵盖电迁移、衬底耦合等效应，能在流片前发现常规检查遗漏的风险。</span>
       </p>
     </article>
   </section>
   <section class="area" id="ai-research">
     <h2>
-      <span class="en">Model Compression &amp; Training</span>
-      <span class="zh">模型压缩与训练</span>
+      <span class="en">AI Training &amp; Inference</span>
+      <span class="zh">AI训练与推理</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.30995" target="_blank" rel="noopener">
-          <span class="en">Why weight errors miss fragile layers in language model compression</span>
-          <span class="zh">为何权重重构误差难以识别对压缩敏感的模型层</span>
+        <a href="https://arxiv.org/abs/2612.35527" target="_blank" rel="noopener">
+          <span class="en">StrideKV reuses retrieved KV entries across decoding steps</span>
+          <span class="zh">StrideKV跨解码步复用检索到的KV缓存</span>
         </a>
       </h3>
-      <p class="authors">J. Martínez Martín, J. Duch, A. Mata Ali, et al.</p>
+      <p class="authors">Bin Xiao, Yuanhao Guo, Li Yuan, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.30995" target="_blank" rel="noopener">arXiv:2612.30995</a> · 2026-12-18T15:41:49Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.35527" target="_blank" rel="noopener">arXiv:2612.35527</a> · 2026-12-21T18:59:57Z</p>
       <p class="summary">
-        <span class="en">Even mild compression of the layer-2 MLP in Qwen3-1.7B caused model performance to collapse. Standard weight reconstruction errors missed the risk, while errors weighted by activations or Fisher information flagged it. The authors use measured activations to rescale input channels before tensor decomposition and compensate for the scaling at inference without fine-tuning.</span>
-        <span class="zh">即使只对Qwen3-1.7B第2层的多层感知机做轻度压缩，模型性能也会急剧下降。常规权重重构误差未能预警，而按激活值或费希尔信息加权的误差指标能识别这一风险。作者在张量分解前依据实测激活值缩放输入通道，推理时再补偿缩放效应，无需微调。</span>
+        <span class="en">Retrieving key-value entries every other decoding step gave the same top prediction as retrieval at every step 99.4% of the time. At a context length of 60,000 tokens, selecting and loading entries took up to 77.1% of the time on the critical path. StrideKV puts the whole batch on one retrieval schedule so individual requests trigger fewer separate stalls.</span>
+        <span class="zh">每隔一步检索一次KV缓存时，99.4%的解码步给出的首选词元与逐步检索一致。在上下文长度为6万个词元时，筛选和加载缓存条目最多占关键路径耗时的77.1%。StrideKV让同一批次的所有请求按统一周期检索，减少各请求在不同时间触发检索而造成的批次停顿。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.31170" target="_blank" rel="noopener">
-          <span class="en">Batched Transformers forecast training loss with fewer parallel lanes</span>
-          <span class="zh">多路并行Transformer用少量分支预测完整模型的训练损失</span>
+        <a href="https://arxiv.org/abs/2612.35191" target="_blank" rel="noopener">
+          <span class="en">TreeChunk frees GPU memory one branch at a time during training</span>
+          <span class="zh">TreeChunk在训练中逐分支释放显存</span>
         </a>
       </h3>
-      <p class="authors">Y. Zhou, J. Wang, X. Fan, C. Wang</p>
+      <p class="authors">Jiarui Zhang</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.31170" target="_blank" rel="noopener">arXiv:2612.31170</a> · 2026-12-18T17:12:45Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.35191" target="_blank" rel="noopener">arXiv:2612.35191</a> · 2026-12-21T16:50:18Z</p>
       <p class="summary">
-        <span class="en">In a preregistered test on a Transformer with 4.5 billion non-embedding parameters, a two-lane model forecast final loss within 1.3 millinats at the 68% interval. The forecast used 2.4% of the full training compute after a reusable calibration step costing another 14%. Keeping each parallel lane at its target width lets researchers extrapolate only the effect of adding lanes.</span>
-        <span class="zh">在一项预注册实验中，目标Transformer除嵌入层外有45亿个参数，双分支模型对最终损失的预测误差在68%区间内为1.3毫奈特。预测消耗的算力相当于完整训练的2.4%，此前可复用的校准步骤另消耗14%。每条并行分支都保持目标宽度，研究者只需外推增加分支数量对损失的影响。</span>
+        <span class="en">Under the same GPU memory budget, TreeChunk trained Qwen3 models 7.76–9.19 times as fast as dense sequence packing and 1.06–1.24 times as fast as SplitTree. It caches shared prefixes once and frees each branch’s activations as soon as backpropagation on that branch finishes. Tests on four model sizes from 0.6B to 8B parameters put the extra time for prefix forward passes at 0.7–1.9%.</span>
+        <span class="zh">在相同显存预算下，TreeChunk训练Qwen3模型的速度是稠密序列打包方案的7.76至9.19倍，是SplitTree的1.06至1.24倍。该方法只为共享前缀构建一次KV缓存，每个分支完成反向传播后就立即释放其激活值。在参数量从6亿到80亿的4种模型规模上，前缀前向计算的额外时间开销为0.7%至1.9%。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.31221" target="_blank" rel="noopener">
-          <span class="en">Jina improves multimodal embeddings while preserving model architecture</span>
-          <span class="zh">Jina在保持模型架构不变的同时提升多模态嵌入效果</span>
+        <a href="https://arxiv.org/abs/2612.35462" target="_blank" rel="noopener">
+          <span class="en">Gradient-guided image crops improve accuracy at a fixed visual token budget</span>
+          <span class="zh">固定视觉词元预算下，梯度引导裁剪提高答题准确率</span>
         </a>
       </h3>
-      <p class="authors">F. Hönicke, S. Sturua, Q. Herreros, et al.</p>
+      <p class="authors">Roy Abel, Shimon Ullman</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.31221" target="_blank" rel="noopener">arXiv:2612.31221</a> · 2026-12-18T17:48:26Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.35462" target="_blank" rel="noopener">arXiv:2612.35462</a> · 2026-12-21T18:46:13Z</p>
       <p class="summary">
-        <span class="en">Jina’s 950M- and 1.56B-parameter v5.1 omni embedding models gained 5.3 and 3.3 points respectively over v5-omni across five benchmarks on average. Video showed the largest gains at 12.0 and 8.4 points, while multilingual text and visual document retrieval held steady. Merging the task adapters after training preserves the previous architecture for deployment.</span>
-        <span class="zh">Jina的两款v5.1 omni嵌入模型分别有9.5亿和15.6亿个参数，在五项基准上的平均得分比v5-omni分别提高5.3分和3.3分。视频任务提升最大，分别提高12.0分和8.4分，多语言文本和视觉文档检索表现保持稳定。训练后合并任务适配器，部署时即可沿用上一版模型架构。</span>
+        <span class="en">With 256 visual tokens available for answering, Qwen2.5-VL-7B reached 76.8% accuracy on 95 held-out V* questions using gradient-guided cropping, versus 44.2% with uniform resizing. The model splits its tokens evenly between a global view and a detail selected using a separate 1,024-token image. That selection step brings estimated compute to 53.3 TFLOP, versus 5.3 TFLOP for resizing.</span>
+        <span class="zh">回答问题时限定使用256个视觉词元，Qwen2.5-VL-7B在V*留出集95道题上的准确率从等比缩放时的44.2%提高到梯度引导裁剪时的76.8%。模型把词元均分给全图和局部细节，另用一幅占1024个词元的图像来选取局部区域。计入选区步骤后，估算计算量从直接缩放的5.3 TFLOP增至53.3 TFLOP。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.35145" target="_blank" rel="noopener">
+          <span class="en">PTQ4SAM3D protects object boundaries during post-training quantization</span>
+          <span class="zh">PTQ4SAM3D在训练后量化中保留物体边界细节</span>
+        </a>
+      </h3>
+      <p class="authors">Wenlun Zhang, Yunshan Zhong, Zihao Ding, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.35145" target="_blank" rel="noopener">arXiv:2612.35145</a> · 2026-12-21T16:30:44Z</p>
+      <p class="summary">
+        <span class="en">PTQ4SAM3D improved 3D reconstruction over the quantization baselines tested on two datasets at several precision levels. It adjusts scaling separately for shape and pose and gives extra weight to boundary features during block reconstruction. This targets local geometric errors that can distort an object’s outline even when average quantization error is small.</span>
+        <span class="zh">在两个数据集、多个量化精度下，PTQ4SAM3D的三维重建效果均优于参与对比的量化方法。该方法协调形状与姿态两个分支各自的缩放需求，并在逐块重建时提高边界特征的权重。即使平均量化误差很小，局部几何误差仍可能扭曲物体轮廓，这正是该方法重点改善的问题。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Computing</span>
+      <span class="zh">量子计算</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.35464" target="_blank" rel="noopener">
+          <span class="en">Low-precision GPU training for IQP quantum circuits</span>
+          <span class="zh">在GPU上以低精度训练IQP量子电路</span>
+        </a>
+      </h3>
+      <p class="authors">Oriol Balló-Gimbernat, Marcelo Sánchez, Fernando Vilariño</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.35464" target="_blank" rel="noopener">arXiv:2612.35464</a> · 2026-12-21T18:47:43Z</p>
+      <p class="summary">
+        <span class="en">Researchers trained IQP quantum circuits on classical GPUs with FP16 inputs for forward passes and NVFP4 inputs for backward passes. Relative to FP32, the median increase in the final loss, measured as squared maximum mean discrepancy, was at most 2.6%. The authors also derive sampling budgets from dataset size and effective dimension to help distinguish rounding error from sampling uncertainty.</span>
+        <span class="zh">研究人员在GPU上用经典算法训练IQP量子电路，前向传播采用FP16输入，反向传播采用NVFP4输入。与FP32相比，最终损失值（最大均值差异的平方）的相对增幅中位数不超过2.6%。作者还根据训练集规模和数据的有效维度推导采样预算，帮助区分舍入误差与有限样本带来的统计不确定性。</span>
       </p>
     </article>
   </section>
@@ -462,8 +504,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-22 01:12 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-22 01:12 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-23 01:13 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-23 01:13 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
