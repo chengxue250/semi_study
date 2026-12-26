@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-22">
+<meta name="generator" content="semi-news-daily (research)">
+<title>AI systems put spare capacity to work — Semi Research 2026-12-22</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-22.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Tuesday, December 22, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月22日 星期二</span>
+    </div>
+    <h1>
+      <span class="en">AI systems put spare capacity to work</span>
+      <span class="zh">AI系统如何用好闲置算力</span>
+    </h1>
+    <p class="dek">
+      <span class="en">One serving system uses empty GPU batch slots to verify speculative tokens. On edge devices, another varies the number and precision of active experts to make each storage read count.</span>
+      <span class="zh">一项研究利用GPU批次中的空位验证推测生成的词元。另一项研究在端侧动态调整激活的专家数量和权重精度，减少从存储设备读取专家权重的开销。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 6 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 6篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="accelerators">
+    <h2>
+      <span class="en">GPU &amp; Edge Acceleration</span>
+      <span class="zh">GPU与端侧加速</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.31105" target="_blank" rel="noopener">
+          <span class="en">Using padding slots for deterministic speculative decoding</span>
+          <span class="zh">利用填充位置实现确定性推测解码</span>
+        </a>
+      </h3>
+      <p class="authors">J. Park, C. Lee, M. Han</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.31105" target="_blank" rel="noopener">arXiv:2612.31105</a> · 2026-12-18T16:31:53Z</p>
+      <p class="summary">
+        <span class="en">On an Nvidia H200 running Qwen3-32B at 1–5 requests per second, the system cut mean end-to-end latency by 37.9–59.6% relative to CoRun. It verifies draft tokens in batch positions otherwise reserved for padding, keeping the target model’s execution shape fixed. Output tokens and their log probabilities were identical across the batching and speculation settings tested.</span>
+        <span class="zh">在单张英伟达H200上运行Qwen3-32B时，该系统在每秒1至5个请求的负载下，将平均端到端延迟较CoRun降低了37.9%至59.6%。系统利用批次中原本用于填充的位置验证草稿词元，保持目标模型的执行张量形状不变。在测试的不同组批和推测解码设置下，输出词元序列及各词元的对数概率均完全一致。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.31103" target="_blank" rel="noopener">
+          <span class="en">Trading expert count against precision during on-device MoE inference</span>
+          <span class="zh">端侧MoE推理时动态权衡专家数量与权重精度</span>
+        </a>
+      </h3>
+      <p class="authors">C. Lee, S. Kim, M. Han</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.31103" target="_blank" rel="noopener">arXiv:2612.31103</a> · 2026-12-18T16:31:32Z</p>
+      <p class="summary">
+        <span class="en">On Jetson Orin Nano and Google Pixel 11, Qwen3-30B-A3B decoded 2.45–4.15× as fast as with uniform 4-bit quantization and used 49.9–73.8% less energy per token. For each token and layer, the system predicts the error of different expert counts and weight precisions without running the candidate experts. A shared bit budget limits how much weight data the device needs to fetch.</span>
+        <span class="zh">在Jetson Orin Nano和Google Pixel 11上，Qwen3-30B-A3B的解码速度达到统一4位量化方案的2.45至4.15倍，单个词元的解码能耗降低49.9%至73.8%。系统针对每个词元和每一层，预测不同专家数量与权重精度组合的误差，无需实际运行候选专家。各层和词元共享比特预算，以控制设备需要读取的权重数据量。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.31146" target="_blank" rel="noopener">
+          <span class="en">FlashTransducer fuses kernels to reduce memory traffic in speech recognition</span>
+          <span class="zh">FlashTransducer通过内核融合减少语音识别中的显存访问</span>
+        </a>
+      </h3>
+      <p class="authors">M. Zhang, C. Williams</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.31146" target="_blank" rel="noopener">arXiv:2612.31146</a> · 2026-12-18T16:53:38Z</p>
+      <p class="summary">
+        <span class="en">FlashTransducer’s shallow fusion sped up the RNN-T joint network and loss computation by up to 18% over Nvidia Apex without adding floating-point operations. The loss calculation needs just three scalars per alignment cell, so a deeper fusion can also avoid storing full vocabulary scores. That option saves memory at the cost of 33% more matrix multiplication work during recomputation.</span>
+        <span class="zh">与英伟达Apex相比，FlashTransducer的浅度融合方案让RNN-T联合网络和损失计算最多提速18%，且不增加浮点运算量。损失计算在对齐网格的每个位置只需三个标量，因此深度融合方案还可省去完整词表分数的存储。代价是反向传播时需要重算，使矩阵乘法的浮点运算量增加33%。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">Model Compression &amp; Training</span>
+      <span class="zh">模型压缩与训练</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.30995" target="_blank" rel="noopener">
+          <span class="en">Why weight errors miss fragile layers in language model compression</span>
+          <span class="zh">为何权重重构误差难以识别对压缩敏感的模型层</span>
+        </a>
+      </h3>
+      <p class="authors">J. Martínez Martín, J. Duch, A. Mata Ali, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.30995" target="_blank" rel="noopener">arXiv:2612.30995</a> · 2026-12-18T15:41:49Z</p>
+      <p class="summary">
+        <span class="en">Even mild compression of the layer-2 MLP in Qwen3-1.7B caused model performance to collapse. Standard weight reconstruction errors missed the risk, while errors weighted by activations or Fisher information flagged it. The authors use measured activations to rescale input channels before tensor decomposition and compensate for the scaling at inference without fine-tuning.</span>
+        <span class="zh">即使只对Qwen3-1.7B第2层的多层感知机做轻度压缩，模型性能也会急剧下降。常规权重重构误差未能预警，而按激活值或费希尔信息加权的误差指标能识别这一风险。作者在张量分解前依据实测激活值缩放输入通道，推理时再补偿缩放效应，无需微调。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.31170" target="_blank" rel="noopener">
+          <span class="en">Batched Transformers forecast training loss with fewer parallel lanes</span>
+          <span class="zh">多路并行Transformer用少量分支预测完整模型的训练损失</span>
+        </a>
+      </h3>
+      <p class="authors">Y. Zhou, J. Wang, X. Fan, C. Wang</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.31170" target="_blank" rel="noopener">arXiv:2612.31170</a> · 2026-12-18T17:12:45Z</p>
+      <p class="summary">
+        <span class="en">In a preregistered test on a Transformer with 4.5 billion non-embedding parameters, a two-lane model forecast final loss within 1.3 millinats at the 68% interval. The forecast used 2.4% of the full training compute after a reusable calibration step costing another 14%. Keeping each parallel lane at its target width lets researchers extrapolate only the effect of adding lanes.</span>
+        <span class="zh">在一项预注册实验中，目标Transformer除嵌入层外有45亿个参数，双分支模型对最终损失的预测误差在68%区间内为1.3毫奈特。预测消耗的算力相当于完整训练的2.4%，此前可复用的校准步骤另消耗14%。每条并行分支都保持目标宽度，研究者只需外推增加分支数量对损失的影响。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.31221" target="_blank" rel="noopener">
+          <span class="en">Jina improves multimodal embeddings while preserving model architecture</span>
+          <span class="zh">Jina在保持模型架构不变的同时提升多模态嵌入效果</span>
+        </a>
+      </h3>
+      <p class="authors">F. Hönicke, S. Sturua, Q. Herreros, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.31221" target="_blank" rel="noopener">arXiv:2612.31221</a> · 2026-12-18T17:48:26Z</p>
+      <p class="summary">
+        <span class="en">Jina’s 950M- and 1.56B-parameter v5.1 omni embedding models gained 5.3 and 3.3 points respectively over v5-omni across five benchmarks on average. Video showed the largest gains at 12.0 and 8.4 points, while multilingual text and visual document retrieval held steady. Merging the task adapters after training preserves the previous architecture for deployment.</span>
+        <span class="zh">Jina的两款v5.1 omni嵌入模型分别有9.5亿和15.6亿个参数，在五项基准上的平均得分比v5-omni分别提高5.3分和3.3分。视频任务提升最大，分别提高12.0分和8.4分，多语言文本和视觉文档检索表现保持稳定。训练后合并任务适配器，部署时即可沿用上一版模型架构。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-22 01:12 UTC · <a href="../2026-12-22.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-22 01:12 UTC · <a href="../2026-12-22.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

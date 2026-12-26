@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-11-30">
+<meta name="generator" content="semi-news-daily">
+<title>AI Supply Faces Tighter Checks and Shifting Demand — Semi News 2026-11-30</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Monday, November 30, 2026</span>
+      <span class="zh">2026年11月30日 星期一</span>
+    </div>
+    <h1>
+      <span class="en">AI Supply Faces Tighter Checks and Shifting Demand</span>
+      <span class="zh">AI供应面临更严核查与需求变化</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Washington signals possible tighter chip controls while server suppliers and GPU buyers face closer scrutiny. A reported TPU order reduction, fresh foundry financing and rising packaging water needs show how demand uncertainty intersects with physical expansion.</span>
+      <span class="zh">美国政府释放可能收紧芯片管制的信号，服务器供应商与GPU采购方也面临更严格的核查。有关TPU订单削减的报道、晶圆代工融资及封装用水需求上升，显示需求不确定性正与实体扩张交织。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Geopolitics</span>
+      <span class="zh">政策与地缘政治</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPWVRzQS1BZU4xQkxKWEowNjlfaW10WE9ndnlHeHNsRi1oZmZMQ1pNek9iLWtuVGtzQ3RMZUZUbXlHMFlXR2NSYVBaWHQzVzhGWlk4TWkzemZkUFpSNTN0SkU2X0V0Y3pOUzJTa3JDc1MwMzBtbVBYNk0xZFNNdXQwYUdvWG1tUnN2MHpIOUVqY3djUmctVE52U2NVS2N0c2k3bnNSSnhTT2xGLThMTkE?oc=5" target="_blank" rel="noopener">
+          <span class="en">Hassett says U.S. may tighten controls if advanced chips reached China</span>
+          <span class="zh">哈塞特称若先进芯片流入中国属实，美国将收紧管制</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Bloomberg</span> · 3h ago</span>
+        <span class="zh"><span class="source">Bloomberg</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Bloomberg reports that presidential economic adviser Kevin Hassett says the U.S. will tighten controls if advanced chips are confirmed to have reached China. The warning raises the prospect of additional restrictions as Washington examines diversion allegations. It is a conditional policy statement, rather than an announced rule with a defined scope or effective date.</span>
+        <span class="zh">据Bloomberg报道，美国总统经济顾问Kevin Hassett表示，若证实先进芯片已流入中国，美国将收紧管制。这一警告意味着，随着华盛顿调查涉嫌转运的情况，相关限制可能进一步增加。这仍是附带条件的政策表态，并非已公布适用范围与生效日期的新规。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE95UTEtZ21qQk1pcE1LcmtwS2F4a0JERUNQUGR5WlNRZFFHenVEVDFPTkZMVEtCV2Y0XzZ3dlItUHZuRS1pcDJVdl9DNGxzd2ZKNFVxMGJMd3BiTWs3cnVIalVIMURya0k3U0pHVExZcTdTaEhfVElaOEFB?oc=5" target="_blank" rel="noopener">
+          <span class="en">Gigabyte tightens shipment controls against server diversion</span>
+          <span class="zh">技嘉加强出货管控以防服务器转运</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Crypto Briefing</span> · 59m ago</span>
+        <span class="zh"><span class="source">Crypto Briefing</span> · 59分钟前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Gigabyte is tightening shipment controls to prevent server diversion, Crypto Briefing reports. The move brings export-compliance checks further into the system vendor&#x27;s distribution process, where complete servers can pass through multiple intermediaries. The report signals an operational response to diversion risk but does not establish that any particular shipment violated export rules.</span>
+        <span class="zh">据Crypto Briefing报道，技嘉正加强出货管控，以防止服务器被转运。这使出口合规核查进一步进入系统厂商的分销流程，因为整机服务器可能经过多层中间商。报道反映了企业针对转运风险的运营调整，但并未证明某一具体批次出货违反出口规定。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE52eERsSUNUOXhiSDFNZ205U1NVcWFfUk9WV0FwNzlObDFfbkpEMkgwVlY2NWtjOXBRampyd1hYUFczV2FnQXFfSjUyclpSUzA2Tm1JYWJxLVprd2NmLUxFOTV6eENvMHg4cERGa2RyVy1pcHk4LUprVlE5LVZPVjg?oc=5" target="_blank" rel="noopener">
+          <span class="en">Nvidia reportedly asks neoclouds to disclose demand before GPU allocations</span>
+          <span class="zh">Nvidia据报要求新兴云厂商在GPU配额分配前披露需求</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Crypto Briefing</span> · 5h ago</span>
+        <span class="zh"><span class="source">Crypto Briefing</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Nvidia reportedly requires neocloud providers to disclose customer demand before receiving GPU allocations, according to Crypto Briefing. Such checks could give the supplier a clearer view of end-customer requirements when distributing accelerators. The reported practice concerns allocation discipline; the supplied account does not quantify affected orders or demonstrate a change in overall GPU supply.</span>
+        <span class="zh">据Crypto Briefing报道，Nvidia要求新兴云服务商在获得GPU配额之前披露客户需求。这类核查有助于供应商在分配加速器时更清楚地掌握终端客户需求。该做法涉及配额管理；所提供报道未量化受影响订单，也未证明GPU总体供应量发生变化。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE83d3RnY01fb215MGRPdlRfTGdnMmpySVVlNHd6VG9iUktnV0E4bVRzX2ZVLXQwR01XdHdwc3FRdnBibTlIdkhMVjVPaDlBSEt0eXZTWTI3Q0t4bDBfeURaMzVMcUJjSjBpckFyQ2xKWjdESFNVRlE?oc=5" target="_blank" rel="noopener">
+          <span class="en">Alphabet reportedly cuts 2027 Broadcom TPU orders by 20%</span>
+          <span class="zh">Alphabet据报削减2027年Broadcom TPU订单20%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Crypto Briefing</span> · 7h ago</span>
+        <span class="zh"><span class="source">Crypto Briefing</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Alphabet has reportedly reduced its 2027 TPU orders with Broadcom by 20%, Crypto Briefing says. If confirmed, the adjustment would affect planning for a major custom-accelerator program and could alter associated memory and packaging demand. A reduction in orders with one supplier does not by itself establish an equivalent decline in Alphabet&#x27;s total AI compute spending.</span>
+        <span class="zh">据Crypto Briefing报道，Alphabet已将向Broadcom下达的2027年TPU订单削减20%。若获证实，这一调整将影响重要定制加速器项目的规划，并可能改变配套存储与封装需求。对单一供应商的订单削减，本身并不意味着Alphabet的AI算力总开支出现同等幅度下降。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNWVFERk1kZmFDU1VaaXNPUkJfX21WVXVsU1FOTmVMcnZDUGNjVEI5bm1YY09aUHVOU0tlS040dVJ6YThpZWN0UkU2ak9GeTNBMTBTSEt5RkN5TFE2ZEExZ3o5TW5lZzhHUU1xVDBIWUdsNkd0d2VIa1R4NXVhWjJvbnhzUE5SakhSaEsySWI1NEFHM3A4ZUN1dWwyYXlobDhhRHV5YU92Sy0zaHRlNHJUS0xiS1RCa2RRRm5QUA?oc=5" target="_blank" rel="noopener">
+          <span class="en">Hua Hong raises 7.5 billion yuan through share placement</span>
+          <span class="zh">华虹半导体通过配售股份募集75亿元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">MarketScreener</span> · 1h ago</span>
+        <span class="zh"><span class="source">MarketScreener</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Hua Hong Semiconductor has raised 7.5 billion yuan through a share placement, MarketScreener reports. The financing adds capital to a Chinese foundry as manufacturing investment remains strategically important. The amount raised should not be read as a commitment to a particular process node or an immediate increase in wafer capacity; the supplied item gives no allocation breakdown.</span>
+        <span class="zh">据MarketScreener报道，华虹半导体通过配售股份募集75亿元。在制造投资仍具战略重要性的背景下，这笔融资为这家中国晶圆代工企业补充了资金。募集金额不能直接视为对特定制程的投资承诺或即时新增晶圆产能，所提供条目未列明资金用途分配。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://semiwiki.com/semiconductor-manufacturers/tsmc/376959-tsmcs-active-local-silicon-interconnect-patent-could-reshape-advanced-packaging-and-hbm-integration/" target="_blank" rel="noopener">
+          <span class="en">TSMC patent explores active local silicon interconnects for HBM integration</span>
+          <span class="zh">台积电专利探索用于HBM集成的有源局部硅互连</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">SemiWiki</span> · 7h ago</span>
+        <span class="zh"><span class="source">SemiWiki</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SemiWiki examines TSMC&#x27;s U.S. patent application US 2026/0334261 A1 for active local silicon interconnects in advanced packaging. The proposed architecture addresses integration between HBM and processors, a consequential interface for AI accelerators. A patent application documents an architectural direction, but does not establish a production offering, customer adoption or measured performance gains.</span>
+        <span class="zh">SemiWiki分析了台积电关于先进封装有源局部硅互连的美国专利申请US 2026/0334261 A1。该架构方案面向HBM与处理器之间的集成，而这一接口对AI加速器至关重要。专利申请记录了一种架构探索方向，但并不代表已有量产产品、客户采用或实测性能收益。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory</span>
+      <span class="zh">存储</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFBuWVZNMFdSc3BZVm9FbERfZ2c1bFY1bUNKd1JqUDN2X0N5OGtfZmw0bUpFX1lCV0k5WnVacVpkS19XOTM3d3R5OVBzZzBzWG9MaVdmUw?oc=5" target="_blank" rel="noopener">
+          <span class="en">KB Securities argues memory oversupply fears are excessive</span>
+          <span class="zh">KB证券认为存储芯片供应过剩担忧被夸大</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">bloomingbit</span> · 1h ago</span>
+        <span class="zh"><span class="source">bloomingbit</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">KB Securities says fears of memory-chip oversupply are overdone, according to a bloomingbit report discussing Samsung Electronics and SK hynix. The assessment offers a counterpoint to concerns that capacity expansion could weaken the memory cycle. It is an analyst view on supply and valuation, rather than newly reported shipment, inventory or contract-price data.</span>
+        <span class="zh">据bloomingbit报道，KB证券在讨论三星电子与SK海力士时表示，市场对存储芯片供应过剩的担忧被夸大。这一判断回应了扩产可能削弱存储景气周期的忧虑。它属于分析师对供需与估值的看法，并非新公布的出货量、库存或合约价格数据。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE02NHZKb1VYQlFfWWJnTmpIWUYwN09adkZqWk0yVkZGZGxaX1lHVkJ1ZV9TNFlZc0U4TW1Ec05sMUhnaEMyRmdYZGlyRzlUQzNGVjItWGxsUFpuVWFmRHM1NllodnY?oc=5" target="_blank" rel="noopener">
+          <span class="en">Back-end processing puts more pressure on semiconductor water supply</span>
+          <span class="zh">后道工艺加重半导体供水压力</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Asia Economy</span> · 4h ago</span>
+        <span class="zh"><span class="source">Asia Economy</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Asia Economy reports that back-end semiconductor processes are becoming more water-intensive and that companies&#x27; own mitigation measures are approaching their limits. The account shifts attention from front-end fabs to the utility demands accompanying packaging and other back-end expansion. For capacity planning, water infrastructure can become a constraint alongside equipment and buildings, although the supplied report provides no quantified consumption increase.</span>
+        <span class="zh">据《亚洲经济》报道，半导体后道工艺的用水需求正在上升，企业自身采取的应对措施也逐渐接近极限。这使关注点从前道晶圆厂延伸至封装等后道环节扩张所需的公用设施。在产能规划中，供水基础设施可能与设备、厂房一样成为约束，但所提供报道未量化用水增幅。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-11-30 01:13 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-11-30 01:13 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

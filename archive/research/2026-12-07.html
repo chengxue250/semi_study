@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-07">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Moving Less Data Makes Compute Go Further — Semi Research 2026-12-07</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-07.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Monday, December 7, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月7日 星期一</span>
+    </div>
+    <h1>
+      <span class="en">Moving Less Data Makes Compute Go Further</span>
+      <span class="zh">减少数据搬运，释放计算效能</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Nine preprints connect 3D integration, pixel-level processing and in-memory attention with smarter inference placement and hardware-design verification. The evidence spans fabricated nanophotonic structures, proof-of-concept integration, software benchmarks and circuit or architecture simulations.</span>
+      <span class="zh">本期9篇预印本串联三维集成、像素内处理、存内注意力计算、更精细的推理任务分配与硬件设计验证。研究证据涵盖已制备的纳米光子结构、集成概念验证、软件基准测试，以及电路和架构仿真。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 9 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 9篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="devices">
+    <h2>
+      <span class="en">Devices &amp; Fabrication</span>
+      <span class="zh">器件与制造</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.05706" target="_blank" rel="noopener">
+          <span class="en">3D Printing of Crystalline Silicon Nanostructures</span>
+          <span class="zh">晶体硅纳米结构的三维打印</span>
+        </a>
+      </h3>
+      <p class="authors">M. G. Mikulicz, E. Semenova</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.05706" target="_blank" rel="noopener">arXiv:2612.05706</a> · 2026-12-03T13:48:23Z</p>
+      <p class="summary">
+        <span class="en">The authors fabricate three-dimensional crystalline-silicon structures with features down to 20 nm by patterning individual layers on SOI and assembling them through transfer printing. Demonstrations include a photonic crystal with 46% air fraction, a metalens and structures printed on substrates including single-mode fibres. A six-layer crystal converts nearly half of transmitted light to the orthogonal polarization, about seven times the single-layer result. This provides an experimental platform for 3D nanophotonics, while the supplied abstract does not establish manufacturing throughput or production yield.</span>
+        <span class="zh">作者先在SOI上加工单层截面，再通过转移打印组装，制备出最小特征尺寸达20纳米的三维晶体硅结构。展示器件包括空气体积分数为46%的光子晶体、超构透镜，以及打印在单模光纤等不同衬底上的结构。六层光子晶体将接近一半的透射光转换为正交偏振，约为单层结构效果的7倍。这为三维纳米光子学提供了实验平台，但所提供的摘要没有证明其制造吞吐量或量产良率。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.05661" target="_blank" rel="noopener">
+          <span class="en">Three-Dimensional CMOS Integration by Stacking Flexible Foils</span>
+          <span class="zh">通过堆叠柔性薄片实现三维CMOS集成</span>
+        </a>
+      </h3>
+      <p class="authors">Agata Piacentini, Dmitry K. Polyushkin, Fatemeh Khorramshahi, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.05661" target="_blank" rel="noopener">arXiv:2612.05661</a> · 2026-12-03T13:17:02Z</p>
+      <p class="summary">
+        <span class="en">The authors demonstrate a proof of concept for 3D CMOS integration by stacking thin flexible foils, using the two-dimensional semiconductors MoS2 and WSe2. The approach addresses the processing time and complexity associated with sequentially fabricating layers in monolithic integration. It offers a different assembly route to higher device density, although the supplied abstract provides no layer-count, interconnect-performance or yield results with which to assess scaling.</span>
+        <span class="zh">作者利用二维半导体MoS2与WSe2，通过堆叠柔性薄片完成三维CMOS集成的概念验证。这种方法针对单片三维集成中逐层加工带来的耗时与工艺复杂度问题。它为提高器件密度提供了另一种组装路径，但所提供的摘要没有给出堆叠层数、互连性能或良率数据，尚难据此评估其规模扩展能力。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">Circuits &amp; Architectures</span>
+      <span class="zh">电路与架构</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04877" target="_blank" rel="noopener">
+          <span class="en">PDG-CORDIC: Posit-Guided Low-Latency Activation Functions</span>
+          <span class="zh">PDG-CORDIC：以Posit解码引导低延迟激活函数计算</span>
+        </a>
+      </h3>
+      <p class="authors">Yibo Rui, Jiajun Zhang</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04877" target="_blank" rel="noopener">arXiv:2612.04877</a> · 2026-12-03T03:02:43Z</p>
+      <p class="summary">
+        <span class="en">PDG-CORDIC uses decoded Posit fields to schedule iterations, select bypasses and terminate CORDIC computation adaptively while bounding numerical error. In a TSMC 28 nm physical-synthesis evaluation, it reports critical-path reductions of 41.7–45.2% for 12-bit tanh, 37.8–42.1% for sigmoid and 20.2–30.9% for softmax. The technique targets nonlinear-function latency in edge-AI datapaths; these are synthesis results, rather than measured silicon or end-to-end model speedups.</span>
+        <span class="zh">PDG-CORDIC利用解码后的Posit字段安排迭代、选择旁路，并在限制数值误差的条件下自适应终止CORDIC计算。在采用TSMC 28纳米工艺的物理综合评估中，12位tanh的关键路径延迟降低41.7%至45.2%，sigmoid降低37.8%至42.1%，softmax降低20.2%至30.9%。该方法面向边缘AI数据通路中的非线性函数延迟，所报告的是综合结果，并非实测芯片性能或完整模型的端到端加速。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04238" target="_blank" rel="noopener">
+          <span class="en">IPTCD: In-Pixel Temporal Change Detection in a CMOS Image Sensor</span>
+          <span class="zh">IPTCD：在CMOS图像传感器像素内检测时间变化</span>
+        </a>
+      </h3>
+      <p class="authors">Md Rahatul Islam Udoy, Cagan Ikikardes, Sumeet Kumar Gupta, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04238" target="_blank" rel="noopener">arXiv:2612.04238</a> · 2026-12-02T17:50:09Z</p>
+      <p class="summary">
+        <span class="en">IPTCD places photodetection, thresholding, state storage, temporal comparison and event generation inside a two-layer pixel to detect changes before transferring full image data. HSPICE evaluation of processing circuits using 14 nm FinFET devices reports about 78.3 pJ per 18 μs sensing cycle and 42 nW quiescent power per pixel. Floorplan estimates give a 1.38 × 1.83 μm pixel pitch and approximately 38% geometric fill factor. The design targets reduced downstream data movement, with the reported evidence coming from circuit simulation and layout estimates rather than a fabricated sensor.</span>
+        <span class="zh">IPTCD在双层像素结构内集成光电检测、阈值判断、状态存储、时间比较与事件生成，在完整图像数据传出之前识别变化。采用14纳米FinFET器件的处理电路经HSPICE评估，在18微秒感测周期内，每像素平均处理能耗约78.3皮焦，静态功耗为42纳瓦。平面布局估算的像素间距为1.38 × 1.83微米，几何填充因子约为38%。该设计旨在减少下游数据搬运，当前证据来自电路仿真与布局估算，尚非已制备传感器的实测结果。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="accelerators">
+    <h2>
+      <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
+      <span class="zh">AI加速器与存算一体</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04175" target="_blank" rel="noopener">
+          <span class="en">SoftmaxPIM: Keeping the GeMV–Softmax Pipeline Inside HBM</span>
+          <span class="zh">SoftmaxPIM：在HBM内部完成GeMV至Softmax计算流水线</span>
+        </a>
+      </h3>
+      <p class="authors">Taewoon Kang, Namhun Kim, Jihun Lee, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04175" target="_blank" rel="noopener">arXiv:2612.04175</a> · 2026-12-02T17:03:16Z</p>
+      <p class="summary">
+        <span class="en">SoftmaxPIM combines in-memory matrix-vector multiplication with a lightweight near-bank softmax unit, keeping the execution pipeline inside an HBM stack. Its approximate softmax formulation removes reduction operations and avoids host-memory transfers that otherwise limit attention acceleration. Simulations report speedups of up to 42.7× over a CPU, 2.64× over an RTX 3090 and 1.45× over the AttAcc in-memory attention accelerator. These maxima concern the evaluated pipeline and baselines; the supplied abstract does not quantify approximation-induced accuracy changes or full-model serving gains.</span>
+        <span class="zh">SoftmaxPIM将存内矩阵向量乘法与轻量级近存储体softmax单元结合，使整条计算流水线留在HBM堆栈内部。其近似softmax形式消除了归约操作，并避免了原本限制注意力计算加速的主机与存储器之间的数据传输。仿真报告相对CPU最高加速42.7倍，相对RTX 3090最高加速2.64倍，相对存内注意力加速器AttAcc最高提高1.45倍。这些最大值针对所评估的流水线与基线，所提供的摘要未量化近似计算造成的精度变化，也未给出完整模型服务的收益。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">AI Research &amp; Inference Systems</span>
+      <span class="zh">AI研究与推理系统</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.05714" target="_blank" rel="noopener">
+          <span class="en">Shape-Aware Operator Placement Improves Edge-SoC LLM Inference</span>
+          <span class="zh">按算子形状分配计算，改善边缘SoC的大模型推理</span>
+        </a>
+      </h3>
+      <p class="authors">Hanzhang Ma, Qianjun Zheng, Bohua Zou, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.05714" target="_blank" rel="noopener">arXiv:2612.05714</a> · 2026-12-03T13:54:06Z</p>
+      <p class="summary">
+        <span class="en">The authors profile matrix-multiplication shapes on CPUs and NPUs, then choose NPU placements within a memory budget that accounts for shared activation buffers. Implemented as a Rockchip NPU backend for llama.cpp, the method improves average prefill/decode throughput by 32.9%/20.2% over shape-unaware first-come, first-served placement across 18 model-quantization pairs. Relative to CPU-only execution, the respective improvements are 253.8% and 12.6%, showing that selective offload benefits prefill much more strongly in this evaluation. The findings apply to the tested backend and model configurations rather than all heterogeneous SoCs.</span>
+        <span class="zh">作者先测试不同形状矩阵乘法在CPU与NPU上的表现，再在计入共享激活缓冲区的内存预算下决定哪些算子交由NPU执行。该方法以llama.cpp的Rockchip NPU后端实现，在18组模型与量化配置上，相对不考虑形状的先到先服务分配策略，平均预填充与解码吞吐量分别提高32.9%和20.2%。相对纯CPU执行，两者分别提高253.8%和12.6%，表明在这组评估中，选择性卸载对预填充的收益明显更大。结论适用于所测试的后端与模型配置，不能直接推广至所有异构SoC。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.03685" target="_blank" rel="noopener">
+          <span class="en">HBFCostSim Evaluates When High-Bandwidth Flash Pays Off in LLM Serving</span>
+          <span class="zh">HBFCostSim评估高带宽闪存在大模型服务中的成本收益条件</span>
+        </a>
+      </h3>
+      <p class="authors">Taixin Li, Yuhan Que, Tianyu Liao, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.03685" target="_blank" rel="noopener">arXiv:2612.03685</a> · 2026-12-02T11:55:07Z</p>
+      <p class="summary">
+        <span class="en">HBFCostSim models the economics of adding high-bandwidth flash to LLM serving, combining native vLLM scheduling with architecture and data-placement choices. It calculates capital expenditure per token using throughput constrained by service-level objectives, acquisition cost, lifetime and residual value. This addresses whether lower storage cost per bit translates into lower serving cost, rather than assuming the two are equivalent. The supplied abstract introduces the framework but provides no numerical savings or universal break-even point.</span>
+        <span class="zh">HBFCostSim针对在大模型服务中引入高带宽闪存的经济性建模，将原生vLLM调度与不同架构、数据放置方案结合。它依据服务级别目标约束下的吞吐量、采购成本、使用寿命与残值，计算每Token对应的资本开支。该框架考察较低的单位比特存储成本能否转化为较低的模型服务成本，避免直接将两者等同。所提供的摘要介绍了方法，但没有给出具体节省幅度或普遍适用的盈亏平衡点。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="eda">
+    <h2>
+      <span class="en">EDA &amp; Hardware Verification</span>
+      <span class="zh">EDA与硬件验证</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.05355" target="_blank" rel="noopener">
+          <span class="en">LeanHardware Connects Designer Intent to RTL Through Lean 4 Proofs</span>
+          <span class="zh">LeanHardware通过Lean 4证明连接设计意图与RTL</span>
+        </a>
+      </h3>
+      <p class="authors">Wenji Fang, Ziyi Yang, Peichen Xie, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.05355" target="_blank" rel="noopener">arXiv:2612.05355</a> · 2026-12-03T09:42:19Z</p>
+      <p class="summary">
+        <span class="en">LeanHardware first uses executable LeanSpec models and designer feedback to clarify specifications, then generates Verilog and checks refinement proofs against those models in Lean. Across 329 designs, it reports functional correctness of 98%, 98%, 94% and 91% on VerilogEval, RTLLM, CVDP and ChipBench, respectively. With the same backbone LLM, its specification-clarification stage raises correctness from 81.5% to 96.0% on corrected benchmarks. The work addresses both ambiguous requirements and RTL implementation errors, while the formal guarantees remain relative to the clarified reference specifications.</span>
+        <span class="zh">LeanHardware先借助可执行的LeanSpec模型与设计者反馈澄清规格，再生成Verilog，并在Lean中检查其相对参考模型的精化证明。在329个设计上，该方法在VerilogEval、RTLLM、CVDP与ChipBench上的功能正确率分别为98%、98%、94%与91%。使用相同基础大模型时，规格澄清阶段在修正后的基准上将正确率从81.5%提高至96.0%。研究同时处理需求歧义与RTL实现错误，但形式化保证仍以澄清后的参考规格为依据。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.05220" target="_blank" rel="noopener">
+          <span class="en">Graph Agents Coordinate Physically Coupled DRC Repairs</span>
+          <span class="zh">图智能体协同修复物理耦合的DRC违规</span>
+        </a>
+      </h3>
+      <p class="authors">Zihao Zeng, Xiaoyang Du, Haiyang Liu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.05220" target="_blank" rel="noopener">arXiv:2612.05220</a> · 2026-12-03T08:20:56Z</p>
+      <p class="summary">
+        <span class="en">The authors coordinate DRC repair agents through graphs representing physical dependencies, verified repair experience and compatibility between candidate actions. Repairs combine LLM symbolic planning with deterministic geometry operations, and proposed bundles undergo full-layout joint verification before commitment. On the DAC26 DRC Benchmark, the framework reports a 91.0% reduction in design-rule violations while preserving connectivity. This targets conflicts between regional fixes, although a large violation reduction does not establish complete DRC closure.</span>
+        <span class="zh">作者通过描述物理依赖、已验证修复经验与候选动作兼容性的图结构，协调多个DRC修复智能体。修复过程将大模型的符号规划与确定性的几何操作结合，候选修复组合在提交前接受全版图联合验证。在DAC26 DRC Benchmark上，该框架报告设计规则违规数量减少91.0%，同时保持连通性。该方法针对不同区域修复相互冲突的问题，但违规数量大幅下降并不等于已经实现完整的DRC收敛。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-07 01:14 UTC · <a href="../2026-12-07.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-07 01:14 UTC · <a href="../2026-12-07.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

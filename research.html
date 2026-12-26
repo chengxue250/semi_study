@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-26">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Inference moves less data per token — Semi Research 2026-12-26</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="index.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Saturday, December 26, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月26日 星期六</span>
+    </div>
+    <h1>
+      <span class="en">Inference moves less data per token</span>
+      <span class="zh">减少推理时每个词元的数据搬运量</span>
+    </h1>
+    <p class="dek">
+      <span class="en">One HBM design varies each transfer from 128 bytes to 4 KB, while a flash-based system uses sparse attention to skip cache reads. On edge devices, a compute-in-memory design tracks what changes between passes through the same model block.</span>
+      <span class="zh">一种 HBM 架构可在 128 字节至 4 KB 之间调整单次传输量，另一项研究则利用稀疏注意力减少从高带宽闪存读取缓存的次数。在端侧，研究人员设计了存算一体架构，跟踪模型反复执行同一模块时各轮之间的变化。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 10 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 10篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="accelerators">
+    <h2>
+      <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
+      <span class="zh">AI加速器与存算一体</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.38614" target="_blank" rel="noopener">
+          <span class="en">LoopSlice-CIM reuses intermediate results across repeated passes through an LLM block</span>
+          <span class="zh">LoopSlice-CIM 在大模型的多轮循环计算中复用中间结果</span>
+        </a>
+      </h3>
+      <p class="authors">J. Chen</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.38614" target="_blank" rel="noopener">arXiv:2612.38614</a> · 2026-12-23T08:54:16Z</p>
+      <p class="summary">
+        <span class="en">LoopSlice-CIM cut request latency by 35.7% and decoding latency by 40.1% against dense 8-bit compute-in-memory on Huginn-3.5B with 32 loops. The architecture tracks changes in activations by column and reuses partial results from 4-bit computations. It exploits the tendency of hidden states to converge as the model applies the same weights repeatedly to one token.</span>
+        <span class="zh">在 Huginn-3.5B 循环 32 轮的测试中，与采用 8 位权重的稠密存算一体方案相比，LoopSlice-CIM 将请求延迟降低了 35.7%，解码延迟降低了 40.1%。该架构按列跟踪激活值的变化，并复用 4 位计算的部分结果。模型对同一词元反复应用相同权重时，隐藏状态逐渐趋于稳定，这为跨轮复用创造了条件。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.38637" target="_blank" rel="noopener">
+          <span class="en">Sparse attention lifts long-context throughput on high-bandwidth flash</span>
+          <span class="zh">稀疏注意力提升高带宽闪存系统的长上下文推理吞吐量</span>
+        </a>
+      </h3>
+      <p class="authors">Y. Jang, D. Kim, J. Kung</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.38637" target="_blank" rel="noopener">arXiv:2612.38637</a> · 2026-12-23T09:06:00Z</p>
+      <p class="summary">
+        <span class="en">In a 16-GPU evaluation with a 100 ms target per output token, cluster-based sparse attention raised long-context throughput to 3.33 times baseline for Llama 3.1 405B and 2.61 times for Llama 4 Maverick. The averages cover flash page reads of 1 and 4 microseconds. The authors used real request traces to account for uneven loads across flash planes, which can limit the benefit of reading fewer KV cache entries.</span>
+        <span class="zh">在采用 16 块 GPU、每个输出词元目标耗时为 100 毫秒的评估中，基于聚类的稀疏注意力将 Llama 3.1 405B 和 Llama 4 Maverick 的长上下文吞吐量分别提升至基线的 3.33 倍和 2.61 倍。以上结果为闪存页读取延迟分别设为 1 微秒和 4 微秒时的平均值。研究人员根据真实请求统计各闪存平面的负载分布，因为负载不均会削弱减少 KV 缓存读取带来的收益。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">Circuits &amp; Architecture</span>
+      <span class="zh">电路与体系结构</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.36913" target="_blank" rel="noopener">
+          <span class="en">VG-HBM adjusts transfer size to match weight and KV cache reads</span>
+          <span class="zh">VG-HBM 按权重与 KV 缓存的访问模式调整传输粒度</span>
+        </a>
+      </h3>
+      <p class="authors">S. Baek, H. Nam, J. Kim, J. H. Ahn</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.36913" target="_blank" rel="noopener">arXiv:2612.36913</a> · 2026-12-22T12:28:34Z</p>
+      <p class="summary">
+        <span class="en">VG-HBM switches between reading a full row and selected columns, varying the transfer size from 128 bytes to 4 KB. Full rows keep command and address overhead low when streaming model weights. Selecting columns lets sparse attention fetch just the parts of the KV cache it needs, reducing wasted bandwidth.</span>
+        <span class="zh">VG-HBM 可在整行读取与指定列范围读取之间切换，单次传输量从 128 字节到 4 KB 可调。顺序读取模型权重时，整行传输可降低命令和地址开销。执行稀疏注意力时，按列选取所需的 KV 缓存数据则可减少无效传输，节省带宽。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40755" target="_blank" rel="noopener">
+          <span class="en">A 28 nm processor turns robotic touch into a control response in 4.6 ms</span>
+          <span class="zh">28 纳米灵巧手处理器从感知触碰到作出控制响应仅需 4.6 毫秒</span>
+        </a>
+      </h3>
+      <p class="authors">S. Zhang, Z. Chen, T. Ye, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40755" target="_blank" rel="noopener">arXiv:2612.40755</a> · 2026-12-24T10:55:09Z</p>
+      <p class="summary">
+        <span class="en">A 28 nm prototype for robotic hands completed a tactile sensing and control loop in 4.6 ms using 1.4 mJ at 0.9 V and 520 MHz. It monitors contact at 1 kHz and accepts input from vision-based tactile sensors or arrays of touch elements. A reconfigurable data path converts streams into sparse data, cutting on-chip buffering requirements by a factor of 3.3.</span>
+        <span class="zh">一款面向机器人灵巧手的 28 纳米原型芯片在 0.9 V、520 MHz 下完成一次触觉感知与控制循环耗时 4.6 毫秒，耗能 1.4 毫焦。芯片以 1 kHz 的频率监测接触状态，支持视触觉传感器和触觉单元阵列两类输入。可重构数据通路将输入数据流转换为稀疏表示，使片上缓冲容量需求降至原来的约 30%。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">AI Inference Systems</span>
+      <span class="zh">AI 推理系统</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40881" target="_blank" rel="noopener">
+          <span class="en">NDGuard traces inconsistent answers on mobile NPUs to a timing race</span>
+          <span class="zh">NDGuard 将移动 NPU 推理结果不一致的问题追溯到时序竞争</span>
+        </a>
+      </h3>
+      <p class="authors">S. Gupta, G. A. Reddy, A. Muni, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40881" target="_blank" rel="noopener">arXiv:2612.40881</a> · 2026-12-24T12:18:36Z</p>
+      <p class="summary">
+        <span class="en">Ten identical GSM8K runs on a Snapdragon 8 Elite scored between 13% and 63% even with greedy decoding. The researchers traced the variation in llama.cpp to a timing race at two handoffs in the Hexagon NPU’s matrix multiplication. A one-line fix restored repeatability across three chip generations, adding 6–10% latency on typical prompts and up to 20% on long ones.</span>
+        <span class="zh">即使采用贪心解码，在骁龙 8 至尊版上以相同配置重复运行 10 次 GSM8K，得分仍在 13% 至 63% 之间波动。研究人员发现，llama.cpp 的结果差异源于 Hexagon NPU 执行矩阵乘法时两处交接环节的时序竞争。修改一行代码后，三代芯片的结果均可复现，代价是常规提示词的推理延迟增加 6% 至 10%，长提示词最多增加 20%。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40521" target="_blank" rel="noopener">
+          <span class="en">PlateauTree sizes speculative decoding trees to fit Ascend NPU matrix tiles</span>
+          <span class="zh">PlateauTree 依照昇腾 NPU 的矩阵分块调整推测解码树规模</span>
+        </a>
+      </h3>
+      <p class="authors">A. E. Yetkin, Huang Zijun, Li Jinxi</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40521" target="_blank" rel="noopener">arXiv:2612.40521</a> · 2026-12-24T07:51:21Z</p>
+      <p class="summary">
+        <span class="en">PlateauTree ran at 1.16 to 1.31 times the speed of RecoverSSM-Tree on the Ascend 950DT. It limits the number of speculative tokens to fit the NPU’s matrix tiles and verifies Gated DeltaNet branches in an on-chip buffer. Compared with saving state snapshots, it reduced HBM use for Gated DeltaNet replay by a factor of up to 63.8.</span>
+        <span class="zh">在昇腾 950DT 上，PlateauTree 的运行速度达到 RecoverSSM-Tree 的 1.16 至 1.31 倍。它根据 NPU 的矩阵分块大小限定候选词元数量，并在片上缓冲区中验证 Gated DeltaNet 的各条分支。与保存状态快照的方案相比，Gated DeltaNet 状态回放所需的 HBM 容量最低降至原来的 1/63.8。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="devices">
+    <h2>
+      <span class="en">Devices &amp; Materials</span>
+      <span class="zh">器件与材料</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://doi.org/10.1002/adfm.80307" target="_blank" rel="noopener">
+          <span class="en">A programmable contact lets one transistor retain n-type, p-type or off states</span>
+          <span class="zh">可编程接触区让单个晶体管断电后仍可保持 n 型、p 型或关断状态</span>
+        </a>
+      </h3>
+      <p class="authors">D. Yeom, M.-S. Kim, Y. Seok, et al.</p>
+      
+      <p class="venue"><a href="https://doi.org/10.1002/adfm.80307" target="_blank" rel="noopener">Advanced Functional Materials</a> · 2026-12-23</p>
+      <p class="summary">
+        <span class="en">Researchers demonstrated an ambipolar transistor with three nonvolatile configurations and an on/off current ratio above 10⁸. A floating gate over the contact region programs the contact polarity, allowing the same device to switch between logic functions. A ternary content-addressable memory cell built with the device achieved a resistance ratio of about 10⁷, four orders of magnitude above earlier single-transistor prototypes.</span>
+        <span class="zh">研究人员展示了一种具有三种非易失配置的双极性晶体管，开关电流比超过 10⁸。接触区上方的浮栅可对接触极性进行编程，使同一器件能在多种逻辑功能之间切换。利用该器件制成的三态内容寻址存储器（TCAM）单元电阻比约为 10⁷，比此前的单晶体管原型高出四个数量级。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://doi.org/10.1038/s43246-026-01469-3" target="_blank" rel="noopener">
+          <span class="en">A graded buffer suppresses misoriented grains in ferroelectric Sc₀.₃Al₀.₇N films</span>
+          <span class="zh">组分渐变缓冲层抑制 Sc₀.₃Al₀.₇N 铁电薄膜中的异常取向晶粒</span>
+        </a>
+      </h3>
+      <p class="authors">T. Nguyen, J. Miranda, Y.-J. Cho, et al.</p>
+      
+      <p class="venue"><a href="https://doi.org/10.1038/s43246-026-01469-3" target="_blank" rel="noopener">Communications Materials</a> · 2026-12-21</p>
+      <p class="summary">
+        <span class="en">A compositionally graded buffer brought the fraction of abnormally oriented grains in sputtered Sc₀.₃Al₀.₇N films down to about 1.9%, compared with 15–38% in conventional films. The gradual transition into the scandium-rich layer reduced structural distortion and leakage, enabling ferroelectric switching. Both defects and leakage have limited the use of high-scandium films in memory devices.</span>
+        <span class="zh">加入组分渐变缓冲层后，溅射沉积的 Sc₀.₃Al₀.₇N 薄膜中异常取向晶粒的占比降至约 1.9%，常规薄膜中这一比例为 15% 至 38%。缓冲层使薄膜组分向高钪含量层逐步过渡，减轻结构畸变并降低漏电流，从而实现铁电极化翻转。结构缺陷和漏电一直制约着高钪含量薄膜在存储器件中的应用。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="eda">
+    <h2>
+      <span class="en">Design Automation &amp; Verification</span>
+      <span class="zh">电子设计自动化与验证</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40530" target="_blank" rel="noopener">
+          <span class="en">StimForge branches verification runs when coverage stalls</span>
+          <span class="zh">StimForge 在验证覆盖率停滞时分支探索新的测试激励</span>
+        </a>
+      </h3>
+      <p class="authors">A. Abdollahi, N. Ashrafi, M. Kamal, M. Pedram</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40530" target="_blank" rel="noopener">arXiv:2612.40530</a> · 2026-12-24T07:54:24Z</p>
+      <p class="summary">
+        <span class="en">StimForge improved first-attempt pass rates by an average of 6.6 percentage points across eight open models on CVDP-ECov. During training, it reads simulator coverage reports and tries alternative testbenches where progress stalls. Each training design uses at most 66 simulations, and the trained model retains its original inference cost.</span>
+        <span class="zh">在 CVDP-ECov 基准测试中，StimForge 使八个开放模型的首次尝试通过率平均提高了 6.6 个百分点。训练时，系统读取仿真器的覆盖率报告，在覆盖率停止提升的迭代节点尝试不同的测试平台。每个训练设计最多需要 66 次仿真，训练后模型的推理成本保持不变。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Hardware</span>
+      <span class="zh">量子计算硬件</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.38224" target="_blank" rel="noopener">
+          <span class="en">RESQALE cuts superconducting qubit readout data rates by 57% with 6-bit converters</span>
+          <span class="zh">RESQALE 用 6 位模数转换器将超导量子比特读出数据率降低 57%</span>
+        </a>
+      </h3>
+      <p class="authors">M. Phillips, C. N. Mude, S. Tannu</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.38224" target="_blank" rel="noopener">arXiv:2612.38224</a> · 2026-12-23T03:12:12Z</p>
+      <p class="summary">
+        <span class="en">RESQALE cut the readout data rate by 57% by reducing analog-to-digital converter resolution from 14 bits to 6 bits. The classifier uses the entire signal trace to infer each qubit’s state, making it tolerant of small errors in individual samples. In replays of experimental five-qubit recordings, accuracy fell by 0.14 percentage points at 1,000 ns and 0.31 points at 250 ns.</span>
+        <span class="zh">RESQALE 将模数转换器的分辨率从 14 位降至 6 位，使读出数据率降低了 57%。分类器依据整段信号波形判断每个量子比特的状态，因此能容忍单个采样点的微小误差。回放五量子比特实验记录时，读出时长为 1,000 纳秒和 250 纳秒的分类准确率分别下降了 0.14 和 0.31 个百分点。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-26 01:13 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-26 01:13 UTC · <a href="index.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

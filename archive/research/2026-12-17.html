@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-17">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Operating conditions reshape performance benchmarks — Semi Research 2026-12-17</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-17.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Thursday, December 17, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月17日 星期四</span>
+    </div>
+    <h1>
+      <span class="en">Operating conditions reshape performance benchmarks</span>
+      <span class="zh">工作条件如何影响性能评估</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Device mismatch eliminates nearly half the analog layouts that pass nominal tests. In edge inference, changing the detection model shifts the same shared processor’s throughput ceiling sixfold.</span>
+      <span class="zh">引入器件失配后，近半数原本通过标称条件测试的模拟及混合信号电路版图未能过关。在边缘推理实验中，仅更换检测模型，同一台共享处理器的吞吐量上限就相差六倍。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="eda">
+    <h2>
+      <span class="en">Electronic Design Automation</span>
+      <span class="zh">电子设计自动化</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.24915" target="_blank" rel="noopener">
+          <span class="en">AMS-LayoutBench tests AI-generated analog layouts under device mismatch</span>
+          <span class="zh">AMS-LayoutBench 评估器件失配对AI生成模拟电路版图的影响</span>
+        </a>
+      </h3>
+      <p class="authors">T. Gou, Q. Yang, V. Xu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24915" target="_blank" rel="noopener">arXiv:2612.24915</a> · 2026-12-15T17:19:13Z</p>
+      <p class="summary">
+        <span class="en">Only 39 of 77 layouts that passed nominal simulation still passed when researchers introduced device mismatch. Four AI agents made 216 attempts across 18 analog and mixed-signal netlists in SKY130. The benchmark also scores individual connections, so repairing one open circuit earns credit even if another remains.</span>
+        <span class="zh">在标称条件仿真中通过测试的77份版图里，引入器件失配后只有39份仍然过关。研究团队让4个AI智能体针对 SKY130 工艺的18份模拟及混合信号电路网表，共尝试生成版图216次。该基准还对连通性逐项评分，即使仍有其他开路，修复一处断线也能得分。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="accelerators">
+    <h2>
+      <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
+      <span class="zh">AI加速器与存算一体</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.24451" target="_blank" rel="noopener">
+          <span class="en">Three roadside units share one processor for edge inference</span>
+          <span class="zh">三台路侧单元共享一台处理器进行边缘推理</span>
+        </a>
+      </h3>
+      <p class="authors">R. Walcher, D. Kimovski, K. Horvath</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24451" target="_blank" rel="noopener">arXiv:2612.24451</a> · 2026-12-15T13:20:02Z</p>
+      <p class="summary">
+        <span class="en">Offloading object detection from three roadside units to a shared processor over Wi-Fi 6E cut end-to-end latency by up to two seconds for demanding models compared with local execution. Across 648 configurations, aggregate throughput saturated at about 18 FPS for YOLOv5n, 9 for YOLOv5s and 3 for YOLOv5m. These are the frame rates available to all three units combined.</span>
+        <span class="zh">三台路侧单元通过 Wi-Fi 6E 将目标检测任务卸载至同一台处理器。运行计算量较大的模型时，端到端延迟较本地执行最多缩短2秒。团队测试了648种配置，发现 YOLOv5n、YOLOv5s 和 YOLOv5m 的吞吐量上限分别约为每秒18、9和3帧，均为三台设备合计的帧率。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">Circuits &amp; Readout</span>
+      <span class="zh">电路与信号读出</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.24573" target="_blank" rel="noopener">
+          <span class="en">Nanowire detector holds timing jitter to 47 ps at a billion counts per second</span>
+          <span class="zh">纳米线探测器在每秒10亿次计数下将时间抖动控制在47皮秒</span>
+        </a>
+      </h3>
+      <p class="authors">D. Wang, J. Huang, H. Liu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24573" target="_blank" rel="noopener">arXiv:2612.24573</a> · 2026-12-15T14:37:37Z</p>
+      <p class="summary">
+        <span class="en">A single-photon detector with 32 parallel superconducting nanowires achieved 47 ps of timing jitter at an aggregate rate of one billion counts per second. At low count rates, jitter averaged 17.1 ps. The team matched the readout circuit’s memory time to the nanowires’ recovery time and used pole-zero compensation to limit timing errors at high rates.</span>
+        <span class="zh">由32根超导纳米线并联构成的单光子探测器在总计数率达到每秒10亿次时，时间抖动为47皮秒。低计数率下的平均抖动为17.1皮秒。团队将读出电路的记忆时间常数与纳米线恢复时间相匹配，并采用零极点补偿，抑制高计数率下的定时误差。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="devices">
+    <h2>
+      <span class="en">Devices &amp; Materials</span>
+      <span class="zh">器件与材料</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.24453" target="_blank" rel="noopener">
+          <span class="en">Measured emission thresholds in semiconductor films can exceed ten times the intrinsic value</span>
+          <span class="zh">半导体薄膜的放大自发辐射实测阈值可超过本征阈值十倍</span>
+        </a>
+      </h3>
+      <p class="authors">G. Merklin, E. Jean-Woldemar, I. Hantonne, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24453" target="_blank" rel="noopener">arXiv:2612.24453</a> · 2026-12-15T13:21:25Z</p>
+      <p class="summary">
+        <span class="en">Experiments on organic semiconductor films and numerical modeling show that the observed onset of amplified spontaneous emission can exceed the waveguide transparency threshold by more than a factor of ten. The apparent threshold depends strongly on the product of pump stripe length and passive waveguide loss, with little sensitivity to stripe width. Comparing candidate laser materials therefore requires accounting for measurement geometry.</span>
+        <span class="zh">有机半导体薄膜实验与数值模拟表明，观测到的放大自发辐射起始阈值可能达到波导透明阈值的十倍以上。表观阈值主要取决于泵浦条带长度与无源波导损耗系数的乘积，条带宽度影响较小。因此，比较不同激光候选材料时，需要考虑测试几何条件的差异。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Photonics</span>
+      <span class="zh">量子光子学</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.24700" target="_blank" rel="noopener">
+          <span class="en">Transferring frequency stability between lasers 180 nm apart</span>
+          <span class="zh">在波长相差180纳米的激光器之间传递频率稳定度</span>
+        </a>
+      </h3>
+      <p class="authors">M. Polverino, S. Welinski, V. Crozatier, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24700" target="_blank" rel="noopener">arXiv:2612.24700</a> · 2026-12-15T15:39:39Z</p>
+      <p class="summary">
+        <span class="en">Researchers transferred frequency stability between lasers separated by 180 nm in wavelength, keeping the controlled laser’s relative frequency instability below 10⁻¹⁰ over intervals up to 2,000 seconds. An unbalanced interferometer and an acousto-optic tunable filter preserved the lock over hundreds of megahertz of tuning, allowing a quantum optics setup to adjust frequency while maintaining stability.</span>
+        <span class="zh">研究人员在波长相差180纳米的两台激光器之间传递频率稳定度，在最长2000秒的时间尺度上，受控激光器的相对频率不稳定度低于10⁻¹⁰。非平衡干涉仪与声光可调滤波器配合，使激光器在数百兆赫的调谐范围内保持锁定，便于量子光学实验在稳频的同时调节频率。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">Hardware-Relevant AI Research</span>
+      <span class="zh">硬件相关AI研究</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.24657" target="_blank" rel="noopener">
+          <span class="en">CoSearch uses SSD-resident edge codes to cut vector search memory</span>
+          <span class="zh">CoSearch 利用 SSD 上的边编码降低向量检索内存占用</span>
+        </a>
+      </h3>
+      <p class="authors">K. Lu, Z. Pan, Y. Ishikawa, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24657" target="_blank" rel="noopener">arXiv:2612.24657</a> · 2026-12-15T15:20:21Z</p>
+      <p class="summary">
+        <span class="en">With no in-memory point codes, CoSearch delivered roughly twice PipeANN’s geometric mean query throughput at 95% recall for top-100 search while reducing peak search memory by 60–88%. It uses edge codes stored with parent nodes on SSD to refine candidate rankings before issuing more reads. With equal standard point-code budgets, it issued 15–74% fewer random I/Os than PipeANN.</span>
+        <span class="zh">在内存中不存放节点编码时，CoSearch 在 Top-100 检索、召回率95%的条件下，每秒查询量的几何平均值约为 PipeANN 的两倍，检索峰值内存占用降低60%至88%。它利用 SSD 上与父节点一同存储的边编码，在发起下一轮读取前更新候选节点排序。在相同的标准节点编码预算下，其随机 I/O 次数较 PipeANN 减少15%至74%。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.24502" target="_blank" rel="noopener">
+          <span class="en">TileStream uses video coding cost to allocate visual tokens</span>
+          <span class="zh">TileStream 按视频编码开销分配视觉 token</span>
+        </a>
+      </h3>
+      <p class="authors">K. Zhang, W. Liu, W. Huang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24502" target="_blank" rel="noopener">arXiv:2612.24502</a> · 2026-12-15T13:54:31Z</p>
+      <p class="summary">
+        <span class="en">TileStream merges predictable image regions into coarse tiles and retains finer detail where the codec spends more bits. This keeps every sampled frame fully covered while reusing a pretrained RGB encoder. The team adapted Qwen3.5-9B to both offline video questions and streaming interaction in a single post-training stage using about 10.2 billion tokens.</span>
+        <span class="zh">TileStream 将易于预测的相邻图像区域合并为大块，在编码耗费较多比特的区域保留更细的分块。这样既能覆盖每个采样帧的全部画面，又能复用预训练 RGB 编码器。团队使用约102亿个 token，通过单阶段后训练让 Qwen3.5-9B 同时支持离线视频问答和流式交互。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.24604" target="_blank" rel="noopener">
+          <span class="en">Speech-only language models favor more parameters as compute grows</span>
+          <span class="zh">算力预算增加时，纯语音语言模型更适合优先扩大参数规模</span>
+        </a>
+      </h3>
+      <p class="authors">A. Moumen, E. S. Dhekane, D. Busbridge, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.24604" target="_blank" rel="noopener">arXiv:2612.24604</a> · 2026-12-15T14:52:55Z</p>
+      <p class="summary">
+        <span class="en">Across more than 50 configurations, researchers found that the optimal parameter count for speech-only models grew with compute to the power of 0.70, while the optimal training data volume grew with an exponent of 0.34. The results suggest allocating more of an expanded compute budget to model capacity. Tests on models up to 7 billion parameters put loss predictions within 0.25% of measured values.</span>
+        <span class="zh">研究人员测试了50多种配置，发现随着计算预算增加，纯语音模型的最优参数量和最优训练数据量分别按预算的0.70次方和0.34次方增长。这意味着新增算力宜更多用于扩大模型容量。团队在最大70亿参数的模型上验证了这一规律，损失预测值与实测值的误差在0.25%以内。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-17 01:14 UTC · <a href="../2026-12-17.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-17 01:14 UTC · <a href="../2026-12-17.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

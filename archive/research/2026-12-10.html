@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-10">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Shared Memory and Smaller Models Reduce Inference Costs — Semi Research 2026-12-10</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-10.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Thursday, December 10, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月10日 星期四</span>
+    </div>
+    <h1>
+      <span class="en">Shared Memory and Smaller Models Reduce Inference Costs</span>
+      <span class="zh">共享内存与模型压缩降低推理开销</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Eight preprints examine CXL data sharing, GPU resource scheduling, portable kernels, MoE execution, low-bit translation and quantum state preparation. Hardware measurements, model studies and predicted savings are identified separately in the summaries.</span>
+      <span class="zh">本期8篇预印本涉及CXL数据共享、GPU资源调度、可移植内核、MoE执行、低比特翻译及量子态制备。摘要分别说明硬件测量、模型研究与预测收益的证据范围。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="accelerators">
+    <h2>
+      <span class="en">Accelerators &amp; Memory Systems</span>
+      <span class="zh">加速器与存储系统</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.13683" target="_blank" rel="noopener">
+          <span class="en">OmniCXL: Streaming Speech Generation over CXL Shared Memory</span>
+          <span class="zh">OmniCXL：通过CXL共享内存实现流式语音生成</span>
+        </a>
+      </h3>
+      <p class="authors">Mujahid Al Rafi, Lihan Hu, Younghoon Min, Jongryool Kim</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13683" target="_blank" rel="noopener">arXiv:2612.13683</a> · 2026-12-08T18:56:01Z</p>
+      <p class="summary">
+        <span class="en">OmniCXL uses a CXL memory pool to exchange large initialization objects and small streaming chunks between speech-generation stages without cross-host atomic read-modify-write operations. On three Nvidia H200 hosts with 60 requests in flight, the authors report 37.6% lower mean time to first audio and 42.8% lower mean end-to-end latency than the pipeline&#x27;s default Mooncake RDMA transport. Mixing 16 KiB and 4 MiB buffers also cuts reserved payload capacity by 94.6% against an equally numerous set of 4 MiB buffers. These measurements support shared memory as a transport option for the tested speech pipeline, with benefits tied to its traffic mix and concurrency.</span>
+        <span class="zh">OmniCXL利用CXL内存池，在语音生成各阶段之间交换大型初始化对象与小型流式数据块，无需跨主机原子读改写操作。在3台搭载Nvidia H200的主机、60个并发请求下，作者报告，相比流水线默认的Mooncake RDMA传输，平均首音频时间降低37.6%，平均端到端延迟降低42.8%。混合使用16 KiB与4 MiB缓冲区，相较于数量相同且统一为4 MiB的缓冲区，还将预留载荷容量减少94.6%。这些实测支持将共享内存用于所测语音流水线传输，但收益取决于流量构成与并发规模。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.13607" target="_blank" rel="noopener">
+          <span class="en">TraCT: Rack-Scale Disaggregated LLM Serving with a CXL Shared KV Cache</span>
+          <span class="zh">TraCT：利用CXL共享KV缓存实现机架级大模型分离式服务</span>
+        </a>
+      </h3>
+      <p class="authors">Dongha Yoon, Junesoo Kang, Younghoon Min, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13607" target="_blank" rel="noopener">arXiv:2612.13607</a> · 2026-12-08T18:01:46Z</p>
+      <p class="summary">
+        <span class="en">TraCT unifies KV-cache handoff and prefix reuse in CXL shared memory, using software protocols to handle devices without cross-host atomics or cache coherence. At 100 concurrent sessions on a one-prefill/one-decode ShareGPT workload, it reports mean and P99 time to first token lower by factors of 2.6 and 3.0, respectively, and 1.9× the goodput of LMCache. A separate two-prefill/two-decode agentic test reports 1.4× MooncakeStore&#x27;s request throughput at 16 concurrent sessions. The work connects CXL&#x27;s memory-sharing capability to serving performance, with results specific to the evaluated configurations and baselines.</span>
+        <span class="zh">TraCT在CXL共享内存中统一实现KV缓存交接与前缀复用，通过软件协议处理设备缺少跨主机原子操作和缓存一致性的问题。在单预填充、单解码工作节点配置的ShareGPT负载、100个并发会话下，作者报告平均及P99首Token时间分别缩短至LMCache的约1/2.6和1/3.0，有效吞吐量达到其1.9倍。另一项双预填充、双解码工作节点配置的智能体测试，在16个并发会话下实现MooncakeStore的1.4倍请求吞吐量。这项工作将CXL共享内存能力与服务性能联系起来，结果仍对应特定配置及比较基线。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.13541" target="_blank" rel="noopener">
+          <span class="en">dLLMSlice: Elastic GPU Sharing for Diffusion LLM Serving</span>
+          <span class="zh">dLLMSlice：面向扩散大模型服务的弹性GPU共享</span>
+        </a>
+      </h3>
+      <p class="authors">Mona Moghadampanah, Adib Rezaei Shahmirzadi, Farhana Amin, Dimitrios S. Nikolopoulos</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13541" target="_blank" rel="noopener">arXiv:2612.13541</a> · 2026-12-08T17:19:50Z</p>
+      <p class="summary">
+        <span class="en">dLLMSlice makes diffusion-LLM KV-cache refresh preemptible at Transformer-layer boundaries and reallocates GPU streaming multiprocessors between costly Refresh and lightweight Reuse phases. At 80% latency-SLO attainment, it reports 7–30% more serving capacity than Sangam on A100 and 5–30% more on L40S across the tested models and workloads. The mechanism reduces blocking without recomputing completed layers, making its relevance strongest for diffusion serving with this alternating refresh/reuse structure.</span>
+        <span class="zh">dLLMSlice让扩散大模型的KV缓存刷新可以在Transformer层边界被抢占，并在开销较大的Refresh阶段与轻量Reuse阶段之间重新分配GPU流式多处理器。在延迟SLO达标率为80%的条件下，作者报告，在所测模型与负载中，相比Sangam，A100上的服务容量提高7%至30%，L40S上提高5%至30%。这一机制无需重算已完成层即可减少阻塞，主要适用于具有刷新与复用交替结构的扩散模型服务。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">AI Research &amp; Inference Systems</span>
+      <span class="zh">AI研究与推理系统</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.13627" target="_blank" rel="noopener">
+          <span class="en">Blaze: Portable ML Compilation from Plain Loops</span>
+          <span class="zh">Blaze：从普通循环出发的可移植机器学习编译</span>
+        </a>
+      </h3>
+      <p class="authors">Manjeet Singh</p>
+      <p class="affil">maderix</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13627" target="_blank" rel="noopener">arXiv:2612.13627</a> · 2026-12-08T18:14:05Z</p>
+      <p class="summary">
+        <span class="en">Blaze separates typed mathematical loops from declarative execution schedules and lowers them through an MLIR compiler targeting six native backends. Its hardware-neutral tile representation supports a 23-format quantization registry, with verification stages that include Lean 4 theorems and per-compilation Z3 checks. The design addresses the cost of maintaining hardware-specific kernels across vendors, but the supplied abstract does not provide throughput results to establish performance parity across those backends.</span>
+        <span class="zh">Blaze将带类型的数学循环与声明式执行调度分离，再通过MLIR编译器降低到六类原生后端。其硬件无关的分块表示支持包含23种格式的量化注册表，验证流程包括Lean 4定理及逐次编译的Z3检查。这一设计针对跨厂商维护硬件专用内核的成本，但所提供的摘要未给出吞吐量结果，尚不能据此判断不同后端的性能是否相当。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.13265" target="_blank" rel="noopener">
+          <span class="en">How Predictable Is Expert Routing in MoE Models?</span>
+          <span class="zh">MoE模型的专家路由究竟有多可预测？</span>
+        </a>
+      </h3>
+      <p class="authors">Daize Dong, Ximeng Sun, Shwai He, et al.</p>
+      <p class="affil">AMD / Rutgers University / University of Maryland</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13265" target="_blank" rel="noopener">arXiv:2612.13265</a> · 2026-12-08T14:26:19Z</p>
+      <p class="summary">
+        <span class="en">A study of sixteen MoE models finds about 90% of next-token expert activation predictable in its framework, falling to roughly 18% after 64 decoding steps. A trained predictor recovers about half of the next-step predictability, with the remainder dependent on tokens not yet sampled. Planning expert caching over token windows saves 12–14% of modeled decode time for a single user over a slow link. The result helps bound the opportunity for expert prefetching, while the reported time savings come from modeling rather than an end-to-end deployment measurement.</span>
+        <span class="zh">一项覆盖16种MoE模型的研究发现，在其分析框架下，下一个Token的专家激活约有90%可预测，而在64个解码步骤后降至约18%。训练出的预测器可恢复约一半的下一步可预测信息，其余部分依赖尚未采样的Token。在慢速链路、单用户场景中，按Token窗口规划专家缓存可节省12%至14%的建模解码时间。这一结果有助于界定专家预取的收益空间，但所报时间节省来自模型推演，而非端到端部署实测。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.13386" target="_blank" rel="noopener">
+          <span class="en">Watch Your Norms: Test-Time Expert Reduction in Multilingual MoEs</span>
+          <span class="zh">关注范数：多语言MoE在测试时削减专家的影响</span>
+        </a>
+      </h3>
+      <p class="authors">Benedikt Ebing, Goran Glavaš</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13386" target="_blank" rel="noopener">arXiv:2612.13386</a> · 2026-12-08T15:41:45Z</p>
+      <p class="summary">
+        <span class="en">Across three MoE models, 100 languages and five tasks, reducing the active expert count degrades performance gradually down to 75% retention, then causes sharper losses at small k, especially for low-resource languages. The authors trace the gap to renormalizing surviving expert weights, which inflates the MoE contribution relative to the residual stream. They propose training-free output rescaling and per-token correction. The findings show why an inference-cost reduction assessed mainly on English may conceal disproportionate multilingual quality losses.</span>
+        <span class="zh">研究覆盖3种MoE模型、100种语言及5项任务，发现将活跃专家数削减至保留75%时，性能退化较平缓；当k进一步降低时，性能明显下滑，低资源语言尤其严重。作者将差距归因于对剩余专家权重重新归一化，使MoE输出相对残差流被放大。论文提出无需训练的输出缩放与逐Token校正。这说明，主要依据英语评测的推理降本方案，可能掩盖多语言质量损失的不均衡。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.13263" target="_blank" rel="noopener">
+          <span class="en">VoxNexus-MT-0.6B: Multilingual Translation with Ultra-Low-Bit Weights</span>
+          <span class="zh">VoxNexus-MT-0.6B：采用超低比特权重的多语言翻译模型</span>
+        </a>
+      </h3>
+      <p class="authors">Zihao Wang, Zebiao Zhou</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13263" target="_blank" rel="noopener">arXiv:2612.13263</a> · 2026-12-08T14:25:54Z</p>
+      <p class="summary">
+        <span class="en">VoxNexus-MT-0.6B combines structural compression and quantization-aware training in a 631-million-parameter encoder-decoder for direct translation across 33 languages and script variants. The authors report that Q4_0 approaches BF16 quality, while the SPT1 mixed-precision variant uses 1.016-bit MLP weights and preserves much of the model&#x27;s translation quality. On matched FLORES and WMT24++ language subsets, it exceeds the evaluated open translation models of up to 2B parameters on aggregate automatic metrics. The work links translation quality to storage and mobile deployment, but those metric comparisons do not establish superiority across every language or task.</span>
+        <span class="zh">VoxNexus-MT-0.6B将结构压缩与量化感知训练结合，以6.31亿参数的编码器—解码器支持33种语言及文字变体之间的直接翻译。作者报告，Q4_0的质量接近BF16，而SPT1混合精度版本的MLP权重仅为1.016比特，仍保留了模型的大部分翻译质量。在匹配的FLORES与WMT24++语言子集上，其自动评价指标的汇总成绩超过受测的、最高20亿参数的开源翻译模型。这项工作将翻译质量与存储、移动端部署联系起来，但上述指标比较不能证明其在每种语言或任务上均占优。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Computing</span>
+      <span class="zh">量子计算</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.13434" target="_blank" rel="noopener">
+          <span class="en">Overlapotron: Zero-Shot Molecular Transfer for Quantum State Preparation</span>
+          <span class="zh">Overlapotron：用于量子态制备的分子零样本迁移</span>
+        </a>
+      </h3>
+      <p class="authors">Kouhei Nakaji, Alex Zook, Jérôme F. Gonthier, Alán Aspuru-Guzik</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.13434" target="_blank" rel="noopener">arXiv:2612.13434</a> · 2026-12-08T16:07:39Z</p>
+      <p class="summary">
+        <span class="en">Overlapotron predicts state-preparation circuits for unseen molecules without a target state or per-molecule optimization at test time. A brickwall-circuit model trained on 25,877 QM7 states with at most 88 qubits transfers to QM9 targets spanning 90–112 qubits. Training uses tensor-network overlap calculations against fixed-bond-dimension DMRG matrix product states, extending beyond explicit state-vector training. The approach could reduce repeated classical preparation work for quantum chemistry, while the reported transfer concerns computed target states rather than a demonstrated hardware speedup.</span>
+        <span class="zh">Overlapotron可为未见过的分子预测量子态制备电路，在测试时无需目标态或逐分子优化。一个在25,877个QM7量子态、至多88量子比特规模上训练的砖墙式电路模型，可迁移到90至112量子比特的QM9目标。训练针对固定键维度的DMRG矩阵乘积态，通过张量网络计算重叠，从而扩展到显式态矢量训练所能处理的范围之外。该方法可能减少量子化学中重复的经典制备计算，但所报迁移针对计算生成的目标态，并非硬件加速的实测展示。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-10 01:15 UTC · <a href="../2026-12-10.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-10 01:15 UTC · <a href="../2026-12-10.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
