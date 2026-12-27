@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-26">
+<meta name="edition-date" content="2026-12-27">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Inference moves less data per token — Semi Research 2026-12-26</title>
+<title>Which bits and cache entries matter most? — Semi Research 2026-12-27</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,128 +319,143 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Saturday, December 26, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月26日 星期六</span>
+      <span class="en">Research digest · Sunday, December 27, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月27日 星期日</span>
     </div>
     <h1>
-      <span class="en">Inference moves less data per token</span>
-      <span class="zh">减少推理时每个词元的数据搬运量</span>
+      <span class="en">Which bits and cache entries matter most?</span>
+      <span class="zh">哪些比特和缓存条目最值得保留？</span>
     </h1>
     <p class="dek">
-      <span class="en">One HBM design varies each transfer from 128 bytes to 4 KB, while a flash-based system uses sparse attention to skip cache reads. On edge devices, a compute-in-memory design tracks what changes between passes through the same model block.</span>
-      <span class="zh">一种 HBM 架构可在 128 字节至 4 KB 之间调整单次传输量，另一项研究则利用稀疏注意力减少从高带宽闪存读取缓存的次数。在端侧，研究人员设计了存算一体架构，跟踪模型反复执行同一模块时各轮之间的变化。</span>
+      <span class="en">A low-bit model can stay within one percentage point of its original accuracy while changing 5% to 15% of individual decisions. Studies of quantization and KV cache reuse look at which answers change when inference systems store less data.</span>
+      <span class="zh">模型量化后，整体准确率的变化可能不到 1 个百分点，逐题对照却有 5% 至 15% 的判断发生变化。多项量化与 KV 缓存复用研究追踪了推理系统减少数据存储后，哪些问题的答案会随之改变。</span>
     </p>
     <div class="window">
-      <span class="en">Look-back window: 7 days · 10 paper(s)</span>
-      <span class="zh">回溯窗口: 7天 · 10篇</span>
+      <span class="en">Look-back window: 7 days · 9 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 9篇</span>
     </div>
   </header>
 
-    <section class="area" id="accelerators">
+    <section class="area" id="circuits">
     <h2>
-      <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
-      <span class="zh">AI加速器与存算一体</span>
+      <span class="en">Computer Architecture &amp; Arithmetic</span>
+      <span class="zh">计算机体系结构与算术运算</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.38614" target="_blank" rel="noopener">
-          <span class="en">LoopSlice-CIM reuses intermediate results across repeated passes through an LLM block</span>
-          <span class="zh">LoopSlice-CIM 在大模型的多轮循环计算中复用中间结果</span>
+        <a href="https://arxiv.org/abs/2612.40897" target="_blank" rel="noopener">
+          <span class="en">How many bits does a model need to keep individual decisions stable?</span>
+          <span class="zh">要让模型对单个样本的判断保持稳定，需要多少比特？</span>
         </a>
       </h3>
-      <p class="authors">J. Chen</p>
+      <p class="authors">K. Zhang</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.38614" target="_blank" rel="noopener">arXiv:2612.38614</a> · 2026-12-23T08:54:16Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40897" target="_blank" rel="noopener">arXiv:2612.40897</a> · 2026-12-24T12:30:26Z</p>
       <p class="summary">
-        <span class="en">LoopSlice-CIM cut request latency by 35.7% and decoding latency by 40.1% against dense 8-bit compute-in-memory on Huginn-3.5B with 32 loops. The architecture tracks changes in activations by column and reuses partial results from 4-bit computations. It exploits the tendency of hidden states to converge as the model applies the same weights repeatedly to one token.</span>
-        <span class="zh">在 Huginn-3.5B 循环 32 轮的测试中，与采用 8 位权重的稠密存算一体方案相比，LoopSlice-CIM 将请求延迟降低了 35.7%，解码延迟降低了 40.1%。该架构按列跟踪激活值的变化，并复用 4 位计算的部分结果。模型对同一词元反复应用相同权重时，隐藏状态逐渐趋于稳定，这为跨轮复用创造了条件。</span>
-      </p>
-    </article>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.38637" target="_blank" rel="noopener">
-          <span class="en">Sparse attention lifts long-context throughput on high-bandwidth flash</span>
-          <span class="zh">稀疏注意力提升高带宽闪存系统的长上下文推理吞吐量</span>
-        </a>
-      </h3>
-      <p class="authors">Y. Jang, D. Kim, J. Kung</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.38637" target="_blank" rel="noopener">arXiv:2612.38637</a> · 2026-12-23T09:06:00Z</p>
-      <p class="summary">
-        <span class="en">In a 16-GPU evaluation with a 100 ms target per output token, cluster-based sparse attention raised long-context throughput to 3.33 times baseline for Llama 3.1 405B and 2.61 times for Llama 4 Maverick. The averages cover flash page reads of 1 and 4 microseconds. The authors used real request traces to account for uneven loads across flash planes, which can limit the benefit of reading fewer KV cache entries.</span>
-        <span class="zh">在采用 16 块 GPU、每个输出词元目标耗时为 100 毫秒的评估中，基于聚类的稀疏注意力将 Llama 3.1 405B 和 Llama 4 Maverick 的长上下文吞吐量分别提升至基线的 3.33 倍和 2.61 倍。以上结果为闪存页读取延迟分别设为 1 微秒和 4 微秒时的平均值。研究人员根据真实请求统计各闪存平面的负载分布，因为负载不均会削弱减少 KV 缓存读取带来的收益。</span>
+        <span class="en">The study finds that 5% to 15% of individual decisions can flip after quantization even when overall accuracy changes by less than one percentage point. Fixed-point accumulation isolates the effect of low-bit representation from rounding differences caused by the order of operations. In a preregistered blind test of 80,000 samples, the proposed bit allocation yielded flip rates of 0.486% and 0.483% against a 0.500% target.</span>
+        <span class="zh">研究发现，量化后即使整体准确率的变化不到 1 个百分点，仍可能有 5% 至 15% 的样本出现判断翻转。作者采用定点累加，将低比特表示带来的精度损失与运算顺序引起的舍入差异分离开来。在一项预先注册、包含 8 万个样本的盲测中，按所提方法分配比特后，测得的两组翻转率分别为 0.486% 和 0.483%，均低于 0.500% 的目标值。</span>
       </p>
     </article>
   </section>
-  <section class="area" id="circuits">
+  <section class="area" id="accelerators">
     <h2>
-      <span class="en">Circuits &amp; Architecture</span>
-      <span class="zh">电路与体系结构</span>
+      <span class="en">GPU &amp; NPU Systems</span>
+      <span class="zh">GPU 与 NPU 系统</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.36913" target="_blank" rel="noopener">
-          <span class="en">VG-HBM adjusts transfer size to match weight and KV cache reads</span>
-          <span class="zh">VG-HBM 按权重与 KV 缓存的访问模式调整传输粒度</span>
+        <a href="https://arxiv.org/abs/2612.40988" target="_blank" rel="noopener">
+          <span class="en">REFORGE separates action and item caches for recommendation on NPUs</span>
+          <span class="zh">REFORGE 在 NPU 推荐系统中分别管理行为与物品的 KV 缓存</span>
         </a>
       </h3>
-      <p class="authors">S. Baek, H. Nam, J. Kim, J. H. Ahn</p>
+      <p class="authors">R. Chen, P. Huo, Z. Song, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.36913" target="_blank" rel="noopener">arXiv:2612.36913</a> · 2026-12-22T12:28:34Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40988" target="_blank" rel="noopener">arXiv:2612.40988</a> · 2026-12-24T13:46:23Z</p>
       <p class="summary">
-        <span class="en">VG-HBM switches between reading a full row and selected columns, varying the transfer size from 128 bytes to 4 KB. Full rows keep command and address overhead low when streaming model weights. Selecting columns lets sparse attention fetch just the parts of the KV cache it needs, reducing wasted bandwidth.</span>
-        <span class="zh">VG-HBM 可在整行读取与指定列范围读取之间切换，单次传输量从 128 字节到 4 KB 可调。顺序读取模型权重时，整行传输可降低命令和地址开销。执行稀疏注意力时，按列选取所需的 KV 缓存数据则可减少无效传输，节省带宽。</span>
+        <span class="en">REFORGE reuses similar key-value pairs for recurring actions within short stretches of a user’s history. For the much larger set of items, it places cached data according to user activity and selectively recomputes entries based on cost. The split lets a recommendation service trade NPU compute time against the cost of fetching remote cache entries.</span>
+        <span class="zh">REFORGE 在同一用户的局部历史窗口内，为重复出现的行为复用相似的键值对。对于规模大得多的物品集合，系统根据用户活跃度安排缓存位置，并按成本选择需要重新计算的条目。分开管理两类数据后，生成式推荐服务可以在 NPU 计算开销与远程缓存访问开销之间权衡。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.40755" target="_blank" rel="noopener">
-          <span class="en">A 28 nm processor turns robotic touch into a control response in 4.6 ms</span>
-          <span class="zh">28 纳米灵巧手处理器从感知触碰到作出控制响应仅需 4.6 毫秒</span>
+        <a href="https://arxiv.org/abs/2612.41334" target="_blank" rel="noopener">
+          <span class="en">NumericBridge tracks numerical discrepancies across GPU and NPU software</span>
+          <span class="zh">NumericBridge 追踪 GPU 与 NPU 软件栈之间的数值差异</span>
         </a>
       </h3>
-      <p class="authors">S. Zhang, Z. Chen, T. Ye, et al.</p>
+      <p class="authors">X. Xie, Z. Yu, R. Zhang, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.40755" target="_blank" rel="noopener">arXiv:2612.40755</a> · 2026-12-24T10:55:09Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41334" target="_blank" rel="noopener">arXiv:2612.41334</a> · 2026-12-24T17:56:57Z</p>
       <p class="summary">
-        <span class="en">A 28 nm prototype for robotic hands completed a tactile sensing and control loop in 4.6 ms using 1.4 mJ at 0.9 V and 520 MHz. It monitors contact at 1 kHz and accepts input from vision-based tactile sensors or arrays of touch elements. A reconfigurable data path converts streams into sparse data, cutting on-chip buffering requirements by a factor of 3.3.</span>
-        <span class="zh">一款面向机器人灵巧手的 28 纳米原型芯片在 0.9 V、520 MHz 下完成一次触觉感知与控制循环耗时 4.6 毫秒，耗能 1.4 毫焦。芯片以 1 kHz 的频率监测接触状态，支持视触觉传感器和触觉单元阵列两类输入。可重构数据通路将输入数据流转换为稀疏表示，使片上缓冲容量需求降至原来的约 30%。</span>
+        <span class="en">NumericBridge contributors documented 1,109 cases and validated 279 fixes for numerical discrepancies between GPU and NPU software stacks by December 2026. The framework runs experiments in both environments to trace differences in predictions or parameter updates and test repairs. Contributors submitted 45 changes to 21 upstream projects, of which three changes had been merged.</span>
+        <span class="zh">截至 2026 年 12 月，NumericBridge 社区已记录 1,109 个 GPU 与 NPU 软件栈数值差异案例，并验证了 279 项修复方案。该框架在两套环境中运行实验，追踪预测结果或参数更新出现差异的原因，并测试修复效果。贡献者向 21 个上游项目提交了 45 项修改，其中 3 项已合并。</span>
       </p>
     </article>
   </section>
   <section class="area" id="ai-research">
     <h2>
-      <span class="en">AI Inference Systems</span>
-      <span class="zh">AI 推理系统</span>
+      <span class="en">Inference, Attention &amp; Quantization</span>
+      <span class="zh">模型推理、注意力机制与量化</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.40881" target="_blank" rel="noopener">
-          <span class="en">NDGuard traces inconsistent answers on mobile NPUs to a timing race</span>
-          <span class="zh">NDGuard 将移动 NPU 推理结果不一致的问题追溯到时序竞争</span>
+        <a href="https://arxiv.org/abs/2612.41143" target="_blank" rel="noopener">
+          <span class="en">KV cache reads and writes favor different strategies in looped Transformers</span>
+          <span class="zh">循环式 Transformer 的 KV 缓存读写各有适用策略</span>
         </a>
       </h3>
-      <p class="authors">S. Gupta, G. A. Reddy, A. Muni, et al.</p>
+      <p class="authors">M. Li, X. Li</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.40881" target="_blank" rel="noopener">arXiv:2612.40881</a> · 2026-12-24T12:18:36Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41143" target="_blank" rel="noopener">arXiv:2612.41143</a> · 2026-12-24T15:39:52Z</p>
       <p class="summary">
-        <span class="en">Ten identical GSM8K runs on a Snapdragon 8 Elite scored between 13% and 63% even with greedy decoding. The researchers traced the variation in llama.cpp to a timing race at two handoffs in the Hexagon NPU’s matrix multiplication. A one-line fix restored repeatability across three chip generations, adding 6–10% latency on typical prompts and up to 20% on long ones.</span>
-        <span class="zh">即使采用贪心解码，在骁龙 8 至尊版上以相同配置重复运行 10 次 GSM8K，得分仍在 13% 至 63% 之间波动。研究人员发现，llama.cpp 的结果差异源于 Hexagon NPU 执行矩阵乘法时两处交接环节的时序竞争。修改一行代码后，三代芯片的结果均可复现，代价是常规提示词的推理延迟增加 6% 至 10%，长提示词最多增加 20%。</span>
+        <span class="en">On 1,280 MMLU-Pro questions, one Ouro-1.4B cache policy led another by 4.4 points when both read the model’s original cache but trailed by 8.0 points when each built its own. Even a pass whose keys and values are discarded can alter later writes through the hidden state. In vLLM, sharing a read-only prefix across loop depths sped up prefill by 2.97× and cut memory use from 72 to 24 GiB at 12 passes.</span>
+        <span class="zh">在 1,280 道 MMLU-Pro 试题上，两种策略共用 Ouro-1.4B 原始缓存时，前者领先 4.4 分，改为各自构建缓存后，前者反而落后 8.0 分。即使某轮生成的键值对被丢弃，该轮的隐藏状态仍会影响后续写入。在 vLLM 中，不同循环深度共享只读前缀后，预填充速度提升至原来的 2.97 倍，循环 12 轮时的内存占用从 72 GiB 降至 24 GiB。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.40521" target="_blank" rel="noopener">
-          <span class="en">PlateauTree sizes speculative decoding trees to fit Ascend NPU matrix tiles</span>
-          <span class="zh">PlateauTree 依照昇腾 NPU 的矩阵分块调整推测解码树规模</span>
+        <a href="https://arxiv.org/abs/2612.41318" target="_blank" rel="noopener">
+          <span class="en">A sparse attention indexer cuts output error at a fixed scoring budget</span>
+          <span class="zh">稀疏注意力索引器在相同打分预算下降低输出误差</span>
         </a>
       </h3>
-      <p class="authors">A. E. Yetkin, Huang Zijun, Li Jinxi</p>
+      <p class="authors">G. Li, H. Xu, L. Yang, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.40521" target="_blank" rel="noopener">arXiv:2612.40521</a> · 2026-12-24T07:51:21Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41318" target="_blank" rel="noopener">arXiv:2612.41318</a> · 2026-12-24T17:45:53Z</p>
       <p class="summary">
-        <span class="en">PlateauTree ran at 1.16 to 1.31 times the speed of RecoverSSM-Tree on the Ascend 950DT. It limits the number of speculative tokens to fit the NPU’s matrix tiles and verifies Gated DeltaNet branches in an on-chip buffer. Compared with saving state snapshots, it reduced HBM use for Gated DeltaNet replay by a factor of up to 63.8.</span>
-        <span class="zh">在昇腾 950DT 上，PlateauTree 的运行速度达到 RecoverSSM-Tree 的 1.16 至 1.31 倍。它根据 NPU 的矩阵分块大小限定候选词元数量，并在片上缓冲区中验证 Gated DeltaNet 的各条分支。与保存状态快照的方案相比，Gated DeltaNet 状态回放所需的 HBM 容量最低降至原来的 1/63.8。</span>
+        <span class="en">On 24 held-out LongBench v2 contexts with GLM-5.3, PCLI† reduced mean relative attention output error from 0.162% to 0.035% at the same estimated scoring cost as direct reranking. A few attention heads first identify promising keys. The indexer then restores nonlinear scoring on progressively smaller candidate sets, reserving the most expensive work for the final selection.</span>
+        <span class="zh">在 LongBench v2 留出的 24 段上下文上测试 GLM-5.3 时，PCLI† 在与直接重排序相同的估算打分开销下，将注意力输出的平均相对误差从 0.162% 降至 0.035%。少数注意力头先筛出值得进一步评估的键。随后，索引器对逐步缩小的候选集恢复非线性打分，将开销最大的计算留到最终筛选阶段。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41245" target="_blank" rel="noopener">
+          <span class="en">RankKV revisits which entries survive KV cache compression</span>
+          <span class="zh">RankKV 通过重排序改进 KV 缓存压缩后的条目选择</span>
+        </a>
+      </h3>
+      <p class="authors">G. Wu, Z. Wen</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41245" target="_blank" rel="noopener">arXiv:2612.41245</a> · 2026-12-24T16:50:13Z</p>
+      <p class="summary">
+        <span class="en">RankKV improved answers on prompts that suffered the largest quality losses under H2O and SnapKV while preserving performance on prompts those compressors already handled well. It reranks entries using several criteria and keeps a minimum share of the original selection’s attention score. The extra step requires no model training and can be added to existing cache compressors.</span>
+        <span class="zh">对于使用 H2O 和 SnapKV 压缩缓存后回答质量下降最明显的提示，RankKV 改善了回答质量，同时维持了原本表现良好的提示上的效果。它根据多项指标对条目重新排序，并确保新选出的条目至少保留原集合一定比例的注意力得分。该步骤可直接接入现有缓存压缩器，无需训练模型。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41241" target="_blank" rel="noopener">
+          <span class="en">DuetQ jointly optimizes codebooks and weight assignments for low-bit models</span>
+          <span class="zh">DuetQ 联合优化低比特模型的码本与权重分配</span>
+        </a>
+      </h3>
+      <p class="authors">Z. Gu, Z. Yang, G. Wang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41241" target="_blank" rel="noopener">arXiv:2612.41241</a> · 2026-12-24T16:45:16Z</p>
+      <p class="summary">
+        <span class="en">DuetQ achieved lower perplexity and higher average zero-shot accuracy than competing post-training quantization methods on three language models ranging from 1 billion to 14 billion parameters. It separates continuous layer reconstruction from discrete quantization so that the quantization subproblems can be solved exactly. On diffusion Transformers with 4-bit weights, its images also more closely matched full-precision outputs.</span>
+        <span class="zh">在参数量从 10 亿到 140 亿的三个语言模型上，DuetQ 相比其他训练后量化方法取得了更低的困惑度和更高的平均零样本准确率。该方法将逐层重构的连续优化与离散量化分离，使量化子问题可以精确求解。在权重量化至 4 比特的扩散 Transformer 上，生成图像也更接近全精度模型的输出。</span>
       </p>
     </article>
   </section>
@@ -451,74 +466,32 @@
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://doi.org/10.1002/adfm.80307" target="_blank" rel="noopener">
-          <span class="en">A programmable contact lets one transistor retain n-type, p-type or off states</span>
-          <span class="zh">可编程接触区让单个晶体管断电后仍可保持 n 型、p 型或关断状态</span>
+        <a href="https://arxiv.org/abs/2612.41289" target="_blank" rel="noopener">
+          <span class="en">A surface-potential model captures nonideal behavior in SiC MOS capacitors</span>
+          <span class="zh">基于表面势的模型刻画碳化硅 MOS 电容的非理想特性</span>
         </a>
       </h3>
-      <p class="authors">D. Yeom, M.-S. Kim, Y. Seok, et al.</p>
+      <p class="authors">M. M. Islam, A. A. Jalal, P. Saha, et al.</p>
       
-      <p class="venue"><a href="https://doi.org/10.1002/adfm.80307" target="_blank" rel="noopener">Advanced Functional Materials</a> · 2026-12-23</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41289" target="_blank" rel="noopener">arXiv:2612.41289</a> · 2026-12-24T17:23:28Z</p>
       <p class="summary">
-        <span class="en">Researchers demonstrated an ambipolar transistor with three nonvolatile configurations and an on/off current ratio above 10⁸. A floating gate over the contact region programs the contact polarity, allowing the same device to switch between logic functions. A ternary content-addressable memory cell built with the device achieved a resistance ratio of about 10⁷, four orders of magnitude above earlier single-transistor prototypes.</span>
-        <span class="zh">研究人员展示了一种具有三种非易失配置的双极性晶体管，开关电流比超过 10⁸。接触区上方的浮栅可对接触极性进行编程，使同一器件能在多种逻辑功能之间切换。利用该器件制成的三态内容寻址存储器（TCAM）单元电阻比约为 10⁷，比此前的单晶体管原型高出四个数量级。</span>
+        <span class="en">A surface-potential model shows how interface trap density, fixed oxide charge, terminal impedance and minority-carrier generation lifetime change the capacitance–voltage curves of SiC MOS capacitors. An interactive simulator lets engineers vary these factors individually to investigate why measured curves depart from ideal predictions in SiC CMOS processes.</span>
+        <span class="zh">研究人员建立了表面势模型，展示界面陷阱密度、氧化层固定电荷、端口阻抗和少数载流子产生寿命如何改变碳化硅 MOS 电容的电容–电压曲线。工程师可通过交互式仿真工具逐一调整这些参数，分析碳化硅 CMOS 工艺中实测曲线偏离理想预测的原因。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://doi.org/10.1038/s43246-026-01469-3" target="_blank" rel="noopener">
-          <span class="en">A graded buffer suppresses misoriented grains in ferroelectric Sc₀.₃Al₀.₇N films</span>
-          <span class="zh">组分渐变缓冲层抑制 Sc₀.₃Al₀.₇N 铁电薄膜中的异常取向晶粒</span>
+        <a href="https://arxiv.org/abs/2612.41058" target="_blank" rel="noopener">
+          <span class="en">A phase-field model links interface charge to current in memristive films</span>
+          <span class="zh">相场模型揭示界面电荷对忆阻薄膜电流的影响</span>
         </a>
       </h3>
-      <p class="authors">T. Nguyen, J. Miranda, Y.-J. Cho, et al.</p>
+      <p class="authors">J. F. Sevic</p>
       
-      <p class="venue"><a href="https://doi.org/10.1038/s43246-026-01469-3" target="_blank" rel="noopener">Communications Materials</a> · 2026-12-21</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41058" target="_blank" rel="noopener">arXiv:2612.41058</a> · 2026-12-24T14:33:06Z</p>
       <p class="summary">
-        <span class="en">A compositionally graded buffer brought the fraction of abnormally oriented grains in sputtered Sc₀.₃Al₀.₇N films down to about 1.9%, compared with 15–38% in conventional films. The gradual transition into the scandium-rich layer reduced structural distortion and leakage, enabling ferroelectric switching. Both defects and leakage have limited the use of high-scandium films in memory devices.</span>
-        <span class="zh">加入组分渐变缓冲层后，溅射沉积的 Sc₀.₃Al₀.₇N 薄膜中异常取向晶粒的占比降至约 1.9%，常规薄膜中这一比例为 15% 至 38%。缓冲层使薄膜组分向高钪含量层逐步过渡，减轻结构畸变并降低漏电流，从而实现铁电极化翻转。结构缺陷和漏电一直制约着高钪含量薄膜在存储器件中的应用。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="eda">
-    <h2>
-      <span class="en">Design Automation &amp; Verification</span>
-      <span class="zh">电子设计自动化与验证</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.40530" target="_blank" rel="noopener">
-          <span class="en">StimForge branches verification runs when coverage stalls</span>
-          <span class="zh">StimForge 在验证覆盖率停滞时分支探索新的测试激励</span>
-        </a>
-      </h3>
-      <p class="authors">A. Abdollahi, N. Ashrafi, M. Kamal, M. Pedram</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.40530" target="_blank" rel="noopener">arXiv:2612.40530</a> · 2026-12-24T07:54:24Z</p>
-      <p class="summary">
-        <span class="en">StimForge improved first-attempt pass rates by an average of 6.6 percentage points across eight open models on CVDP-ECov. During training, it reads simulator coverage reports and tries alternative testbenches where progress stalls. Each training design uses at most 66 simulations, and the trained model retains its original inference cost.</span>
-        <span class="zh">在 CVDP-ECov 基准测试中，StimForge 使八个开放模型的首次尝试通过率平均提高了 6.6 个百分点。训练时，系统读取仿真器的覆盖率报告，在覆盖率停止提升的迭代节点尝试不同的测试平台。每个训练设计最多需要 66 次仿真，训练后模型的推理成本保持不变。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="quantum">
-    <h2>
-      <span class="en">Quantum Hardware</span>
-      <span class="zh">量子计算硬件</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.38224" target="_blank" rel="noopener">
-          <span class="en">RESQALE cuts superconducting qubit readout data rates by 57% with 6-bit converters</span>
-          <span class="zh">RESQALE 用 6 位模数转换器将超导量子比特读出数据率降低 57%</span>
-        </a>
-      </h3>
-      <p class="authors">M. Phillips, C. N. Mude, S. Tannu</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.38224" target="_blank" rel="noopener">arXiv:2612.38224</a> · 2026-12-23T03:12:12Z</p>
-      <p class="summary">
-        <span class="en">RESQALE cut the readout data rate by 57% by reducing analog-to-digital converter resolution from 14 bits to 6 bits. The classifier uses the entire signal trace to infer each qubit’s state, making it tolerant of small errors in individual samples. In replays of experimental five-qubit recordings, accuracy fell by 0.14 percentage points at 1,000 ns and 0.31 points at 250 ns.</span>
-        <span class="zh">RESQALE 将模数转换器的分辨率从 14 位降至 6 位，使读出数据率降低了 57%。分类器依据整段信号波形判断每个量子比特的状态，因此能容忍单个采样点的微小误差。回放五量子比特实验记录时，读出时长为 1,000 纳秒和 250 纳秒的分类准确率分别下降了 0.14 和 0.31 个百分点。</span>
+        <span class="en">An extended phase-field model captures how the occupancy of electronic states at a metal–oxide interface changes the barrier to charge transport in a memristive film. It combines contact effects with bulk ion redistribution in a continuum simulation. This lets researchers study how both mechanisms shape current–voltage curves without explicit atomistic calculations of the local density of states.</span>
+        <span class="zh">扩展后的相场模型可以描述金属与氧化物界面上电子态的占据情况如何改变忆阻薄膜中的电荷输运势垒。该模型在连续介质仿真中同时考虑电极接触效应和薄膜体内的离子再分布。研究人员无需在原子尺度上显式计算局域态密度，即可分析两种机制如何共同影响电流–电压曲线。</span>
       </p>
     </article>
   </section>
@@ -546,8 +519,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-26 01:13 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-26 01:13 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-27 01:13 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-27 01:13 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
