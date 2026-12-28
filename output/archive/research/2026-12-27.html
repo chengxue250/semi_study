@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-27">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Which bits and cache entries matter most? — Semi Research 2026-12-27</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-27.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Sunday, December 27, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月27日 星期日</span>
+    </div>
+    <h1>
+      <span class="en">Which bits and cache entries matter most?</span>
+      <span class="zh">哪些比特和缓存条目最值得保留？</span>
+    </h1>
+    <p class="dek">
+      <span class="en">A low-bit model can stay within one percentage point of its original accuracy while changing 5% to 15% of individual decisions. Studies of quantization and KV cache reuse look at which answers change when inference systems store less data.</span>
+      <span class="zh">模型量化后，整体准确率的变化可能不到 1 个百分点，逐题对照却有 5% 至 15% 的判断发生变化。多项量化与 KV 缓存复用研究追踪了推理系统减少数据存储后，哪些问题的答案会随之改变。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 9 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 9篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="circuits">
+    <h2>
+      <span class="en">Computer Architecture &amp; Arithmetic</span>
+      <span class="zh">计算机体系结构与算术运算</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40897" target="_blank" rel="noopener">
+          <span class="en">How many bits does a model need to keep individual decisions stable?</span>
+          <span class="zh">要让模型对单个样本的判断保持稳定，需要多少比特？</span>
+        </a>
+      </h3>
+      <p class="authors">K. Zhang</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40897" target="_blank" rel="noopener">arXiv:2612.40897</a> · 2026-12-24T12:30:26Z</p>
+      <p class="summary">
+        <span class="en">The study finds that 5% to 15% of individual decisions can flip after quantization even when overall accuracy changes by less than one percentage point. Fixed-point accumulation isolates the effect of low-bit representation from rounding differences caused by the order of operations. In a preregistered blind test of 80,000 samples, the proposed bit allocation yielded flip rates of 0.486% and 0.483% against a 0.500% target.</span>
+        <span class="zh">研究发现，量化后即使整体准确率的变化不到 1 个百分点，仍可能有 5% 至 15% 的样本出现判断翻转。作者采用定点累加，将低比特表示带来的精度损失与运算顺序引起的舍入差异分离开来。在一项预先注册、包含 8 万个样本的盲测中，按所提方法分配比特后，测得的两组翻转率分别为 0.486% 和 0.483%，均低于 0.500% 的目标值。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="accelerators">
+    <h2>
+      <span class="en">GPU &amp; NPU Systems</span>
+      <span class="zh">GPU 与 NPU 系统</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40988" target="_blank" rel="noopener">
+          <span class="en">REFORGE separates action and item caches for recommendation on NPUs</span>
+          <span class="zh">REFORGE 在 NPU 推荐系统中分别管理行为与物品的 KV 缓存</span>
+        </a>
+      </h3>
+      <p class="authors">R. Chen, P. Huo, Z. Song, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40988" target="_blank" rel="noopener">arXiv:2612.40988</a> · 2026-12-24T13:46:23Z</p>
+      <p class="summary">
+        <span class="en">REFORGE reuses similar key-value pairs for recurring actions within short stretches of a user’s history. For the much larger set of items, it places cached data according to user activity and selectively recomputes entries based on cost. The split lets a recommendation service trade NPU compute time against the cost of fetching remote cache entries.</span>
+        <span class="zh">REFORGE 在同一用户的局部历史窗口内，为重复出现的行为复用相似的键值对。对于规模大得多的物品集合，系统根据用户活跃度安排缓存位置，并按成本选择需要重新计算的条目。分开管理两类数据后，生成式推荐服务可以在 NPU 计算开销与远程缓存访问开销之间权衡。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41334" target="_blank" rel="noopener">
+          <span class="en">NumericBridge tracks numerical discrepancies across GPU and NPU software</span>
+          <span class="zh">NumericBridge 追踪 GPU 与 NPU 软件栈之间的数值差异</span>
+        </a>
+      </h3>
+      <p class="authors">X. Xie, Z. Yu, R. Zhang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41334" target="_blank" rel="noopener">arXiv:2612.41334</a> · 2026-12-24T17:56:57Z</p>
+      <p class="summary">
+        <span class="en">NumericBridge contributors documented 1,109 cases and validated 279 fixes for numerical discrepancies between GPU and NPU software stacks by December 2026. The framework runs experiments in both environments to trace differences in predictions or parameter updates and test repairs. Contributors submitted 45 changes to 21 upstream projects, of which three changes had been merged.</span>
+        <span class="zh">截至 2026 年 12 月，NumericBridge 社区已记录 1,109 个 GPU 与 NPU 软件栈数值差异案例，并验证了 279 项修复方案。该框架在两套环境中运行实验，追踪预测结果或参数更新出现差异的原因，并测试修复效果。贡献者向 21 个上游项目提交了 45 项修改，其中 3 项已合并。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">Inference, Attention &amp; Quantization</span>
+      <span class="zh">模型推理、注意力机制与量化</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41143" target="_blank" rel="noopener">
+          <span class="en">KV cache reads and writes favor different strategies in looped Transformers</span>
+          <span class="zh">循环式 Transformer 的 KV 缓存读写各有适用策略</span>
+        </a>
+      </h3>
+      <p class="authors">M. Li, X. Li</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41143" target="_blank" rel="noopener">arXiv:2612.41143</a> · 2026-12-24T15:39:52Z</p>
+      <p class="summary">
+        <span class="en">On 1,280 MMLU-Pro questions, one Ouro-1.4B cache policy led another by 4.4 points when both read the model’s original cache but trailed by 8.0 points when each built its own. Even a pass whose keys and values are discarded can alter later writes through the hidden state. In vLLM, sharing a read-only prefix across loop depths sped up prefill by 2.97× and cut memory use from 72 to 24 GiB at 12 passes.</span>
+        <span class="zh">在 1,280 道 MMLU-Pro 试题上，两种策略共用 Ouro-1.4B 原始缓存时，前者领先 4.4 分，改为各自构建缓存后，前者反而落后 8.0 分。即使某轮生成的键值对被丢弃，该轮的隐藏状态仍会影响后续写入。在 vLLM 中，不同循环深度共享只读前缀后，预填充速度提升至原来的 2.97 倍，循环 12 轮时的内存占用从 72 GiB 降至 24 GiB。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41318" target="_blank" rel="noopener">
+          <span class="en">A sparse attention indexer cuts output error at a fixed scoring budget</span>
+          <span class="zh">稀疏注意力索引器在相同打分预算下降低输出误差</span>
+        </a>
+      </h3>
+      <p class="authors">G. Li, H. Xu, L. Yang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41318" target="_blank" rel="noopener">arXiv:2612.41318</a> · 2026-12-24T17:45:53Z</p>
+      <p class="summary">
+        <span class="en">On 24 held-out LongBench v2 contexts with GLM-5.3, PCLI† reduced mean relative attention output error from 0.162% to 0.035% at the same estimated scoring cost as direct reranking. A few attention heads first identify promising keys. The indexer then restores nonlinear scoring on progressively smaller candidate sets, reserving the most expensive work for the final selection.</span>
+        <span class="zh">在 LongBench v2 留出的 24 段上下文上测试 GLM-5.3 时，PCLI† 在与直接重排序相同的估算打分开销下，将注意力输出的平均相对误差从 0.162% 降至 0.035%。少数注意力头先筛出值得进一步评估的键。随后，索引器对逐步缩小的候选集恢复非线性打分，将开销最大的计算留到最终筛选阶段。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41245" target="_blank" rel="noopener">
+          <span class="en">RankKV revisits which entries survive KV cache compression</span>
+          <span class="zh">RankKV 通过重排序改进 KV 缓存压缩后的条目选择</span>
+        </a>
+      </h3>
+      <p class="authors">G. Wu, Z. Wen</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41245" target="_blank" rel="noopener">arXiv:2612.41245</a> · 2026-12-24T16:50:13Z</p>
+      <p class="summary">
+        <span class="en">RankKV improved answers on prompts that suffered the largest quality losses under H2O and SnapKV while preserving performance on prompts those compressors already handled well. It reranks entries using several criteria and keeps a minimum share of the original selection’s attention score. The extra step requires no model training and can be added to existing cache compressors.</span>
+        <span class="zh">对于使用 H2O 和 SnapKV 压缩缓存后回答质量下降最明显的提示，RankKV 改善了回答质量，同时维持了原本表现良好的提示上的效果。它根据多项指标对条目重新排序，并确保新选出的条目至少保留原集合一定比例的注意力得分。该步骤可直接接入现有缓存压缩器，无需训练模型。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41241" target="_blank" rel="noopener">
+          <span class="en">DuetQ jointly optimizes codebooks and weight assignments for low-bit models</span>
+          <span class="zh">DuetQ 联合优化低比特模型的码本与权重分配</span>
+        </a>
+      </h3>
+      <p class="authors">Z. Gu, Z. Yang, G. Wang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41241" target="_blank" rel="noopener">arXiv:2612.41241</a> · 2026-12-24T16:45:16Z</p>
+      <p class="summary">
+        <span class="en">DuetQ achieved lower perplexity and higher average zero-shot accuracy than competing post-training quantization methods on three language models ranging from 1 billion to 14 billion parameters. It separates continuous layer reconstruction from discrete quantization so that the quantization subproblems can be solved exactly. On diffusion Transformers with 4-bit weights, its images also more closely matched full-precision outputs.</span>
+        <span class="zh">在参数量从 10 亿到 140 亿的三个语言模型上，DuetQ 相比其他训练后量化方法取得了更低的困惑度和更高的平均零样本准确率。该方法将逐层重构的连续优化与离散量化分离，使量化子问题可以精确求解。在权重量化至 4 比特的扩散 Transformer 上，生成图像也更接近全精度模型的输出。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="devices">
+    <h2>
+      <span class="en">Devices &amp; Materials</span>
+      <span class="zh">器件与材料</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41289" target="_blank" rel="noopener">
+          <span class="en">A surface-potential model captures nonideal behavior in SiC MOS capacitors</span>
+          <span class="zh">基于表面势的模型刻画碳化硅 MOS 电容的非理想特性</span>
+        </a>
+      </h3>
+      <p class="authors">M. M. Islam, A. A. Jalal, P. Saha, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41289" target="_blank" rel="noopener">arXiv:2612.41289</a> · 2026-12-24T17:23:28Z</p>
+      <p class="summary">
+        <span class="en">A surface-potential model shows how interface trap density, fixed oxide charge, terminal impedance and minority-carrier generation lifetime change the capacitance–voltage curves of SiC MOS capacitors. An interactive simulator lets engineers vary these factors individually to investigate why measured curves depart from ideal predictions in SiC CMOS processes.</span>
+        <span class="zh">研究人员建立了表面势模型，展示界面陷阱密度、氧化层固定电荷、端口阻抗和少数载流子产生寿命如何改变碳化硅 MOS 电容的电容–电压曲线。工程师可通过交互式仿真工具逐一调整这些参数，分析碳化硅 CMOS 工艺中实测曲线偏离理想预测的原因。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41058" target="_blank" rel="noopener">
+          <span class="en">A phase-field model links interface charge to current in memristive films</span>
+          <span class="zh">相场模型揭示界面电荷对忆阻薄膜电流的影响</span>
+        </a>
+      </h3>
+      <p class="authors">J. F. Sevic</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41058" target="_blank" rel="noopener">arXiv:2612.41058</a> · 2026-12-24T14:33:06Z</p>
+      <p class="summary">
+        <span class="en">An extended phase-field model captures how the occupancy of electronic states at a metal–oxide interface changes the barrier to charge transport in a memristive film. It combines contact effects with bulk ion redistribution in a continuum simulation. This lets researchers study how both mechanisms shape current–voltage curves without explicit atomistic calculations of the local density of states.</span>
+        <span class="zh">扩展后的相场模型可以描述金属与氧化物界面上电子态的占据情况如何改变忆阻薄膜中的电荷输运势垒。该模型在连续介质仿真中同时考虑电极接触效应和薄膜体内的离子再分布。研究人员无需在原子尺度上显式计算局域态密度，即可分析两种机制如何共同影响电流–电压曲线。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-27 01:13 UTC · <a href="../2026-12-27.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-27 01:13 UTC · <a href="../2026-12-27.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

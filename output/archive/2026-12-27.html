@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-27">
+<meta name="generator" content="semi-news-daily">
+<title>AI chipmakers rethink how data moves — Semi News 2026-12-27</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Sunday, December 27, 2026</span>
+      <span class="zh">2026年12月27日 星期日</span>
+    </div>
+    <h1>
+      <span class="en">AI chipmakers rethink how data moves</span>
+      <span class="zh">AI 芯片厂商探索数据传输新路径</span>
+    </h1>
+    <p class="dek">
+      <span class="en">SK hynix has started mass production of HBM4E to feed data to accelerators faster. Mythic AI plans to cut the distance data travels by performing analog calculations inside memory.</span>
+      <span class="zh">SK 海力士开始量产 HBM4E，以更快地向加速器传送数据。Mythic AI 则计划直接在存储器内进行模拟计算，缩短数据搬运距离。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory &amp; Storage</span>
+      <span class="zh">内存与存储</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBVeE0yVUJHdFpDS3VkdndDZVRNLW9IdUJaeEEwMnNDeDlvdG5Qd1gwcHVZV2N1N2RoV0dUa0FrQWxZc1dRZUkwSVRNSVRoQ1l4RUYyc1BBN2VsdElkT2xV?oc=5" target="_blank" rel="noopener">
+          <span class="en">SK hynix starts mass production of HBM4E</span>
+          <span class="zh">SK 海力士开始量产 HBM4E</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">SK hynix</span> · 1h ago</span>
+        <span class="zh"><span class="source">SK hynix</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SK hynix says it has completed development of HBM4E and begun mass production. The eight-high stack holds 32 GB and supports a reported 16 Gbps per pin. Major technology customers have begun testing the memory, a key step before they can use it in new AI accelerators.</span>
+        <span class="zh">SK 海力士宣布完成 HBM4E 研发并启动量产。据报道，这款八层堆叠产品的单堆栈容量为 32 GB，每引脚数据速率达 16 Gbps。大型科技企业已开始验证这款内存，这是新一代 AI 加速器采用该产品前的关键环节。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE43cEpwM1ZCTjN0dTJwUTVLblhVUFhFVWpCUXNUeVk1OUhnZUJwVUdxb3BsUDhfTkpESVhCOUp5eTJIbF9MNUs0YXBDM2xPOVhuejRsM3E5bEI1QkVKQUhLWVowVDg?oc=5" target="_blank" rel="noopener">
+          <span class="en">Three in four students offered places in an SK hynix program decline</span>
+          <span class="zh">SK 海力士校企定向培养项目四分之三的录取生放弃入学</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">아시아경제</span> · 25m ago</span>
+        <span class="zh"><span class="source">아시아경제</span> · 25分钟前</span>
+      </div>
+      <p class="summary">
+        <span class="en">South Korea’s Asia Economy reports that 75% of students admitted to a semiconductor program tied to SK hynix declined their places. The paper points to the continued appeal of medical school as a challenge for chipmakers recruiting future engineers through university partnerships.</span>
+        <span class="zh">据韩国《亚洲经济》报道，SK 海力士参与的半导体定向培养项目中，75% 的录取生放弃了入学名额。报道指出，医学专业持续走俏，增加了芯片企业通过校企合作招募未来工程师的难度。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">AI Chip Challengers</span>
+      <span class="zh">AI 芯片新势力</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://spectrum.ieee.org/analog-ai-chips" target="_blank" rel="noopener">
+          <span class="en">Mythic AI plans a 2027 launch for its Vanguard analog accelerator</span>
+          <span class="zh">Mythic AI 计划于 2027 年推出 Vanguard 模拟计算加速器</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">IEEE Spectrum</span> · 10h ago</span>
+        <span class="zh"><span class="source">IEEE Spectrum</span> · 10小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Mythic AI plans to launch Vanguard in 2027 for large language model workloads in data centers. The chip performs analog computations directly in memory, reducing the time and energy spent moving data between memory and logic. Vanguard will test whether an approach explored for low-power edge devices can scale to server workloads.</span>
+        <span class="zh">Mythic AI 计划于 2027 年推出 Vanguard，面向数据中心的大语言模型工作负载。这款芯片直接在存储器内进行模拟计算，可减少数据在存储与逻辑芯片之间传输所耗费的时间和能量。Vanguard 将检验这条此前多用于低功耗边缘设备研究的技术路线能否扩展到服务器场景。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/nvidias-rtx-3090-runs-alibabas-qwen4-35b-ai-at-over-300-tokens-per-second-without-windows-linux-or-cuda-2-6x-faster-than-llama-cpp/" target="_blank" rel="noopener">
+          <span class="en">A single RTX 3090 tops 300 tokens per second on Qwen4 without CUDA</span>
+          <span class="zh">单张 RTX 3090 无需 CUDA 即可运行 Qwen4，速度超过每秒 300 个 token</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 3h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Developer Alexey Fateev reports running Alibaba’s Qwen4-35B-A3B at over 300 tokens per second on one GeForce RTX 3090. His assembly-language engine, llm.asm, runs without Windows, Linux or CUDA. In the reported test it delivered 2.6 times the throughput of llama.cpp on the same GPU.</span>
+        <span class="zh">开发者 Alexey Fateev 称，他在单张 GeForce RTX 3090 上运行阿里巴巴的 Qwen4-35B-A3B，速度超过每秒 300 个 token。他用汇编语言编写的推理引擎 llm.asm 无需 Windows、Linux 或 CUDA 即可运行。据报道，在这项测试中，其吞吐量达到同款 GPU 上 llama.cpp 的 2.6 倍。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/snapdragon-npu-reduces-cpu-usage-local-ai/" target="_blank" rel="noopener">
+          <span class="en">Snapdragon X NPU cuts CPU use from 100% to 21% in local inference test</span>
+          <span class="zh">骁龙 X 本地推理测试中，启用 NPU 后 CPU 占用率从 100% 降至 21%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 7h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Offloading an 8-billion-parameter model to the NPU on a Snapdragon X laptop cut CPU utilization from 100% to 21%. The CPU alone generated tokens slightly faster, but the NPU kept generation speed close while freeing most of the CPU for other applications.</span>
+        <span class="zh">在一台搭载骁龙 X 的笔记本电脑上，将 80 亿参数模型的推理任务交给 NPU 后，CPU 占用率从 100% 降至 21%。单用 CPU 生成 token 略快，但 NPU 在维持相近生成速度的同时，为其他应用腾出了大部分 CPU 资源。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBHUkdSN1BUOTRPN0xUX0Q1cVpNYjVFMmdoak1fd0N5M0RZbmhpNWp5dnhlNG9YM1pzckpMcEFVbkhlLWdHWXZ6SDhVRUg1bzFFR2VRNkZDTUh4dGcxVHVDTFZtTkh1dVd0bl9ObG1UU2dsSnhLNjJzV3NibGZzZw?oc=5" target="_blank" rel="noopener">
+          <span class="en">Analysis puts TSMC’s share of advanced chip production at 90%</span>
+          <span class="zh">分析估计台积电在先进芯片制造市场的份额达 90%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Pluang</span> · 4h ago</span>
+        <span class="zh"><span class="source">Pluang</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">An analysis cited by Pluang puts TSMC’s share of the overall foundry market at 75% and its share of advanced chips at 90%. The gap helps explain why accelerator designers looking for a second supplier have fewer choices at the leading edge.</span>
+        <span class="zh">Pluang 援引的一份分析估计，台积电在全球晶圆代工市场的份额为 75%，在先进芯片制造领域则达 90%。先进制程的市场集中度更高，这也解释了为何加速器设计公司在为尖端芯片寻找第二家代工厂时选择更少。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Export Controls</span>
+      <span class="zh">政策与出口管制</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPSWpyMDlqMURIamVkTU1tWVdXeUVBc0Noc1dIVnlSbW5fSkxmZWxXSHloMlgwcEFJWjJPUjVTVkxLX2xjWUxWdlAyRFJzR1NheTRNQnBEc08yaVVqRUNKQWREWDRHeUpRMWJPdDFhM3V2ekR1QVU0cUt3R2Z1RjVIM0JmMFRCRWUzWGdhcmlPUHJiYU5DYWs2NzAydEdTOC11TGxud2VmLVl4LTdYeW50VkdkX3EyWHVWN0V5alRyQ2o?oc=5" target="_blank" rel="noopener">
+          <span class="en">Japan, South Korea and Europe object to US chip export controls</span>
+          <span class="zh">日本、韩国和欧洲反对美国芯片出口管制措施</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">CGTN</span> · 10h ago</span>
+        <span class="zh"><span class="source">CGTN</span> · 10小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Japan, South Korea and European governments have pushed back against US chip export restrictions, according to CGTN. Their objections complicate efforts to align export rules across countries that supply memory, chipmaking equipment and materials.</span>
+        <span class="zh">据 CGTN 报道，日本、韩国和欧洲多国政府对美国芯片出口限制提出异议。这些国家是存储芯片、半导体设备和材料的重要供应方，分歧将增加各国协调出口管制规则的难度。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxQR05BWFluaG5HeXhYbmh4cVgyYnl3LVdZa2RISkg4OXdwdUV3YzYtWDctbUYxU0dGZG5SNVNYbURQYUpPZHdvZ2JnTXVfb2JUZkxtUk8zVm9ib0t6N0NLcEVMN0F1Q1B2NVotc1ptUTRwb3p6X21kVGxlUG5yZXY3N1k1QV9yZTRaUEp5N3NYV2VFbGNlWDAtVHFWQldSU19kREZmNnkzOGZSd2VrbVB2WlY1R3U4ZndRdEp0VW12enFRTnd0cTFmZVVJMWVGRzJFV1lWYVRWMy3SAd4BQVVfeXFMTmFPZE9BRHQ3dERnVnJwUzJPZjAtUUhRZTlfTE1tbk5QQlBsdWd3MlZoNllZZXJGY19vOHFONnZOZ2xZckQtVXdibzFobWw5dWIzR295VENpZmd1bFA2OVplUGhPVWZ5NlYtTDdxQkZIbjRYSUpmbkZyWnRtekg1NDV1Rkxwa3hmbU1HZWtsT09vVGgzbk9qci1oZDdaU1AzeXpydEdJbnNuOFVtbmZ0ZkItREJwTHVxNENsbThjcDFWZzVDZUpHQ0U4ZHdmajRESmhtbEw3dnI5NDFUUlFn?oc=5" target="_blank" rel="noopener">
+          <span class="en">China’s threat of rare earth curbs raises supply questions for ASML</span>
+          <span class="zh">中国可能限制稀土出口，ASML 零部件供应风险受关注</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Simply Wall St</span> · 2h ago</span>
+        <span class="zh"><span class="source">Simply Wall St</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Simply Wall St examines how threatened Chinese restrictions on rare earths could affect ASML’s lithography supply chain. The risk to delivery schedules depends on which components would be affected and how quickly suppliers could qualify alternative sources.</span>
+        <span class="zh">Simply Wall St 分析了中国可能采取的稀土出口限制措施对 ASML 光刻机供应链的影响。光刻机交付进度是否会受影响，取决于哪些零部件会受到限制，以及供应商需要多长时间才能完成替代货源的认证。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="earnings">
+    <h2>
+      <span class="en">Earnings &amp; Outlook</span>
+      <span class="zh">业绩与展望</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE5VT0F0WU9mOURlX3J2X29KVHBRZkxHV2NWVzloNE1kZHdPVFU4LTR4Nnp4UEdvUU02MlRqQVBBbUZaLUlDY3YtQ0NyZlZScGN4VE9wMnlB?oc=5" target="_blank" rel="noopener">
+          <span class="en">News1 estimates Samsung and SK hynix could earn $1.9 billion a day in Q4</span>
+          <span class="zh">News1 估计三星电子与 SK 海力士第四季度日均营业利润合计可达 19 亿美元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">News1</span> · 2h ago</span>
+        <span class="zh"><span class="source">News1</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">News1 puts combined daily operating profit at Samsung Electronics and SK hynix at about $1.9 billion in its fourth-quarter outlook. The estimate covers both companies as a whole, so it gives no breakdown of how much HBM contributes to their profits.</span>
+        <span class="zh">韩国 News1 在第四季度业绩展望中估计，三星电子与 SK 海力士的日均营业利润合计约为 19 亿美元。该估算采用两家公司的整体业绩口径，无法据此单独计算 HBM 对利润的贡献。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-27 01:13 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-27 01:13 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
