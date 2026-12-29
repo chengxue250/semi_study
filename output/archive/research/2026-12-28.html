@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-28">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Inference systems make room for longer contexts — Semi Research 2026-12-28</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-28.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Monday, December 28, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月28日 星期一</span>
+    </div>
+    <h1>
+      <span class="en">Inference systems make room for longer contexts</span>
+      <span class="zh">推理系统为长上下文腾出显存</span>
+    </h1>
+    <p class="dek">
+      <span class="en">One team moves the KV cache into remote CPU memory while another compresses it to 2 KB per token. For video models, TokenBox keeps compact vision tokens so it can rebuild cache entries when viewers return to the same frames.</span>
+      <span class="zh">有团队将 KV 缓存移至远端 CPU 内存，也有研究将其压缩至每个 token 仅占 2 KB。针对视频模型，TokenBox 保留占用空间较小的视觉 token，以便在重复访问相同画面时重建缓存。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="accelerators">
+    <h2>
+      <span class="en">GPU Systems &amp; Training</span>
+      <span class="zh">GPU 系统与模型训练</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40458" target="_blank" rel="noopener">
+          <span class="en">Rivus approaches local GPU performance with a remote KV cache</span>
+          <span class="zh">Rivus 将 KV 缓存放在远端主机内存，性能接近本地 GPU</span>
+        </a>
+      </h3>
+      <p class="authors">Zhuoran Zhu, Hao Lin, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40458" target="_blank" rel="noopener">arXiv:2612.40458</a> · 2026-12-24T07:12:50Z</p>
+      <p class="summary">
+        <span class="en">Rivus retained 95.4% to 99.7% of local GPU cache performance with the entire KV cache in remote CPU memory. The tests used cached prefixes of 16K to 128K tokens and added 2K to 8K tokens per request. Rivus combines fragmented RDMA transfers and fetches each layer’s data while the GPU computes the prefill, freeing HBM for other work.</span>
+        <span class="zh">Rivus 将全部 KV 缓存放在远端 CPU 内存中，性能仍达到使用 GPU 本地缓存时的 95.4% 至 99.7%。测试中的缓存前缀长度为 16K 至 128K 个 token，每个请求新增 2K 至 8K 个 token。Rivus 将零散的 RDMA 传输合并，并在 GPU 执行预填充计算的同时逐层取回数据，从而腾出 HBM 空间。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40826" target="_blank" rel="noopener">
+          <span class="en">PanPipe schedules long-context training across attention types</span>
+          <span class="zh">PanPipe 为不同注意力机制优化长上下文训练的流水线调度</span>
+        </a>
+      </h3>
+      <p class="authors">Lingyun Zhang, Shixi Yang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40826" target="_blank" rel="noopener">arXiv:2612.40826</a> · 2026-12-24T11:36:50Z</p>
+      <p class="summary">
+        <span class="en">PanPipe sped up long-context training by up to 1.45× over Megatron in tests covering three model architectures and sequences of up to one million tokens. With sparse or hybrid attention, the most expensive sequence chunk can differ between the forward and backward passes. PanPipe estimates both costs at each pipeline stage and adjusts chunk boundaries to shorten the slowest steps.</span>
+        <span class="zh">在涵盖三种模型架构、序列最长达 100 万个 token 的测试中，PanPipe 的长上下文训练速度最高达到 Megatron 的 1.45 倍。采用稀疏或混合注意力时，前向和反向传播中耗时最长的序列分块可能不同。PanPipe 分别估算每个流水线阶段的前向和反向开销，据此调整分块边界，缩短最慢步骤的耗时。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40677" target="_blank" rel="noopener">
+          <span class="en">TorchSpec splits target inference and draft training across GPU pools</span>
+          <span class="zh">TorchSpec 用独立 GPU 资源池运行目标模型推理和草稿模型训练</span>
+        </a>
+      </h3>
+      <p class="authors">Yubo Wang, Yinghui Liu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40677" target="_blank" rel="noopener">arXiv:2612.40677</a> · 2026-12-24T09:41:19Z</p>
+      <p class="summary">
+        <span class="en">TorchSpec streams hidden states from a GPU pool running the target model to a separate pool training the draft model for speculative decoding. For Kimi-K3 at 64K context, the authors found that target weights and draft training state together exceeded per-GPU memory under forward KL loss. Streaming through a bounded buffer lets operators size the pools independently and avoid writing tens of terabytes of hidden states upfront.</span>
+        <span class="zh">TorchSpec 用一个 GPU 资源池运行目标模型推理，将隐藏状态以流式方式传给另一个资源池，用于训练推测解码的草稿模型。作者发现，在 Kimi-K3 的 64K 上下文配置下，使用正向 KL 散度作为损失函数时，目标模型权重和草稿模型训练状态合计超出单卡显存容量。通过容量有限的缓冲区传输数据，既能独立调整两个资源池的规模，也省去了预先写入数十 TB 隐藏状态的步骤。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">Processor Architecture</span>
+      <span class="zh">处理器架构</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41088" target="_blank" rel="noopener">
+          <span class="en">FlowStencil maps stencil computations to Arm SME matrix units</span>
+          <span class="zh">FlowStencil 将网格模板计算映射到 Arm SME 矩阵单元</span>
+        </a>
+      </h3>
+      <p class="authors">Hualun Zhu, Hang Cao, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41088" target="_blank" rel="noopener">arXiv:2612.41088</a> · 2026-12-24T14:58:34Z</p>
+      <p class="summary">
+        <span class="en">FlowStencil uses rolling accumulation to run stencil computations on Arm’s Scalable Matrix Extension (SME). It arranges grid data to match the matrix unit’s outer products, reducing the work needed to shuffle values. Fusing successive time steps also cuts reads and writes of intermediate grids, a recurring cost in simulations and image processing.</span>
+        <span class="zh">FlowStencil 采用滚动累加方式，利用 Arm SME 矩阵单元执行网格模板计算。它按照矩阵单元的外积运算方式排列网格数据，降低数据重排开销。通过融合连续时间步，该方法还能减少中间网格的读写，降低数值模拟和图像处理中的访存开销。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">Inference &amp; KV Caching</span>
+      <span class="zh">模型推理与 KV 缓存</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40502" target="_blank" rel="noopener">
+          <span class="en">A shared 2 KB code holds a token’s KV cache across all layers</span>
+          <span class="zh">跨层共享编码将每个 token 的 KV 缓存压缩至 2 KB</span>
+        </a>
+      </h3>
+      <p class="authors">Lucian Bicsi</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40502" target="_blank" rel="noopener">arXiv:2612.40502</a> · 2026-12-24T07:40:39Z</p>
+      <p class="summary">
+        <span class="en">A shared 2 KB int4 code per token compressed the KV cache by 64× to 72× on Qwen3-4B and Llama-3.1-8B-Instruct while retaining 98.8% to 99.3% of the bf16 score across eight LongBench tasks. A fused Triton kernel reads the code directly, so layers can compute attention without reconstructing full bf16 keys and values. A single 24 GB Nvidia L4 handled up to 64 concurrent 32K-token sequences in the tests.</span>
+        <span class="zh">在 Qwen3-4B 和 Llama-3.1-8B-Instruct 上，跨层共享的 int4 编码将每个 token 的 KV 缓存压缩至 2 KB，压缩比达 64 至 72 倍，在 LongBench 八项任务上保留了 bf16 基线得分的 98.8% 至 99.3%。融合式 Triton 内核直接读取编码，各层无需还原完整的 bf16 键和值即可计算注意力。测试中，单张配备 24 GB 显存的英伟达 L4 最多能并发处理 64 条长度为 32K 个 token 的序列。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40534" target="_blank" rel="noopener">
+          <span class="en">TokenBox reuses vision tokens across video requests</span>
+          <span class="zh">TokenBox 在视频请求之间复用视觉 token</span>
+        </a>
+      </h3>
+      <p class="authors">Jinyeong Lim, Yunheon Lee, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40534" target="_blank" rel="noopener">arXiv:2612.40534</a> · 2026-12-24T07:57:30Z</p>
+      <p class="summary">
+        <span class="en">TokenBox cut mean time to first token by up to 45.6% and delivered up to 1.9× the best baseline’s goodput across four video workloads in vLLM. It divides storage between compact vision tokens and larger KV caches as demand shifts. When requests revisit the same frames, it decides whether to fetch cached keys and values or rebuild them from vision tokens.</span>
+        <span class="zh">在 vLLM 上的四种视频负载测试中，TokenBox 将平均首 token 延迟最多降低了 45.6%，有效吞吐量最高达到最优基线的 1.9 倍。它根据负载变化，在紧凑的视觉 token 和占用空间较大的 KV 缓存之间动态分配存储容量。当请求再次访问相同视频帧时，系统会决定直接读取缓存的键值，还是根据视觉 token 重新计算。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41054" target="_blank" rel="noopener">
+          <span class="en">DualGate probes the KV cache to decide when reasoning can stop</span>
+          <span class="zh">DualGate 探测 KV 缓存，判断何时可提前结束推理</span>
+        </a>
+      </h3>
+      <p class="authors">Deyu Kong, Ping Yu</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41054" target="_blank" rel="noopener">arXiv:2612.41054</a> · 2026-12-24T14:30:06Z</p>
+      <p class="summary">
+        <span class="en">In offline replay with Qwen3.5-9B, DualGate saved 72.1% of tokens on GSM8K, 43.1% on MATH-500 and 13.8% on AIME. It first checks for repetitive reasoning, then probes the KV cache to estimate whether stopping would yield a correct answer. On each benchmark, the lower bound of the paired 95% confidence interval for the accuracy change stayed above −1 percentage point.</span>
+        <span class="zh">在 Qwen3.5-9B 的离线回放测试中，DualGate 在 GSM8K、MATH-500 和 AIME 上分别节省了 72.1%、43.1% 和 13.8% 的 token。它先检测推理过程是否持续重复，再探测 KV 缓存，预测此时停止能否得到正确答案。三项测试中，准确率变化的配对 95% 置信区间下限均高于负 1 个百分点。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40754" target="_blank" rel="noopener">
+          <span class="en">How to spend a fixed reasoning budget on Apple Silicon</span>
+          <span class="zh">在 Apple 芯片上如何分配有限的推理时间</span>
+        </a>
+      </h3>
+      <p class="authors">Sneha Deshmukh</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40754" target="_blank" rel="noopener">arXiv:2612.40754</a> · 2026-12-24T10:54:38Z</p>
+      <p class="summary">
+        <span class="en">Across 11 model configurations on Apple Silicon laptops, generating eight answers in parallel took 2.7 to 6.1 times as long as generating one. Even with that saving, Qwen3 answered more questions correctly on MATH-500 and GPQA-Diamond by using a larger model or reasoning longer than by taking a majority vote in the same time. A two-minute hardware probe predicted decoding speed on three previously unseen Macs with mean errors of 7.5% to 18.8%.</span>
+        <span class="zh">在搭载 Apple 芯片的笔记本电脑上，研究人员测试了 11 种模型配置，并行生成 8 个答案的耗时为生成单个答案的 2.7 至 6.1 倍。尽管并行采样节省了时间，在相同的时间预算下，Qwen3 使用更大模型或延长单次推理时间，在 MATH-500 和 GPQA-Diamond 上答对的题目仍比多数投票更多。研究人员用两分钟的硬件测试预测三台未参与建模的 Mac 的解码速度，平均误差为 7.5% 至 18.8%。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-28 01:11 UTC · <a href="../2026-12-28.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-28 01:11 UTC · <a href="../2026-12-28.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
