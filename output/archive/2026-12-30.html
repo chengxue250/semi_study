@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-30">
+<meta name="generator" content="semi-news-daily">
+<title>AI buyers book next year’s memory supply — Semi News 2026-12-30</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Wednesday, December 30, 2026</span>
+      <span class="zh">2026年12月30日 星期三</span>
+    </div>
+    <h1>
+      <span class="en">AI buyers book next year’s memory supply</span>
+      <span class="zh">AI 芯片大客户提前锁定明年 HBM 产能</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Micron has reportedly sold out of its 2027 HBM capacity, and Nvidia and Google could account for three quarters of global demand. SK hynix is starting production of 32 GB HBM4E stacks as chip designers look for ways to fit more memory next to the processor.</span>
+      <span class="zh">据报道，美光 2027 年的 HBM 产能已被订满，英伟达和谷歌两家或将占全球 HBM 需求的四分之三。SK 海力士开始生产单堆栈容量为 32 GB 的 HBM4E，芯片设计团队也在探索如何在处理器附近集成更多存储器。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory &amp; Storage</span>
+      <span class="zh">存储器与存储系统</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE4yeUxid2VFbHJ1VjhXeXlLU2thNjJkWWxocElxZzlmSnRYSjhJRXhlSVV1bFo5X2tCdWRVVDhVLUF5NUlOcFlycTNJbmI5RGxtX3lTVjBjSzF5VnVjbjdFQ2p4OGJqQWFSMmpwNTBjZDU3dXZiZFE?oc=5" target="_blank" rel="noopener">
+          <span class="en">Micron’s 2027 HBM capacity is reportedly fully booked</span>
+          <span class="zh">据报美光 2027 年 HBM 产能已被订满</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">BigGo Finance</span> · 37m ago</span>
+        <span class="zh"><span class="source">BigGo Finance</span> · 37分钟前</span>
+      </div>
+      <p class="summary">
+        <span class="en">BigGo Finance reports that Micron has sold out of its 2027 high-bandwidth memory capacity. It projects that Nvidia and Google together will account for 75% of global HBM demand next year. That concentration gives the two companies’ accelerator rollout schedules an outsized influence on how much memory other buyers can secure.</span>
+        <span class="zh">据 BigGo Finance 报道，美光 2027 年高带宽存储器（HBM）产能已被全部预订。该媒体预计，英伟达和谷歌两家将占明年全球 HBM 需求的 75%。需求高度集中，两家公司的加速器交付节奏将直接影响其他买家能拿到多少货。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNlVGblpMZ01DQVVDZ2tORXRIc1hwbjZNSC1GYXp3OWpiQllFWXBhcTZ0ZUpDMHZ5eVdaSFM4MmVoVEF0dUtoMUZpb3lwdWM0cHlzNXU5OENTN1lkZ3dqbWZKSnNkWXhyUHlLR0JkVFoySkNfRHlnTVluY3QyNERxMDlyaUdXN2VwaTF5YjBidEM4VG5RZFp1UmNwdVIxTWhXY1hSR0FoQW51UQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">SK hynix starts production of 32 GB HBM4E stacks</span>
+          <span class="zh">SK 海力士开始生产单堆栈 32 GB 的 HBM4E</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Razón y Saber</span> · 52m ago</span>
+        <span class="zh"><span class="source">Razón y Saber</span> · 52分钟前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SK hynix has begun producing HBM4E for AI chips at 32 GB per stack, according to Razón y Saber. At that density, a package with eight stacks would hold 256 GB of memory. The actual capacity of each accelerator will depend on how many stacks its designers include.</span>
+        <span class="zh">据 Razón y Saber 报道，SK 海力士已开始生产面向 AI 芯片的 HBM4E，单堆栈容量为 32 GB。按此计算，若在一个封装内集成 8 个堆栈，总容量可达 256 GB。具体加速器的显存容量取决于设计采用的堆栈数量。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE1rYUtNN1B4a096ZURNb2x4ajI0cEgzcjhjSElHN09aTkpoNkZHLVZmN0cxbWRYWVphcWliOUJndnFwbkdfLWduVUljeFBwa3JONmNSdlRhMUxBYnVoODNRNjJuTjhBUmlHY1FjajBB?oc=5" target="_blank" rel="noopener">
+          <span class="en">TSMC reportedly plans a record $80 billion capital budget for 2027</span>
+          <span class="zh">据报台积电拟将 2027 年资本支出增至创纪录的 800 亿美元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Crypto Briefing</span> · 9h ago</span>
+        <span class="zh"><span class="source">Crypto Briefing</span> · 9小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TSMC is planning $80 billion in capital spending for 2027, according to a Commercial Times report cited by Crypto Briefing. If approved, the budget would set a company record. How much new wafer capacity it buys will depend on the split between building fabs and equipping them.</span>
+        <span class="zh">据 Crypto Briefing 援引《工商时报》报道，台积电计划在 2027 年投入 800 亿美元资本支出。若获批准，这笔预算将创下公司纪录。最终能新增多少晶圆产能，还要看资金在厂房建设和设备采购之间如何分配。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQMURFZ0pYUzJfVTBfeTJoMHBWTVJLTW00UHBFUmZYVDdYRGhKVEM3UUQ4aDM5ZVNPYjRzSlNCR1BjbGIwS19tQnl0ZDl6NHNfOHp0SDFQbDRGQjlyU2Nsc2xMaFM5czQ4X1VHTHZCRC1VaUlVM05nX21CLWRiNjBkdFp2NWpEa0JfRm9TOUtjYTVKVkJsR0xzQWJCR0ZJcE9hck9xN0lySWNjOVVVSlZv?oc=5" target="_blank" rel="noopener">
+          <span class="en">Samsung plans a $330 million expansion in Austin</span>
+          <span class="zh">三星计划斥资 3.3 亿美元扩建奥斯汀基地</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Community Impact</span> · 4h ago</span>
+        <span class="zh"><span class="source">Community Impact</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Samsung plans to spend $330 million expanding its Austin operations and has secured a $3.3 million grant from Texas, Community Impact reports. The state grant covers 1% of the planned investment, leaving $326.7 million to be financed from other sources.</span>
+        <span class="zh">据 Community Impact 报道，三星计划投资 3.3 亿美元扩建奥斯汀基地，已获得得州政府 330 万美元补助。该补助占计划投资额的 1%，其余 3.267 亿美元仍需通过其他渠道筹措。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxQNVdnbzh1d0ZpeUg3YWNCWXVhV3ZDZ0ktNUp2VkdNQndCQkdWR29JMkxXSjFtZHZfNXE0ajBQSUg0ZUVfRVFfSGgwVTUyeTRjcVNvX0NyYTZaT0I2NmptUGpxLUhaeU44anJuNUU4Z2xZY05aRVVOd2ZFaFRJeG9Ib1lEUmNhSHBKcFVfbkJmd3JUUUhYMVpDRjNxMW4tVy1La2dqdC1DSTA2TlU3ZFpScDBkdk53R09HVElFVUJ5VWFzak9VeHZrZlNNUEI1THJiQUtF?oc=5" target="_blank" rel="noopener">
+          <span class="en">IntMOSAIC proposes mounting 48 DRAM dies on edge above a GPU</span>
+          <span class="zh">IntMOSAIC 提出在 GPU 上方竖排 48 颗 DRAM 裸片</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Hardware Busters</span> · 6h ago</span>
+        <span class="zh"><span class="source">Hardware Busters</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">IntMOSAIC proposes standing 48 DRAM dies on edge to fit 336 GB of memory above a GPU. The prototype uses dummy silicon, so the figure describes the proposed layout’s capacity. A working memory assembly would still need to demonstrate bandwidth and heat dissipation.</span>
+        <span class="zh">IntMOSAIC 方案将 48 颗 DRAM 裸片竖立排布，设计目标是在 GPU 上方集成 336 GB 存储器。现有原型采用无功能的硅片模型，336 GB 是按布局推算的容量。带宽和散热表现仍有待功能样品验证。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai" target="_blank" rel="noopener">
+          <span class="en">Moore Threads unveils the S180 GPU with 96 GB for local AI</span>
+          <span class="zh">摩尔线程发布配备 96 GB 显存的 S180，面向本地 AI 推理</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 5h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Moore Threads unveiled the S180 graphics card with 96 GB of VRAM and claims gaming and compute performance comparable to Nvidia’s RTX 5080. For local inference, the memory capacity determines how much room a model’s weights leave for the growing attention cache. The performance comparison awaits independent benchmarks.</span>
+        <span class="zh">摩尔线程发布配备 96 GB 显存的 S180 显卡，称其游戏和计算性能可与英伟达 RTX 5080 相当。对本地推理而言，显存容量决定了加载模型权重后还有多少空间可供不断增长的 KV 缓存使用。性能对比仍有待独立测试验证。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">AI Chip Challengers</span>
+      <span class="zh">AI 芯片新锐</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/a-33x-efficiency-gain-without-nvidias-cuda-chokehold-a-new-gpnpu-hybrid-ai-chip-cuts-memory-traffic-by-99-6-using-opencl/" target="_blank" rel="noopener">
+          <span class="en">Three Korean chip designers target 64 TOPS in a fanless edge processor</span>
+          <span class="zh">韩国三家芯片设计公司瞄准 64 TOPS 无风扇边缘处理器</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 5h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">HyperVisualAI, SiliconArts and Neowine are developing an OpenCL-based hybrid GPU and NPU architecture for FLINT, a planned 64 TOPS fanless edge processor. The team claims its SRAM-based Direct Fusion Cache cuts external memory traffic by 99.6%. Keeping intermediate data on chip could reduce the power spent moving it to and from DRAM.</span>
+        <span class="zh">HyperVisualAI、SiliconArts 和 Neowine 正联合开发基于 OpenCL 的 GPU 与 NPU 混合架构，计划用于算力达 64 TOPS 的无风扇边缘处理器 FLINT。团队称，基于 SRAM 的 Direct Fusion Cache 可将片外存储器数据传输量降低 99.6%。将中间数据保留在片上，有助于减少往返 DRAM 的数据搬运功耗。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Process Technology &amp; Design Tools</span>
+      <span class="zh">工艺技术与设计工具</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.eetasia.com/cea-leti-reports-ferroelectric-memory-reliability-and-400c-cmos-integration-advances/" target="_blank" rel="noopener">
+          <span class="en">CEA-Leti studies ferroelectric aging and 400°C CMOS integration</span>
+          <span class="zh">CEA-Leti 研究铁电电容退化与 400°C CMOS 集成工艺</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times Asia</span> · 1h ago</span>
+        <span class="zh"><span class="source">EE Times Asia</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">At IEDM 2026, CEA-Leti reported on degradation in hafnium zirconium oxide (HZO) capacitors and on laser annealing for sequential CMOS integration at 400°C. The first study examines what limits ferroelectric memory lifetime. The second explores how to process an upper transistor layer while limiting heat exposure in the circuitry underneath.</span>
+        <span class="zh">CEA-Leti 在 IEDM 2026 上报告了两项研究，分别探讨氧化铪锆（HZO）电容的退化机制，以及用于 400°C 顺序集成 CMOS 工艺的激光退火技术。前者研究制约铁电存储器寿命的因素。后者探索如何在加工上层晶体管时减少下层电路受到的热影响。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.eetasia.com/cadence-advances-agentic-ai-with-domain-specialized-models-and-eda-tools/" target="_blank" rel="noopener">
+          <span class="en">Cadence connects AI agents to RTL generation, verification and debug tools</span>
+          <span class="zh">Cadence 将 AI 智能体接入 RTL 生成、验证与调试工具</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times Asia</span> · 1h ago</span>
+        <span class="zh"><span class="source">EE Times Asia</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Cadence is combining chip design models, AI agents and EDA tools in a framework that coordinates RTL generation, verification and debugging. Linking these steps would let an agent use verification failures to guide the next round of RTL edits.</span>
+        <span class="zh">Cadence 将芯片设计专用模型、AI 智能体和 EDA 工具整合到同一框架中，协调 RTL 生成、验证与调试。打通这些环节后，智能体就能根据验证失败的反馈，确定下一轮需要修改的 RTL 代码。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Export Controls</span>
+      <span class="zh">政策与出口管制</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPeEpnZUdzbFRjR2Q2cGNxMU5pNUlnUFVFemFsc3ZKVXpFdkFtU2JicEg2UkxMcFBsUzM2N3hiOXp3R3pDQkVpb2RybWFOWVp1YlRsc1RhSFptekw5WU5sZmtqb1VKQkh1ajlkRFJOZmJaWkRvV21aVlpRa19GTmZkVm1Ma3FobEhrYWhJdF9LZ1ZWNGZVaGZpR2llc3ZTWGVJVlJhbUhyS0ZlRk9nelBz?oc=5" target="_blank" rel="noopener">
+          <span class="en">Trump says he will neither sign nor veto China AI chip export bill</span>
+          <span class="zh">特朗普称对限制 AI 芯片出口中国的法案既不签署也不否决</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">WinBuzzer</span> · 4h ago</span>
+        <span class="zh"><span class="source">WinBuzzer</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Trump said he would neither sign nor veto a bill restricting AI chip exports to China, WinBuzzer reports. His stated position leaves open a path for the bill to become law without his signature, keeping tighter controls in prospect for chip suppliers.</span>
+        <span class="zh">据 WinBuzzer 报道，特朗普表示，对限制美国向中国出口 AI 芯片的法案，他既不会签署，也不会否决。这意味着法案仍有可能在总统未签字的情况下成为法律，芯片供应商仍需为出口管制收紧做准备。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTFBqWkJMNmFsRWFNLW5wLXBOcWQtUUhJQjZCUXo2bHVta0FsTTV0MW1LeThsOVFNUmozbWthWHVtbHIwMXprVTFkYzFYYnRZOW5ObUtvckJhS25abTByTHAxdnB3?oc=5" target="_blank" rel="noopener">
+          <span class="en">Thailand seeks US talks over stalled advanced chip shipments</span>
+          <span class="zh">先进芯片交付受阻，泰国拟与美国磋商</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Nation Thailand</span> · 1h ago</span>
+        <span class="zh"><span class="source">Nation Thailand</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Thailand plans talks with the United States over stalled shipments of advanced chips, Nation Thailand reports. Until deliveries resume, Thai buyers face uncertainty over when they can install and test systems that depend on those chips.</span>
+        <span class="zh">据《泰国民族报》报道，泰国计划就先进芯片交付受阻一事与美国磋商。在供货恢复之前，泰国买家难以确定依赖这批芯片的系统何时能开始安装和测试。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-30 01:12 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-30 01:12 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

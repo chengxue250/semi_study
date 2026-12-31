@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2026-12-30">
+<meta name="edition-date" content="2026-12-31">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Inference engines reuse more of what GPUs already hold — Semi Research 2026-12-30</title>
+<title>Inference systems reuse work across prompts and actions — Semi Research 2026-12-31</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,16 +319,16 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Wednesday, December 30, 2026</span>
-      <span class="zh">研究摘要 · 2026年12月30日 星期三</span>
+      <span class="en">Research digest · Thursday, December 31, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月31日 星期四</span>
     </div>
     <h1>
-      <span class="en">Inference engines reuse more of what GPUs already hold</span>
-      <span class="zh">推理引擎更充分地复用显存中的数据</span>
+      <span class="en">Inference systems reuse work across prompts and actions</span>
+      <span class="zh">推理系统跨提示词和操作步骤复用计算结果</span>
     </h1>
     <p class="dek">
-      <span class="en">Two speculative decoding studies show how a draft model can read distant passages from the target model’s KV cache. SpliceServe takes reuse across requests, letting a document change position without repeating its entire prefill.</span>
-      <span class="zh">两项投机解码研究展示了草稿模型如何借助目标模型的 KV 缓存读取远处的文本。SpliceServe 则支持跨请求复用缓存，即使文档在上下文中的位置改变，也能省去对整篇文档的重复预填充。</span>
+      <span class="en">Several papers examine which parts of a previous model pass are worth keeping. Shared document states can save repeated processing, while refreshing a small fraction of cached entries can correct retrieval errors.</span>
+      <span class="zh">多篇论文探讨模型前一次计算的哪些结果值得保留。共享文档的中间状态可以减少重复计算，而选择性刷新少量缓存条目则有助于纠正检索错误。</span>
     </p>
     <div class="window">
       <span class="en">Look-back window: 7 days · 8 paper(s)</span>
@@ -338,139 +338,151 @@
 
     <section class="area" id="accelerators">
     <h2>
-      <span class="en">AI Accelerators &amp; Low-Precision Computing</span>
-      <span class="zh">AI 加速器与低精度计算</span>
+      <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
+      <span class="zh">AI 加速器与存算一体</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.45276" target="_blank" rel="noopener">
-          <span class="en">MXpand stores weights at 4.25 bits and computes in MXFP6</span>
-          <span class="zh">MXpand 以平均 4.25 比特存储权重，用 MXFP6 执行计算</span>
+        <a href="https://arxiv.org/abs/2612.46785" target="_blank" rel="noopener">
+          <span class="en">REDKNOT-MLA reuses model states across different agent prompts</span>
+          <span class="zh">REDKNOT-MLA 在不同智能体提示词之间复用模型状态</span>
         </a>
       </h3>
-      <p class="authors">I. Colbert, R. Swann, V. Egiazarian, et al.</p>
+      <p class="authors">Yang Liu, Junhao Hu, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.45276" target="_blank" rel="noopener">arXiv:2612.45276</a> · 2026-12-28T18:04:44Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.46785" target="_blank" rel="noopener">arXiv:2612.46785</a> · 2026-12-29T15:20:04Z</p>
       <p class="summary">
-        <span class="en">MXpand uses a spare bit in each group’s scale to choose between two 4-bit codebooks drawn from FP6 values. It retains MXFP4’s average storage cost of 4.25 bits per weight and unpacks the indices into native MXFP6 operands. On AMD’s Instinct MI355X, MXFP6 and MXFP4 have the same peak throughput, so the design expands the choice of weight values without lowering the arithmetic throughput ceiling.</span>
-        <span class="zh">MXpand 借用每组缩放因子中的一个空闲位，在两套由 FP6 数值构成的 4 比特码本之间切换。该格式保留了 MXFP4 平均每个权重 4.25 比特的存储开销，运算时将索引展开为原生 MXFP6 操作数。AMD Instinct MI355X 的 MXFP6 与 MXFP4 峰值吞吐量相同，因此该设计在维持理论计算吞吐量上限的同时，扩大了权重可选值的范围。</span>
+        <span class="en">REDKNOT-MLA lets DeepSeek-V4.1-Flash reuse intermediate states when agents read the same files or tool outputs after different role prompts. The authors found that shared content accounted for 44–69% of prefill tokens missed by exact-prefix caching and 54–87% on the critical path. They deployed the runtime on clusters of eight Huawei Ascend 950DT NPUs.</span>
+        <span class="zh">REDKNOT-MLA 让使用不同角色提示词的智能体在读取相同文件或工具输出时，能够复用 DeepSeek-V4.1-Flash 的中间状态。研究发现，在精确前缀缓存未命中的预填充 token 中，可跨前缀共享的内容占 44% 至 69%，在任务关键路径上占比更达 54% 至 87%。团队将该运行时部署在由 8 颗华为昇腾 950DT NPU 组成的集群上。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.45225" target="_blank" rel="noopener">
-          <span class="en">GreenEdge tests CPU and NPU inference with two multispectral cameras</span>
-          <span class="zh">GreenEdge 测试双多光谱相机下的 CPU 与 NPU 边缘推理</span>
+        <a href="https://arxiv.org/abs/2612.46560" target="_blank" rel="noopener">
+          <span class="en">A compact generator replaces full codebooks for visual tokens</span>
+          <span class="zh">紧凑生成矩阵替代视觉 token 的完整码本</span>
         </a>
       </h3>
-      <p class="authors">P. S. Rathore, S. Mora, P. Rathore</p>
+      <p class="authors">Wenxin Li, Anzhe Jiang, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.45225" target="_blank" rel="noopener">arXiv:2612.45225</a> · 2026-12-28T17:41:40Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.46560" target="_blank" rel="noopener">arXiv:2612.46560</a> · 2026-12-29T13:18:00Z</p>
       <p class="summary">
-        <span class="en">GreenEdge’s dual-camera NPU configuration achieved the highest combined throughput in the study at 9.79 frames per second, with higher latency. All single- and dual-camera configurations completed a 60-minute stress test without process failures. For vegetation monitoring, the results distinguish how many frames the device can process from how quickly it returns each result.</span>
-        <span class="zh">在 GreenEdge 的测试中，双相机搭配 NPU 的配置总吞吐量最高，达到每秒 9.79 帧，但延迟也有所增加。所有单相机和双相机配置均通过了 60 分钟连续压力测试，期间没有进程崩溃。对植被监测设备而言，选型时需要分别考察单位时间能处理的帧数和单帧结果的返回时间。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="circuits">
-    <h2>
-      <span class="en">Interconnects &amp; Architecture</span>
-      <span class="zh">互连与体系结构</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://arxiv.org/abs/2612.45381" target="_blank" rel="noopener">
-          <span class="en">Bandwidth limits for AllGatherV, AllReduce and Scan</span>
-          <span class="zh">AllGatherV、AllReduce 与 Scan 集合通信的带宽上限</span>
-        </a>
-      </h3>
-      <p class="authors">R. Yang</p>
-      
-      <p class="venue"><a href="https://arxiv.org/abs/2612.45381" target="_blank" rel="noopener">arXiv:2612.45381</a> · 2026-12-28T18:58:18Z</p>
-      <p class="summary">
-        <span class="en">Yang derives achievable maximum bandwidths for AllGatherV, AllReduce and Scan, three collective operations used in distributed computing. The paper shows where schedules based solely on spanning trees fall short and introduces graphs that represent both merging and copying data. The bounds give designers a way to measure how much bandwidth a communication schedule leaves unused.</span>
-        <span class="zh">Yang 推导出分布式计算中 AllGatherV、AllReduce 和 Scan 三种集合通信操作可达到的最大带宽。论文指出了仅依赖生成树的调度方案在哪些情况下无法达到最优带宽，并引入可同时描述数据合并与复制的图模型。设计人员可据此量化通信调度方案还有多少带宽利用潜力。</span>
+        <span class="en">A non-orthogonal binary quantizer generates 2ᵇ possible D-dimensional codewords from a D × b matrix for b-bit visual tokens. This makes parameter storage grow linearly with bit width while allowing codewords to follow different scales in different directions. During training, the GPU solver uses Tensor Core matrix multiplications to evaluate all 1,024 states of each 10-bit block.</span>
+        <span class="zh">研究团队提出非正交二进制量化方法，用一个 D × b 矩阵为 b 位视觉 token 生成 2ᵇ 个可能的 D 维码字。参数存储量随位宽线性增长，码字在不同方向上也可采用不同尺度。训练时，GPU 求解器通过 Tensor Core 矩阵乘法，遍历每个 10 位分块的全部 1,024 种状态。</span>
       </p>
     </article>
   </section>
   <section class="area" id="ai-research">
     <h2>
-      <span class="en">Model Adaptation &amp; Inference Systems</span>
-      <span class="zh">模型适配与推理系统</span>
+      <span class="en">AI Research &amp; Inference Systems</span>
+      <span class="zh">AI 研究与推理系统</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.45079" target="_blank" rel="noopener">
-          <span class="en">LEND lets a draft model trained on 4K tokens read a 1M-token context</span>
-          <span class="zh">LEND 让仅用 4K 长度训练的草稿模型读取百万 token 上下文</span>
+        <a href="https://arxiv.org/abs/2612.46915" target="_blank" rel="noopener">
+          <span class="en">Selective KV cache refresh corrects misreads in multi-hop reasoning</span>
+          <span class="zh">选择性刷新 KV 缓存可纠正多跳推理中的信息误读</span>
         </a>
       </h3>
-      <p class="authors">X. Lin, J. Wang, K.-C. Wu, et al.</p>
+      <p class="authors">Jiwei Fang, Zhirui Fang, Xiu Li</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.45079" target="_blank" rel="noopener">arXiv:2612.45079</a> · 2026-12-28T16:05:45Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.46915" target="_blank" rel="noopener">arXiv:2612.46915</a> · 2026-12-29T16:44:55Z</p>
       <p class="summary">
-        <span class="en">LEND lets a draft model trained on sequences of up to 4K tokens use contexts of up to 1M tokens while keeping its own KV cache fixed in size. Frozen copies of one group of target attention heads read distant context from the target’s cache. With Qwen3.5-4B on 20 long-input datasets, LendSpark averaged 4.91 accepted tokens per step, versus 1.87 for DSpark and 3.73 for DSpark with long-context training.</span>
-        <span class="zh">LEND 让训练序列最长仅为 4K token 的草稿模型利用长达 100 万 token 的上下文，同时保持自身 KV 缓存大小不变。它从目标模型复制一组注意力头并冻结其参数，用这组头读取目标模型缓存中的远距离信息。以 Qwen3.5-4B 为目标模型时，LendSpark 在 20 个长输入数据集上平均每步有 4.91 个 token 被接受，原版 DSpark 和经过长上下文训练的 DSpark 分别为 1.87 和 3.73 个。</span>
+        <span class="en">Across four reasoning models, adding more candidate facts cut multi-hop accuracy by 10.4–24.0 percentage points. Refreshing keys and values across all layers for just 0.23% of cache rows and replaying the subsequent sequence corrected 86.6% of misreads without enlarging the cache. Overwriting entries without replay corrected only 3.1%, making replay cost a key constraint for deployment.</span>
+        <span class="zh">在四个推理模型上，增加候选事实数量使多跳推理准确率下降了 10.4 至 24.0 个百分点。研究人员仅对 0.23% 的缓存行刷新各层的键和值，再重新计算后续序列，就在不增加缓存容量的情况下纠正了 86.6% 的误读。仅原位改写缓存而不重算后续序列时，纠错率只有 3.1%，因此重算开销成为部署时的关键制约。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.45354" target="_blank" rel="noopener">
-          <span class="en">DSparse retrieves up to 32 KV entries per speculative decoding round</span>
-          <span class="zh">DSparse 每轮投机解码最多检索 32 个 KV 条目</span>
+        <a href="https://arxiv.org/abs/2612.47105" target="_blank" rel="noopener">
+          <span class="en">EchoCUA uses screen update delays to accelerate computer-use agents</span>
+          <span class="zh">EchoCUA 利用界面刷新等待时间加速电脑操作智能体</span>
         </a>
       </h3>
-      <p class="authors">J. Fan, M. Xiao, J. Liu, et al.</p>
+      <p class="authors">Xiangru Jian, Zhiang Wu, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.45354" target="_blank" rel="noopener">arXiv:2612.45354</a> · 2026-12-28T18:48:13Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.47105" target="_blank" rel="noopener">arXiv:2612.47105</a> · 2026-12-29T18:18:49Z</p>
       <p class="summary">
-        <span class="en">DSparse increased the mean number of tokens accepted per round of greedy decoding by 14.9% to 21.2% over DFlash 2 across three target models. Four attention heads selected offline locate earlier passages likely to match the continuation. The drafter combines its local window with at most 32 KV entries per round, giving it access to recurring text without retaining the full hidden-state history.</span>
-        <span class="zh">在三个目标模型上，DSparse 在贪心解码时每轮平均被接受的 token 数比 DFlash 2 提高了 14.9% 至 21.2%。研究团队离线选出四个注意力头，用于定位与后续生成内容可能匹配的历史片段。草稿模型每轮在局部窗口之外最多读取 32 个 KV 条目，无需保留完整的历史隐藏状态就能利用重复出现的文本。</span>
+        <span class="en">EchoCUA cut end-to-end task time by 39.7–53.8% against an autoregressive baseline on OSWorld and MobileWorld while maintaining the same task success rate. It combines fragments of earlier responses with draft-model predictions for verification in one pass. While the interface updates, the GPU processes shared context and starts speculative inference on candidate screenshots.</span>
+        <span class="zh">在 OSWorld 和 MobileWorld 上，EchoCUA 相比自回归基线将端到端任务耗时缩短了 39.7% 至 53.8%，并保持了原有的任务成功率。它将历史回复片段与草稿模型的预测合并，一次前向计算即可完成验证。等待界面刷新时，GPU 会预先处理共享上下文，并对候选截图启动推测推理。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.45125" target="_blank" rel="noopener">
-          <span class="en">SpliceServe reuses document KV caches even when the document order changes</span>
-          <span class="zh">SpliceServe 在文档顺序变化后仍能复用 KV 缓存</span>
+        <a href="https://arxiv.org/abs/2612.47016" target="_blank" rel="noopener">
+          <span class="en">SEU-Mem limits streaming video memory to 2 MiB and readout to 512 tokens</span>
+          <span class="zh">SEU-Mem 将流式视频的常驻记忆限制在 2 MiB，每次最多读取 512 个 token</span>
         </a>
       </h3>
-      <p class="authors">S. Xie, S. Xie, D. Ran, et al.</p>
+      <p class="authors">Haomin Luo, Ersha Li</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.45125" target="_blank" rel="noopener">arXiv:2612.45125</a> · 2026-12-28T16:39:53Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.47016" target="_blank" rel="noopener">arXiv:2612.47016</a> · 2026-12-29T17:41:30Z</p>
       <p class="summary">
-        <span class="en">With precomputed caches on Nvidia H20 GPUs, SpliceServe delivered 1.60 to 3.00 times the throughput of SGLang’s host-memory prefix cache across five reasoning models with 8B to 235B parameters. Replicas share a document cache in host memory and selectively recompute tokens to restore attention across documents. SpliceServe interleaves this work with decoding by grouping model layers, reducing stalls for requests already generating answers.</span>
-        <span class="zh">在英伟达 H20 GPU 上使用预先计算好的缓存时，SpliceServe 在五个参数量从 80 亿到 2350 亿的推理模型上，吞吐量达到 SGLang 主机内存前缀缓存方案的 1.60 至 3.00 倍。多个模型副本共享主机内存中的文档缓存，仅重算部分 token 以恢复跨文档注意力。SpliceServe 按模型层分组，将重算与解码交错执行，减少其他请求在生成回答时的停顿。</span>
+        <span class="en">SEU-Mem fits the visual history of a 1,112-frame stream at 224 × 224 resolution into 2 MiB of persistent state, a 139:1 compression ratio. It keeps recent visual tokens uncompressed in a queue and stores older events separately. Limiting each readout to 512 tokens also bounds how much visual context the decoder must process when a question arrives.</span>
+        <span class="zh">SEU-Mem 将一段分辨率为 224 × 224、共 1,112 帧的视频所对应的视觉历史压缩至 2 MiB 以内，压缩比达 139∶1。它用队列保留近期未经压缩的视觉 token，并将较早的事件单独存储。每次最多读取 512 个 token，从而限制了解码器收到问题后需要处理的视觉上下文规模。</span>
       </p>
     </article>
+  </section>
+  <section class="area" id="eda">
+    <h2>
+      <span class="en">Electronic Design Automation</span>
+      <span class="zh">电子设计自动化</span>
+    </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.45385" target="_blank" rel="noopener">
-          <span class="en">LexA expands a language model’s adapter in CPU memory</span>
-          <span class="zh">LexA 利用主机内存扩展语言模型适配器</span>
+        <a href="https://arxiv.org/abs/2612.46612" target="_blank" rel="noopener">
+          <span class="en">PhotonBench tests one-shot model guidance for silicon photonics design</span>
+          <span class="zh">PhotonBench 评测单次大模型调用对硅光设计优化的帮助</span>
         </a>
       </h3>
-      <p class="authors">W. Song, JB Kim, D. Choi, et al.</p>
+      <p class="authors">Peixuan Yang, Haoran Wang, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.45385" target="_blank" rel="noopener">arXiv:2612.45385</a> · 2026-12-28T18:59:05Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.46612" target="_blank" rel="noopener">arXiv:2612.46612</a> · 2026-12-29T13:45:13Z</p>
       <p class="summary">
-        <span class="en">LexA raised question-answering accuracy on a synthetic biography benchmark from 26.65% to 88.76% by expanding a CPU-resident embedding bank from 4K to 128K entries. The GPU portion of the adapter stayed at 10.10 million parameters. Because the input text identifies which entries will be needed, LexA can prefetch selected embeddings and limit transfers between CPU and GPU.</span>
-        <span class="zh">LexA 将主机内存中的词汇嵌入表从 4K 扩至 128K 个条目，在合成人物传记问答基准上将准确率从 26.65% 提高至 88.76%。适配器常驻 GPU 的参数量始终为 1010 万。由于可以根据输入文本预判需要访问的条目，LexA 能够按需预取嵌入向量，减少 CPU 与 GPU 之间的数据传输。</span>
+        <span class="en">On 32 held-out silicon photonics tasks, a Bayesian optimizer guided by one language model response passed 85.4% of tasks within 100 simulations. The best of nine comparison optimizers passed 62.5% even with 1,000 simulations. Before the search began, the model proposed initial designs, parameter ranges, safety margins and a program approximating the device physics.</span>
+        <span class="zh">在 32 项未参与开发的硅光设计任务中，贝叶斯优化器只调用一次语言模型，就在 100 次仿真预算内取得了 85.4% 的通过率。九种对照优化器中表现最好的一种，在 1,000 次仿真预算下通过率为 62.5%。搜索开始前，模型给出了初始设计、参数范围、设计裕量以及近似描述器件物理特性的程序。</span>
       </p>
     </article>
+  </section>
+  <section class="area" id="devices">
+    <h2>
+      <span class="en">Devices &amp; Materials</span>
+      <span class="zh">器件与材料</span>
+    </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.45180" target="_blank" rel="noopener">
-          <span class="en">SparseOPD trains sparse models to recover from their own decoding errors</span>
-          <span class="zh">SparseOPD 让稀疏注意力模型学会纠正自身解码偏差</span>
+        <a href="https://arxiv.org/abs/2612.47000" target="_blank" rel="noopener">
+          <span class="en">A neural model automates background subtraction in XPS survey spectra</span>
+          <span class="zh">神经网络自动扣除 X 射线光电子能谱全谱背景</span>
         </a>
       </h3>
-      <p class="authors">Z. Hong, Y. Yang, Q. Qiu, et al.</p>
+      <p class="authors">Markus Valtiner</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.45180" target="_blank" rel="noopener">arXiv:2612.45180</a> · 2026-12-28T17:19:47Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.47000" target="_blank" rel="noopener">arXiv:2612.47000</a> · 2026-12-29T17:30:07Z</p>
       <p class="summary">
-        <span class="en">SparseOPD brought Qwen3-4B close to its dense-attention accuracy on AIME 2026 and retained a 1.73× request-level speedup over dense inference on HMMT. The dense teacher predicts the next token along sequences generated by the sparse student, exposing it to errors that accumulate during decoding. On Qwen3-4B, supervising only the lowest-probability 40% of tokens sped up training by 1.19× with comparable recovery.</span>
-        <span class="zh">SparseOPD 使 Qwen3-4B 在 AIME 2026 上的准确率接近稠密注意力基线，并在 HMMT 上相对稠密推理保留了 1.73 倍的请求级加速。稠密教师模型沿着稀疏学生模型自己生成的序列预测下一个 token，让学生模型学习如何纠正解码中逐步累积的偏差。在 Qwen3-4B 上，仅监督概率最低的 40% 的 token，就能以接近全量监督的精度恢复效果实现 1.19 倍的训练加速。</span>
+        <span class="en">On blind simulations of 16 materials, bg-NN estimated the background under X-ray photoelectron spectroscopy peaks with a mean error of 0.22% of the spectrum maximum. A one-dimensional U-Net learned from paired electron transport simulations with and without inelastic scattering. It removes the need for an operator to choose a fitting window and anchor points for each spectrum.</span>
+        <span class="zh">在针对 16 种材料的仿真盲测中，bg-NN 估算 X 射线光电子能谱（XPS）峰下背景的平均误差为谱图最大强度的 0.22%。团队分别开启和关闭非弹性散射，利用成对的电子输运仿真结果训练一维 U-Net。操作人员无需再为每张谱图手动选择拟合窗口和锚点。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">Circuits &amp; Architectures</span>
+      <span class="zh">电路与架构</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.46552" target="_blank" rel="noopener">
+          <span class="en">Tunable interconnects let a few RF chains observe more surface elements</span>
+          <span class="zh">可调互连让少量射频链路感知更多超表面单元</span>
+        </a>
+      </h3>
+      <p class="authors">Binggui Zhou, Yiyang Peng, Bruno Clerckx</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.46552" target="_blank" rel="noopener">arXiv:2612.46552</a> · 2026-12-29T13:14:00Z</p>
+      <p class="summary">
+        <span class="en">In a semi-passive reconfigurable intelligent surface, tunable interconnects let each active element observe channels associated with several passive elements. The connections couple passive elements’ responses into the pilot signals received locally. This gives a small set of RF chains richer spatial observations and reduces reliance on prior channel information.</span>
+        <span class="zh">在半无源可重构智能表面中，可调互连使每个有源单元都能观测多个无源单元对应的信道。互连网络将无源单元的响应耦合到有源单元本地接收的导频信号中。这样，少量射频链路就能获得更丰富的空间观测信息，降低信道估计对先验信息的依赖。</span>
       </p>
     </article>
   </section>
@@ -498,8 +510,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2026-12-30 01:12 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2026-12-30 01:12 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2026-12-31 01:12 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-31 01:12 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
