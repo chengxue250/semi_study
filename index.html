@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2027-01-02">
+<meta name="generator" content="semi-news-daily">
+<title>AI chip buyers book memory as foundries expand — Semi News 2027-01-02</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Saturday, January 2, 2027</span>
+      <span class="zh">2027年1月2日 星期六</span>
+    </div>
+    <h1>
+      <span class="en">AI chip buyers book memory as foundries expand</span>
+      <span class="zh">AI 芯片买家提前锁定 HBM，晶圆代工厂加紧扩产</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Micron has reportedly sold its entire 2027 supply of high-bandwidth memory. TSMC has broken ground on its fifth Phoenix fab and is reportedly weighing a surcharge on additional high-performance computing orders.</span>
+      <span class="zh">据报道，美光 2027 年的高带宽内存（HBM）已全部售罄。台积电在凤凰城的第五座晶圆厂已动工，另有消息称，公司正考虑对高性能计算芯片的追加订单收取附加费。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundries</span>
+      <span class="zh">晶圆代工</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxOS3lCNW43RnZJRGlab1d1RGlHMTNjbmd5c1MxeW5hcW9VWWxnQUZrQkdzaUo3MXRHV3lrdm5lOXhoSGZaZ0FwZWlwdVRYYmRvUTI2emJNTVVfbTNXbXY5WE9YdzktVHpndWxleHFkWnJSQTBNbktpNW82dzNBcUZLSUI0NEVrWk5zVDA1NS1DamJHSW1jbmNmbFljeDlGM1Q4bGcyVUNSS3RzWTlZVkI2dU9qNXJZSG12Y1FaLUNxQ0VHQnRHZjNhRWN2MElWXzlFbWFkQmJKTzBkT1dvZ2pkM1lVb1Q?oc=5" target="_blank" rel="noopener">
+          <span class="en">TSMC breaks ground on its fifth Phoenix fab</span>
+          <span class="zh">台积电在凤凰城的第五座晶圆厂动工</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">AZ Big Media</span> · 7h ago</span>
+        <span class="zh"><span class="source">AZ Big Media</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TSMC has started construction on its fifth wafer fab in Phoenix and unveiled its South Campus, according to AZ Big Media. The fab is part of a broader $265 billion investment program. The groundbreaking marks the start of construction, with equipment installation and production still ahead.</span>
+        <span class="zh">据 AZ Big Media 报道，台积电在美国凤凰城的第五座晶圆厂已开工，南园区也首次亮相。该厂是台积电总额 2,650 亿美元投资计划的一部分。此次动工意味着项目进入施工阶段，后续还需完成设备进场安装才能投产。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxPTThhSUVyaGt3QkdWUjBrM3NSTnBMNmxfMTRZS1BITlYxTEFhczhXNlNKUnc1WVpuWEZCR0l2UTFLUkYyejQtcjVNSVJZRkUwQ1FRZDQ4N3pxcW1fQVplbGt6cW5iUExxaDFFMDRXZm5vWmlRRTRUNWZfNDM0djFmdHBqbVVWM3R6UjZKSHZ5VUpxZ1EtUDc2Z3VsWmRZc09QU3hVVmgxMEd3YThjOERXeVZzbUVRUHBHRUlfZ2hiejVfRUFIZnZ4TmJQUC1BOG5qYnp4MUROTmRwY0phRXVRb2lJaDRwSXpY?oc=5" target="_blank" rel="noopener">
+          <span class="en">TSMC reportedly weighs price increases of up to 10% for advanced chips</span>
+          <span class="zh">消息称台积电考虑上调先进制程代工价格，涨幅最高达 10%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Stocktwits</span> · 8h ago</span>
+        <span class="zh"><span class="source">Stocktwits</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TSMC is considering raising prices for advanced chips by as much as 10%, Stocktwits reports. A separate surcharge under consideration for additional high-performance computing orders could make it more expensive for customers to increase volumes beyond their original bookings.</span>
+        <span class="zh">据 Stocktwits 报道，台积电正考虑将先进制程代工价格上调最多 10%。公司还在考虑对高性能计算芯片的追加订单另收附加费，客户临时增加投片量的成本可能进一步上升。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="earnings">
+    <h2>
+      <span class="en">Earnings &amp; Outlook</span>
+      <span class="zh">业绩与展望</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOb0hIcHhFd0dmYnFGOURnQndPN200YTc2c0ZrVFVSUXp2aW16N056WHpvQURwRE4yMUp6MDNRZnFpWXlCcGZtVTlKdW94TFEwd21MU3FCSEpBSDFTSWVWeThWaENIZHZiMFI1aEpGRUF4dVc0X2RRbjZVU3FIUUxNclRIeHMzWVlmeUJWSXQtdG9EYUxL?oc=5" target="_blank" rel="noopener">
+          <span class="en">Micron posts record revenue as buyers book all its 2027 HBM</span>
+          <span class="zh">美光营收创新高，2027 年 HBM 供应量已被预订一空</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Yahoo Finance</span> · 9h ago</span>
+        <span class="zh"><span class="source">Yahoo Finance</span> · 9小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">AI demand drove Micron’s revenue to a record and customers have booked its entire 2027 supply of high-bandwidth memory, according to Yahoo Finance. That leaves little room for accelerator makers to secure additional HBM from Micron this year unless it can expand supply.</span>
+        <span class="zh">据雅虎财经报道，AI 需求推动美光营收创下新高，客户也已订完美光 2027 年可供应的全部高带宽内存。除非美光能增加供货量，否则加速器厂商今年很难再从美光追加采购 HBM。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory</span>
+      <span class="zh">存储器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/samsung-is-phasing-out-its-p-die-ddr5-memory-in-favor-of-newer-q-die-modules-with-final-shipments-set-for-march-2027-per-apacer-memo/" target="_blank" rel="noopener">
+          <span class="en">Samsung reportedly sets March cutoff for P-Die DDR5 shipments</span>
+          <span class="zh">消息称三星 P-Die DDR5 将于 3 月最后一次出货</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 3h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">A memo attributed to Apacer says Samsung will make its final P-Die DDR5 shipments in March 2027 and is taking orders for Q-Die replacements. System builders that have qualified P-Die modules now have a date to plan around if they need to test the replacements before switching.</span>
+        <span class="zh">一份据称来自宇瞻科技的备忘录显示，三星计划于 2027 年 3 月发出最后一批 P-Die DDR5 产品，采用 Q-Die 颗粒的替代模组已开放订购。已完成 P-Die 模组验证的整机厂商可据此安排备货，并为替代模组的兼容性测试留出时间。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Export Controls</span>
+      <span class="zh">政策与出口管制</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5" target="_blank" rel="noopener">
+          <span class="en">US chip restrictions on China near enactment</span>
+          <span class="zh">美国对华芯片出口限制即将入法</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Reuters</span> · 2h ago</span>
+        <span class="zh"><span class="source">Reuters</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">US restrictions on chip exports to China are poised to become law, Reuters reports. Writing the restrictions into law could complicate efforts to ease them in future trade talks and renew tensions between Washington and Beijing.</span>
+        <span class="zh">据路透社报道，美国对华芯片出口限制即将写入法律。限制措施一旦入法，今后美方若想在贸易谈判中放宽管制，难度可能加大，中美贸易摩擦也可能再度升温。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/tech-industry/policy/china-releases-full-ai-law-draft-enables-retaliation-against-foreign-restrictions-proposed-rules-allow-beijing-and-state-departments-to-tighten-llm-guardrails-regulate-offshore-providers" target="_blank" rel="noopener">
+          <span class="en">China’s draft AI law includes countermeasures against foreign restrictions</span>
+          <span class="zh">中国人工智能法草案纳入针对境外限制措施的反制条款</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 7h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">China has released an 81-article draft AI law that would authorize countermeasures against foreign restrictions. The proposal also covers offshore providers and would give regulators more authority to set rules for large language models, extending its reach to companies serving China from abroad.</span>
+        <span class="zh">中国公布了共 81 条的人工智能法草案，拟授权有关部门对境外限制措施采取反制行动。草案还涉及境外服务商，并拟扩大监管部门制定大语言模型管理规则的权限，从境外向中国用户提供服务的企业也可能纳入监管。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI 与加速器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute" target="_blank" rel="noopener">
+          <span class="en">Google TPUs account for over a quarter of AI compute in Epoch AI estimate</span>
+          <span class="zh">Epoch AI 估算谷歌 TPU 占 AI 总算力逾四分之一</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 10h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 10小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Google TPUs supplied more than 25% of AI compute capacity in mid-2026, according to Epoch AI estimates reported by Tom’s Hardware. That share makes Google a major competitor to Nvidia. Epoch AI measured available computing power, so chip shipments and revenue shares may look different.</span>
+        <span class="zh">据 Tom’s Hardware 援引 Epoch AI 的估算，2026 年年中，谷歌 TPU 占 AI 总算力的比例超过 25%。这一占比显示谷歌已成为英伟达的有力竞争对手。统计衡量的是可用算力，不能直接换算成芯片销量或营收份额。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/four-nvidia-gpus-from-2017-run-deepseek-v4-1-flash-at-up-to-284-tokens-per-second-without-cuda-support-10-5-million-token-context/" target="_blank" rel="noopener">
+          <span class="en">Dyalith runs DeepSeek V4.1 Flash on four Volta GPUs without CUDA</span>
+          <span class="zh">Dyalith 绕过 CUDA，在四块 Volta GPU 上运行 DeepSeek V4.1 Flash</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 7h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Dyalith’s developer reports up to 284.1 tokens per second running DeepSeek V4.1 Flash on four Nvidia GPUs dating from 2017. The Rust inference engine talks directly to Nvidia’s Linux kernel drivers, giving developers a way to run a recent model on older Volta hardware without the CUDA software stack.</span>
+        <span class="zh">Dyalith 开发者称，四块 2017 年推出的英伟达 GPU 运行 DeepSeek V4.1 Flash 时，推理速度最高达每秒 284.1 个 token。这款用 Rust 编写的推理引擎直接调用英伟达的 Linux 内核驱动，让开发者无需依赖 CUDA 软件栈就能在老款 Volta 硬件上运行新模型。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/pc-components/gpus/amds-next-gen-rdna-5-gpus-could-pack-3x-the-compute-units-of-the-flagship-rx-9070-xt-latest-adrenalin-driver-reportedly-leaves-room-for-up-to-192" target="_blank" rel="noopener">
+          <span class="en">AMD driver hints at a 192-compute-unit ceiling for RDNA 5</span>
+          <span class="zh">AMD 驱动透露 RDNA 5 理论上限或达 192 个计算单元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 6h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">AMD’s Adrenalin 26.12.1 driver reportedly accommodates up to 12 shader engines for RDNA 5, enough for 192 compute units. That would be three times the count in the Radeon RX 9070 XT, though the driver alone cannot establish how many units AMD will enable in a shipping GPU.</span>
+        <span class="zh">据报道，AMD 的 Adrenalin 26.12.1 驱动为 RDNA 5 预留了最多 12 个着色器引擎的配置空间，理论上可容纳 192 个计算单元。这一上限是 Radeon RX 9070 XT 计算单元数量的三倍，量产 GPU 实际会启用多少个仍无法从驱动中确定。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Fab Operations &amp; Thermal Management</span>
+      <span class="zh">晶圆厂运维与热管理</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE8zdG1ja1lkNE9weWN1aFNjR01fODZfa2RNZ3M2LWhJR0JuQi10WGlJc1JlRlpzRFM2bzgxaU54MFBEdFQzX0pxUTB6bkVnTE5JZTNDa0lPV0hqRHNqRnFvSnUyUmUtZ1BKbzEyMFItaU9DeDZmMzZnaTh3MA?oc=5" target="_blank" rel="noopener">
+          <span class="en">AI helps fab engineers narrow the search for faults</span>
+          <span class="zh">AI 帮助晶圆厂工程师缩小故障排查范围</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">IEEE Spectrum</span> · 5h ago</span>
+        <span class="zh"><span class="source">IEEE Spectrum</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">AI is speeding up investigations in chip fabs, IEEE Spectrum reports. Engineers still have to establish which suspected cause explains the fault before they can decide what to change on the production line.</span>
+        <span class="zh">据 IEEE Spectrum 报道，AI 正帮助晶圆厂加快异常排查。工程师仍需逐一核实可疑因素，确定故障根因后才能决定如何调整产线。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/pc-components/cooling/frore-fanless-airjet-mini-g3-doubles-airflow-with-its-revamped-solid-state-mems-design-laptop-cooling-system-consumes-40-percent-less-power-packs-2-000-pa-of-back-pressure-into-a-2-75mm-slab" target="_blank" rel="noopener">
+          <span class="en">Frore’s AirJet Mini G3 more than doubles net heat dissipation</span>
+          <span class="zh">Frore AirJet Mini G3 净散热能力提升 107%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 9h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 9小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Frore redesigned the MEMS structure in its fanless AirJet Mini G3 to double airflow and raise net heat dissipation by 107%, Tom’s Hardware reports. Power draw rose 20%, so the new cooler removes substantially more heat per watt of electricity it consumes.</span>
+        <span class="zh">据 Tom’s Hardware 报道，Frore 重新设计了无风扇散热器 AirJet Mini G3 的 MEMS 结构，使风量翻倍，净散热能力提升 107%。散热器自身功耗增加了 20%，折算下来，每消耗一瓦电力能带走的热量仍大幅增加。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">Challengers</span>
+      <span class="zh">挑战者</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/huawei-ascend-960-chip-three-quarters-ahead-of-schedule/" target="_blank" rel="noopener">
+          <span class="en">Huawei’s Ascend 960 development reportedly runs three quarters ahead</span>
+          <span class="zh">消息称华为昇腾 960 研发进度较计划提前三个季度</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 8h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Wccftech cites an unconfirmed report that two versions of Huawei’s Ascend 960 AI accelerator are nearing completion three quarters ahead of schedule. Finishing the designs early could give customers more time to test the chips, though the report gives no firm date for volume shipments.</span>
+        <span class="zh">据 Wccftech 援引的未证实消息，华为昇腾 960 AI 加速器的两个版本已接近研发完成，进度比原计划提前三个季度。若设计能提前定型，客户可能有更充裕的时间开展测试，报道尚未给出明确的批量出货日期。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2027-01-02 01:14 UTC · <a href="archive.html">Archive</a></span>
+      <span class="zh">生成于 2027-01-02 01:14 UTC · <a href="archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

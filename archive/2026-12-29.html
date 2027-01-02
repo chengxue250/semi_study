@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-29">
+<meta name="generator" content="semi-news-daily">
+<title>Chipmakers prepare for another year of growth — Semi News 2026-12-29</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Tuesday, December 29, 2026</span>
+      <span class="zh">2026年12月29日 星期二</span>
+    </div>
+    <h1>
+      <span class="en">Chipmakers prepare for another year of growth</span>
+      <span class="zh">芯片厂商为新一年的增长做准备</span>
+    </h1>
+    <p class="dek">
+      <span class="en">IDC projects a 65% jump in global chip revenue in 2027. TSMC has bought land in Texas for a fab, while SK hynix and Samsung are exploring how to fit more DRAM into the next generation of AI memory.</span>
+      <span class="zh">IDC 预计，2027 年全球半导体营收将增长 65%。台积电已在得州购地筹建晶圆厂，SK 海力士和三星则在探索如何提高下一代 AI 高带宽存储器的 DRAM 容量。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="earnings">
+    <h2>
+      <span class="en">Earnings &amp; Outlook</span>
+      <span class="zh">业绩与展望</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.eetasia.com/idc-forecasts-global-chip-revenue-to-hit-record-2-9t-in-2027/" target="_blank" rel="noopener">
+          <span class="en">IDC forecasts $2.9 trillion in global chip sales for 2027</span>
+          <span class="zh">IDC 预计 2027 年全球芯片销售额将达 2.9 万亿美元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times Asia</span> · 2h ago</span>
+        <span class="zh"><span class="source">EE Times Asia</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">IDC expects global semiconductor revenue to grow 65% in 2027 to a record $2.9 trillion. At that rate, the industry would add roughly $1.14 trillion in sales in a single year.</span>
+        <span class="zh">IDC 预计，2027 年全球半导体营收将同比增长 65%，达到创纪录的 2.9 万亿美元。按这一增速推算，全球半导体行业一年的新增销售额就将达到约 1.14 万亿美元。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPckM3YVVQYzd4OVAzd0U2VVhmbkdBME9CdDJfeHlNS1g2NjdhTVRSYlhHOThydU8tNTVvcDJPcEdhRm1ENVZOTWZhTDBtRG11LXVzcXV6c05zcmpkeUdvbmh1MXUtRU1RdWk3LTdnRFJFWGljQU5MTG5kdlJGQVZiWkN2S05vSkctejh0Nm4xc3BYUl96Um91YVR5Z2swb1VpRTJFcThQUnNDbkUxdUVENGllQnhTYVpwRGtxTWtQUDFrZEJXb0VJZ2FIWThvc2FORXdlWVBGSQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">TSMC needs NT$546 billion in December sales to hit guidance midpoint</span>
+          <span class="zh">台积电 12 月营收需达约 5,460 亿新台币才能达到季度指引中值</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">TradingView</span> · 4h ago</span>
+        <span class="zh"><span class="source">TradingView</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TradingView estimates that TSMC needs about NT$546 billion in December revenue to reach the midpoint of its fourth-quarter forecast. That figure gives investors a benchmark for judging the quarter as soon as TSMC releases its monthly sales.</span>
+        <span class="zh">据 TradingView 测算，台积电 12 月营收需达到约 5,460 亿新台币，第四季度营收才能达到公司预测区间的中值。待台积电公布 12 月营收，投资者就能据此判断全季表现与公司预期相差多少。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTktXZmxXWUN6c0xrYzNVYmxTLU5BVHFWdkFWQkxkUHlVSmt0Mmd6Smcya1hwa1VscHdLZVp4MGdTeUl5cnRCcE9kLXRWZ29YOHdyTmlMSGxCenh2aTBWM3V2OFBlR2haV1lIcWdRVUxqNUlJVm14ZS1MaGctazh0X0xZSDNGd0J3ako0NldqYURTX3c5clJsTjVld3Vfb0trNG55Q00zLU8?oc=5" target="_blank" rel="noopener">
+          <span class="en">TSMC buys 1,574 acres in Texas for a chip fab</span>
+          <span class="zh">台积电在得州购入 1,574 英亩土地拟建晶圆厂</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Hoodline</span> · 7h ago</span>
+        <span class="zh"><span class="source">Hoodline</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TSMC has purchased 1,574 acres in Brazos County, Texas, for a chip fab, according to Hoodline. The deal secures about 6.4 square kilometers for the project, though the timing of construction and first wafer production remains unclear.</span>
+        <span class="zh">据 Hoodline 报道，台积电已在美国得州布拉索斯县购入 1,574 英亩土地，拟用于建设晶圆厂。这笔交易为项目落实了约 6.4 平方公里的用地，开工和首批晶圆投产时间仍未明确。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory &amp; Storage</span>
+      <span class="zh">存储器与存储系统</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFBvck5idnpCUUdYOEV4Z0h6S1BpWEZscUxIU1k1SnA5Wl96X3FCODU2SVZacUlRZ1dMcV9LeVJfdGRfWGpTWWRXa3EyNnBxSDdCNVlEaDZLQk1JUTZWWTBNOENoSFlxNUZweGZ6UXdaNlFETjc3YkZN?oc=5" target="_blank" rel="noopener">
+          <span class="en">SK hynix and Samsung pursue 3D DRAM for next-generation HBM</span>
+          <span class="zh">SK 海力士与三星竞相研发面向下一代 HBM 的 3D DRAM</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">KED Global</span> · 6h ago</span>
+        <span class="zh"><span class="source">KED Global</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SK hynix and Samsung are developing 3D-stacked DRAM for future high-bandwidth memory in AI systems, KED Global reports. Denser DRAM could increase the capacity of each HBM stack, giving accelerators room for larger models within the same package footprint.</span>
+        <span class="zh">据 KED Global 报道，SK 海力士和三星正为 AI 系统的下一代高带宽存储器（HBM）研发三维堆叠 DRAM。提高 DRAM 密度有望增加单个 HBM 堆栈的容量，让加速器在封装占用面积不变的情况下容纳更大的模型。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQdnU4NnRheHp2dTRNNHlvRi0xR0dsXzEwNVRmWFBtemZTUWhVdGI0NjJGRjJGR2ZMVE5vS1FmdXpDbWVUYXB4NC1aMnJTMjZFNE5Ea0l3Y2c2bWg2UHZFd21HbDBRYzJXNGlKbE4td2JJcU0xNWkwWFZ3S1BmOEVOUnlKYUoyV0pJWm94djl1MzRNdVE?oc=5" target="_blank" rel="noopener">
+          <span class="en">Seoul researchers propose variable-size HBM transfers for LLM decoding</span>
+          <span class="zh">首尔大学提出可变粒度 HBM 方案，提升大模型解码效率</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Semiconductor Engineering</span> · 2h ago</span>
+        <span class="zh"><span class="source">Semiconductor Engineering</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Researchers at Seoul National University propose varying how much data HBM transfers per access during language model decoding. Matching the transfer size to each request could save bandwidth when the decoder needs only a fraction of a fixed-size block.</span>
+        <span class="zh">首尔大学研究人员提出，在大语言模型解码时，动态调整 HBM 每次访问的数据传输量。当解码器只需要固定大小数据块中的一小部分时，按需调整传输粒度有望减少无效数据传输，节省带宽。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNLXlqRzdQWU1OUmxNWW1hNFcxT2NJUDFYS3BTTDZGQmZobHdBWno5OEpaZ0pjOGY0OWJoVlp5MjRqcW9GSGVCVWJBUDAyNkNkSzA0b2hJQUlyTE4ybS15Q2w3aUVHNGRTRGtoV09rYnpZVFIzdmZYSFRicFo4WTdNcWNLTE96M1UtS2JyUzhUbUs0TFNLV1dwejlMSEZpRnZmaGotcUFpNWFGYTl3Y004cFlhU0c3STRpZDNBTQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">Intel expected to lead High-NA EUV purchases through 2029</span>
+          <span class="zh">英特尔预计到 2029 年仍是 High-NA EUV 光刻机最大买家</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">TechPowerUp</span> · 5h ago</span>
+        <span class="zh"><span class="source">TechPowerUp</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TechPowerUp reports that Intel is likely to remain the largest buyer of high-numerical-aperture EUV lithography systems through 2029. If the forecast holds, Intel’s fab expansion schedule will be a key factor in how quickly equipment suppliers can ramp shipments of these tools.</span>
+        <span class="zh">据 TechPowerUp 报道，预计直至 2029 年，英特尔都将是高数值孔径极紫外（High-NA EUV）光刻机的最大买家。若预测兑现，英特尔的晶圆厂扩建进度将是影响这类设备出货量增长速度的关键因素。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Export Controls</span>
+      <span class="zh">政策与出口管制</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.tomshardware.com/pc-components/dram/us-removes-ban-from-chinas-premiere-memory-chip-maker-to-allow-more-dram-to-flow-to-federal-contractors-cxmt-removed-from-list-of-barred-chinese-military-companies" target="_blank" rel="noopener">
+          <span class="en">Pentagon removes DRAM maker CXMT from Chinese military companies list</span>
+          <span class="zh">美国国防部将长鑫存储移出中国军事企业名单</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 7h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">The US Department of Defense issued a notice removing ChangXin Memory Technologies (CXMT) from its list of Chinese military companies, Tom’s Hardware reports. The change could give federal contractors another source of DRAM by clearing a procurement hurdle for the Chinese supplier.</span>
+        <span class="zh">据 Tom’s Hardware 报道，美国国防部发布通知，将长鑫存储（CXMT）移出中国军事企业名单。此举消除了长鑫存储面临的一项采购限制，美国联邦政府承包商有望因此增加一个 DRAM 供应来源。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQbVk2cllLSHFGVXp2eDVHeFFYSTk2cjJBeTV6TDFFWGo2ODNQMDVwSk01OFRtNUJpU0xRV1NMNl9kYXNleXNVWWJWSkRpOHN6OVhwTHg0d3NBbGltLVduOWZXSzZzc0JaUy1aWHM4a2l3YXRpcjNKNnRaUjlydHg1SjF4YVQwcXRobjBFcFJmS1dTX2V4dWUybE1SNkdnVnhieVE?oc=5" target="_blank" rel="noopener">
+          <span class="en">US Congress passes bill expanding curbs on remote access to advanced chips</span>
+          <span class="zh">美国国会通过法案，扩大对先进芯片远程访问的限制</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Hogan Lovells Cadwalader</span> · 4h ago</span>
+        <span class="zh"><span class="source">Hogan Lovells Cadwalader</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Congress passed the Export Controls Modernization Act of 2026, which would write existing restrictions on advanced semiconductors and remote access into law and broaden their scope. The remote-access provisions could affect providers that let overseas customers use chips hosted in US data centers.</span>
+        <span class="zh">美国国会通过《2026 年出口管制现代化法案》，拟将现有的先进半导体及远程访问限制写入法律，并扩大管制范围。允许海外客户远程使用美国数据中心内芯片的服务商也可能受到相关条款的影响。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.embedded.com/aptiv-nvidia-expand-collaboration-for-physical-ai/" target="_blank" rel="noopener">
+          <span class="en">Aptiv adds long-term Wind River Linux support for Nvidia Jetson</span>
+          <span class="zh">安波福为英伟达 Jetson 引入 Wind River Linux 长期支持</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Embedded.com</span> · 5h ago</span>
+        <span class="zh"><span class="source">Embedded.com</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Aptiv and Nvidia expanded their partnership with new Wind River Linux board support packages for Jetson and a global partner channel program. The Yocto Project-based distribution gives teams deploying Jetson in commercial products a way to maintain their Linux software over long product lifetimes.</span>
+        <span class="zh">安波福与英伟达扩大合作，推出适用于 Jetson 平台的 Wind River Linux 板级支持包，并启动全球合作伙伴渠道计划。这一基于 Yocto Project 的商业发行版可为采用 Jetson 的产品提供长期 Linux 软件维护支持。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.eetasia.com/indie-silicon-selected-for-aptivs-gen-8-automotive-radar-platform/" target="_blank" rel="noopener">
+          <span class="en">Aptiv selects indie’s 77 GHz chip for Gen 8 automotive radar</span>
+          <span class="zh">安波福第八代车载雷达选用 indie 的 77 GHz 芯片</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times Asia</span> · 1h ago</span>
+        <span class="zh"><span class="source">EE Times Asia</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Aptiv chose indie Semiconductor’s 77 GHz radar chip for its eighth-generation 4D sensing platform after five years of collaboration. The selection gives indie a route into high-volume advanced driver assistance systems as automakers adopt radar that can also resolve object height.</span>
+        <span class="zh">经过五年合作，安波福为第八代 4D 感知平台选用了 indie Semiconductor 的 77 GHz 雷达芯片。随着车企采用可分辨目标高度的 4D 雷达，此次入选为 indie 进入大批量生产的高级驾驶辅助系统供应链提供了机会。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">AI Chip Challengers</span>
+      <span class="zh">AI 芯片新锐</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZll1Q1RPeW5qWDBPRXhWT1V1QThENVluMnpCaHFxRndnZ2RxdWlQcUJIb2dqTDZaaHo1VUR4S1VQaENRRTRVcjViYWxlcVdYVXlWOXVBY3l3QXY5V0FLYmtFTG1yTEVlNHJoTkFOOUg0TkxBbXhXS2NuNmVaY3JINFh4U2dkUkxtem02eUNrRkFxMW9XWU1OMmdGTHdBM2NFT1QwNlJKZVQxQQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">Cerebras faces federal lawsuit over processor reliability</span>
+          <span class="zh">Cerebras 因处理器可靠性问题在美国联邦法院遭起诉</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">USA Herald</span> · 8h ago</span>
+        <span class="zh"><span class="source">USA Herald</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Cerebras faces a federal lawsuit questioning the reliability of its AI processors following its $6.38 billion IPO, USA Herald reports. The allegations remain unproven, but the issue matters to customers whose training workloads can lose hours of compute time if a processor fails.</span>
+        <span class="zh">据 USA Herald 报道，Cerebras 在完成 63.8 亿美元的首次公开募股后，在美国联邦法院遭到起诉，其 AI 处理器的可靠性受到质疑。相关指控尚未得到证实。对于运行长时间训练任务的客户，处理器一旦发生故障，可能损失数小时的计算成果。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-29 01:12 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-29 01:12 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

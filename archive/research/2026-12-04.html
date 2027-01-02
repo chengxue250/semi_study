@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-04">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Useful Compute Depends on Coordination and Control — Semi Research 2026-12-04</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-04.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Friday, December 4, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月4日 星期五</span>
+    </div>
+    <h1>
+      <span class="en">Useful Compute Depends on Coordination and Control</span>
+      <span class="zh">有效算力取决于协同与控制</span>
+    </h1>
+    <p class="dek">
+      <span class="en">This reading queue examines GPU communication, shared inference latency and analog drift alongside large-scale scientific computing, ultrafast metrology and quantum refrigeration. The papers distinguish demonstrated system or measurement results from proposed mechanisms and simulation studies.</span>
+      <span class="zh">本期研究关注GPU通信、共享推理时延和模拟电路漂移，并涵盖大规模科学计算、超快测量与量子制冷。摘要区分已演示的系统或测量结果、提出的方法机制以及仿真研究。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="devices">
+    <h2>
+      <span class="en">Devices &amp; Materials Metrology</span>
+      <span class="zh">器件与材料测量</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04115" target="_blank" rel="noopener">
+          <span class="en">Momentum-resolved Volkov sidebands characterize 5.5 fs EUV pulses in situ</span>
+          <span class="zh">动量分辨Volkov边带实现5.5 fs极紫外脉冲原位表征</span>
+        </a>
+      </h3>
+      <p class="authors">Takuya Okamoto, Ryo Yoshioka, Kohei Nagai, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04115" target="_blank" rel="noopener">arXiv:2612.04115</a> · 2026-12-02T16:28:10Z</p>
+      <p class="summary">
+        <span class="en">The authors isolate momentum-resolved Volkov sidebands in time- and angle-resolved photoemission to reconstruct the temporal intensity and spectral phase of 42 eV EUV probe pulses. Their measurements retrieve a 5.5 fs pulse duration and 4.8 fs² group-delay dispersion, using a 7.4 fs near-infrared temporal gate. Separating these signals from intrinsic carrier dynamics provides a practical calibration route for few-femtosecond materials measurements; this is spectroscopy metrology rather than a lithography throughput result.</span>
+        <span class="zh">作者在时间与角度分辨光电子能谱中分离动量分辨Volkov边带，重建42 eV极紫外探测脉冲的时间强度与光谱相位。测量采用7.4 fs近红外脉冲作为时间门，得到5.5 fs的极紫外脉宽及4.8 fs²的群延迟色散。将这些信号与样品本征载流子动力学分离，为数飞秒材料测量提供了实用校准路径；该成果属于光谱测量，并非光刻吞吐量结果。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">Circuits &amp; Analog Computing</span>
+      <span class="zh">电路与模拟计算</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.03929" target="_blank" rel="noopener">
+          <span class="en">Microwave analog beamforming exploits redundant settings to tolerate component drift</span>
+          <span class="zh">微波模拟波束成形利用冗余配置提高元件漂移容忍度</span>
+        </a>
+      </h3>
+      <p class="authors">Yuchen Zhang, Bruno Clerckx, Tareq Y. Al-Naffouri</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.03929" target="_blank" rel="noopener">arXiv:2612.03929</a> · 2026-12-02T14:38:38Z</p>
+      <p class="summary">
+        <span class="en">This work derives how component drift perturbs a microwave linear analog computer&#x27;s beamformer and searches for more robust settings without adding hardware. It exploits the fact that multiple component configurations can implement the same beamformer while having different sensitivities to temperature, aging and fabrication variation. The approach targets a practical reliability barrier for analog computation, although the supplied abstract does not report a measured hardware robustness improvement.</span>
+        <span class="zh">这项研究推导元件漂移对微波线性模拟计算机波束成形器的影响，并在不增加硬件的情况下搜索更稳健的配置。其依据是，多种元件配置可以实现同一波束成形器，但对温度、老化和制造偏差的敏感度不同。该方法针对模拟计算的一项实际可靠性障碍，不过所提供摘要未报告硬件实测的稳健性提升幅度。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="accelerators">
+    <h2>
+      <span class="en">Accelerators &amp; Large-Scale Computing</span>
+      <span class="zh">加速器与大规模计算</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04351" target="_blank" rel="noopener">
+          <span class="en">PHEASANT scales galaxy simulations across Intel, AMD and Nvidia GPUs</span>
+          <span class="zh">PHEASANT在Intel、AMD与Nvidia GPU上扩展星系模拟</span>
+        </a>
+      </h3>
+      <p class="authors">Keiya Hirashima, Naoto Harada, Takayuki R. Saitoh, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04351" target="_blank" rel="noopener">arXiv:2612.04351</a> · 2026-12-02T18:59:18Z</p>
+      <p class="summary">
+        <span class="en">PHEASANT simulates up to 5.4 trillion particles and reports processing 144 billion particles per second on 60,236 Aurora GPUs, with its gravitational kernel reaching 976 PFLOP/s in FP32. The code also reaches 101 billion particles per second on 37,908 Frontier GPUs and 135 billion on 20,736 JUPITER GPUs. These runs demonstrate portability across three GPU vendors at large scale, but differing machine sizes and platforms prevent treating the figures as a controlled per-GPU comparison.</span>
+        <span class="zh">PHEASANT可模拟最多5.4万亿个粒子，作者报告其在Aurora的60,236颗GPU上每秒处理1440亿个粒子，引力计算内核的FP32性能达到976 PFLOP/s。该代码还在Frontier的37,908颗GPU上达到每秒1010亿个粒子，在JUPITER的20,736颗GPU上达到每秒1350亿个粒子。这些运行结果展示了跨三家GPU厂商的大规模可移植性，但机器规模和平台不同，不能将其直接视为受控的单GPU性能比较。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">AI Systems &amp; Inference Efficiency</span>
+      <span class="zh">AI系统与推理效率</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04363" target="_blank" rel="noopener">
+          <span class="en">Lightning Context Parallel fuses inter-GPU transfers into FlashAttention-4</span>
+          <span class="zh">Lightning Context Parallel将GPU间传输融合进FlashAttention-4</span>
+        </a>
+      </h3>
+      <p class="authors">Aryan V S, Guande He, Tianpei Gu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04363" target="_blank" rel="noopener">arXiv:2612.04363</a> · 2026-12-02T18:59:56Z</p>
+      <p class="summary">
+        <span class="en">Lightning Context Parallel integrates context-parallel communication into a single FlashAttention-4 kernel, supporting Ulysses, K/V all-gather, pass-Q and unified schemes. A warp otherwise unused by attention copies data over NVLink while compute warps process arriving blocks, eliminating separate collectives and intermediate layout copies. The design tackles communication and compute contention in long-context workloads; the supplied abstract ends before quantitative benchmark results.</span>
+        <span class="zh">Lightning Context Parallel将上下文并行通信融合进单个FlashAttention-4内核，支持Ulysses、K/V all-gather、pass-Q及统一方案。原本未被注意力计算使用的warp通过NVLink复制数据，计算warp则处理陆续到达的数据块，从而消除独立集合通信与中间布局复制。该设计针对长上下文工作负载中的通信与计算资源争用，但所提供摘要在量化基准结果之前截断。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04294" target="_blank" rel="noopener">
+          <span class="en">Cadence caps request delays caused by speculative decoding in shared batches</span>
+          <span class="zh">Cadence限制共享批次中推测解码造成的请求延迟</span>
+        </a>
+      </h3>
+      <p class="authors">Swapnil Gandhi, Christos Kozyrakis</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04294" target="_blank" rel="noopener">arXiv:2612.04294</a> · 2026-12-02T18:31:39Z</p>
+      <p class="summary">
+        <span class="en">Cadence introduces a per-step controller that caps each request&#x27;s accumulated delay relative to autoregressive decoding when requests share speculative-decoding batches. In a motivating 112-request example, SGLang&#x27;s default speculation improves total throughput by 13% while 26% of requests become slower. The work makes individual latency a scheduling constraint rather than relying on average throughput, although the supplied excerpt does not include Cadence&#x27;s final performance results.</span>
+        <span class="zh">Cadence提出逐步控制器，在多个请求共享推测解码批次时，限制每个请求相对自回归解码累积的额外延迟。在用于说明问题的112请求示例中，SGLang默认推测解码使总吞吐量提高13%，却让26%的请求变慢。该研究将单个请求的时延纳入调度约束，而非仅依赖平均吞吐量，不过所提供摘录未包含Cadence最终的性能结果。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04321" target="_blank" rel="noopener">
+          <span class="en">Unwrite removes records from linear-attention memory without replaying the text</span>
+          <span class="zh">Unwrite无需重放文本即可删除线性注意力记忆中的记录</span>
+        </a>
+      </h3>
+      <p class="authors">Yihao Qiao, Sihao Hu</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04321" target="_blank" rel="noopener">arXiv:2612.04321</a> · 2026-12-02T18:47:33Z</p>
+      <p class="summary">
+        <span class="en">Unwrite maintains an alternative recurrent state that skips a designated record and stores its difference from the live state in low-rank form as later tokens arrive. For purely recurrent models at full rank, a single deletion becomes one state addition that equals replay; the authors also report matching replayed answers on three linear-attention models. This shifts work from deletion time to state maintenance, so deployment value depends on the ongoing state overhead and approximation behavior.</span>
+        <span class="zh">Unwrite维护一份跳过指定记录的替代循环状态，并在后续token到来时，以低秩形式保存它与当前模型状态的差值。对于采用全秩表示的纯循环模型，单次删除只需一次状态加法即可等价于重放；作者还报告，在三种线性注意力模型上，其回答与重放结果一致。该方法将开销从删除时转移到日常状态维护，其部署价值因此取决于持续维护成本与近似误差表现。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.03963" target="_blank" rel="noopener">
+          <span class="en">Robot-fleet simulations expose Wi-Fi bottlenecks created by shared GPU batching</span>
+          <span class="zh">机器人集群仿真揭示共享GPU批处理引发的Wi-Fi瓶颈</span>
+        </a>
+      </h3>
+      <p class="authors">Yichiet Aun, Fan Li, Shengbang Zhou, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.03963" target="_blank" rel="noopener">arXiv:2612.03963</a> · 2026-12-02T15:00:02Z</p>
+      <p class="summary">
+        <span class="en">An event-driven 802.11ax/TCP simulation shows that GPU batching can synchronize robot action-buffer depletion and trigger competing observation uploads. For eight GR00T robots with uncompressed observations, a fixed-delay scheduler produces about 57 ms p99 upload latency and 28.8% action starvation even though the channel is busy only 21% of the time. The authors propose channel-aware selection and staggered uploads, showing why network coordination belongs in edge-inference scheduling; these figures describe the simulated baseline, not measured fleet behavior or the proposed scheduler&#x27;s gain.</span>
+        <span class="zh">一项事件驱动的802.11ax/TCP仿真显示，GPU批处理可能使机器人动作缓冲区同步耗尽，进而触发相互争用的观测数据上传。对于采用未压缩观测数据的8台GR00T机器人，假定固定传输延迟的调度器产生约57 ms的p99上传时延及28.8%的动作断供率，而信道忙碌时间仅占21%。作者提出感知信道状态的选择机制与错峰上传，说明边缘推理调度需要协调网络；上述数字描述的是仿真基线，并非真实集群测量或新调度器的收益。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Computing Infrastructure</span>
+      <span class="zh">量子计算基础设施</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.04207" target="_blank" rel="noopener">
+          <span class="en">Helium plants are evaluated as an alternative for quantum-data-center precooling</span>
+          <span class="zh">研究评估以氦制冷站替代量子数据中心的传统预冷方案</span>
+        </a>
+      </h3>
+      <p class="authors">Grzegorz Lukasz Tatkowski, Matthew Dubiel, Matthew Ian Hollister, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.04207" target="_blank" rel="noopener">arXiv:2612.04207</a> · 2026-12-02T17:30:54Z</p>
+      <p class="summary">
+        <span class="en">The authors evaluate commercially available helium cryogenic plants as an alternative to conventional cryocoolers for precooling dilution refrigerators to liquid-helium temperatures. The analysis addresses efficiency and cost as superconducting-qubit infrastructure grows toward quantum-data-center scale. The supplied abstract identifies a facility-level scaling problem but provides no numerical savings or demonstration of a deployed quantum data center.</span>
+        <span class="zh">作者评估采用已有商用氦低温制冷站，替代传统低温制冷机，将稀释制冷机预冷至液氦温区。研究考察超导量子比特基础设施扩展到量子数据中心规模时的效率与成本。所提供摘要明确了设施层面的扩展问题，但未给出量化节省幅度，也未展示已部署的量子数据中心。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-04 01:13 UTC · <a href="../2026-12-04.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-04 01:13 UTC · <a href="../2026-12-04.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-06">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Smaller state and parallel execution stretch compute — Semi Research 2026-12-06</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-06.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Sunday, December 6, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月6日 星期日</span>
+    </div>
+    <h1>
+      <span class="en">Smaller state and parallel execution stretch compute</span>
+      <span class="zh">压缩状态与并行执行提高算力产出</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Seven arXiv preprints examine feature-cache compression, efficient training, parallel generation and distributed GPU verification. The selection reflects the supplied pool&#x27;s emphasis on AI systems; performance claims remain specific to the reported models, benchmarks and hardware.</span>
+      <span class="zh">本期7篇arXiv预印本关注特征缓存压缩、高效训练、并行生成与分布式GPU验证。选题反映了候选池偏重AI系统的构成，性能结论仍需结合各自测试的模型、基准和硬件理解。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 7 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 7篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="accelerators">
+    <h2>
+      <span class="en">GPU Systems &amp; Accelerated Computing</span>
+      <span class="zh">GPU系统与加速计算</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.06067" target="_blank" rel="noopener">
+          <span class="en">Scaling Neural Network Verification with Distributed αβ-CROWN</span>
+          <span class="zh">利用分布式αβ-CROWN扩展神经网络形式化验证</span>
+        </a>
+      </h3>
+      <p class="authors">Lei Huang, Yifei Li, Xuanle Li, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06067" target="_blank" rel="noopener">arXiv:2612.06067</a> · 2026-12-03T16:57:15Z</p>
+      <p class="summary">
+        <span class="en">Distributed αβ-CROWN partitions bound propagation across GPUs and coordinates branch-and-bound through a global search frontier. On 32 Nvidia B200 GPUs, the preprint reports about 30× faster certification of Lyapunov neural controllers, reducing verification from up to two days to 90 minutes, and about 27× faster CROWN bound computation on VGGNet. This addresses both memory pressure and irregular search scheduling in formal verification. The gains concern the evaluated verification workloads, rather than general neural-network training or inference.</span>
+        <span class="zh">分布式αβ-CROWN将界传播计算划分至多张GPU，并通过全局搜索前沿协调分支定界。在32张Nvidia B200上，预印本报告Lyapunov神经控制器的认证速度提高约30倍，验证时间从最长两天缩短至90分钟，VGGNet的CROWN界计算则加速约27倍。该方法同时处理形式化验证中的内存压力与不规则搜索调度问题。这些提升针对所测试的验证任务，不能直接推广至一般神经网络训练或推理。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">AI Research &amp; Inference Systems</span>
+      <span class="zh">AI研究与推理系统</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.06318" target="_blank" rel="noopener">
+          <span class="en">LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration</span>
+          <span class="zh">LiteCa：以低内存特征缓存加速扩散模型</span>
+        </a>
+      </h3>
+      <p class="authors">Mian-Heng Shan, Cheng-De Fan, Cheng-Yu Yang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06318" target="_blank" rel="noopener">arXiv:2612.06318</a> · 2026-12-03T18:59:52Z</p>
+      <p class="summary">
+        <span class="en">LiteCa uses the low-rank structure of AdaLN modulation parameters to replace bulky module-level feature histories with a compact cache for Diffusion Transformers. The training-free framework reports 90–99% less feature-cache memory than module-level caching on the evaluated DiT models, alongside improved inference speed and generation quality. Adjustable rank lets users trade cache size against representation capacity, while test-time correction refines generation. The memory reduction applies to the feature cache, rather than total model or device memory.</span>
+        <span class="zh">LiteCa利用AdaLN调制参数的低秩结构，以紧凑缓存替代Diffusion Transformer中体积较大的模块级历史特征。该框架无需训练，在所测试的DiT模型上，相对模块级缓存减少90%至99%的特征缓存内存，同时报告推理速度与生成质量改善。可调秩支持在缓存大小与表示能力之间取舍，测试时校正则用于改善生成结果。这一内存降幅针对特征缓存，并非模型总内存或设备整体显存。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.06312" target="_blank" rel="noopener">
+          <span class="en">Training Video Diffusion World Models in Under 50 GPU Hours</span>
+          <span class="zh">以不足50 GPU小时从零训练视频扩散世界模型</span>
+        </a>
+      </h3>
+      <p class="authors">Jerry Xiong, Ying Shen, Ismini Lourentzou</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06312" target="_blank" rel="noopener">arXiv:2612.06312</a> · 2026-12-03T18:59:23Z</p>
+      <p class="summary">
+        <span class="en">WDDQ combines a highly compressed latent space, a causal diffusion decoder and a masked predictor to train a Minecraft world model from scratch in under 50 GPU hours. The authors report performance above existing open-source models without distilling pretrained visual encoders or using privileged 3D geometry. The recipe targets the training-cost barrier that often confines world-model research to fine-tuning. The reported result is specific to Minecraft, and the supplied abstract does not identify the GPU model needed to interpret the compute budget.</span>
+        <span class="zh">WDDQ结合高度压缩的潜空间、因果扩散解码器与掩码预测器，以不足50 GPU小时从零训练Minecraft世界模型。作者报告其表现超过已有开源模型，且无需蒸馏预训练视觉编码器，也不使用额外提供的三维几何信息。这套方法旨在降低训练成本，让世界模型研究不再局限于微调。结果针对Minecraft场景，所提供的摘要没有列明GPU型号，解释算力预算时仍缺少这一条件。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.06223" target="_blank" rel="noopener">
+          <span class="en">LeVJEPA Scaling Laws Connect Pretraining Compute to Downstream Performance</span>
+          <span class="zh">LeVJEPA缩放规律连接预训练算力与下游表现</span>
+        </a>
+      </h3>
+      <p class="authors">Andy Zeyi Liu, Haoran Sun, Yagiz Devre, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06223" target="_blank" rel="noopener">arXiv:2612.06223</a> · 2026-12-03T18:29:31Z</p>
+      <p class="summary">
+        <span class="en">The authors study LeVJEPA encoders from 5.5 million to 1.01 billion parameters using approximately 170,000 hours of video to derive empirical pretraining scaling laws. Test loss correlates with downstream image recognition, video understanding and robotic manipulation performance across scale. Separate fits for training to convergence and roughly one pass over mostly fresh data distinguish repeated-data training from fresh-data scaling. These empirical laws inform compute allocation within the studied setup, without establishing universal scaling behaviour for all JEPA models.</span>
+        <span class="zh">作者使用约17万小时视频，研究550万至10.1亿参数的LeVJEPA编码器，并拟合预训练的经验缩放规律。跨不同规模，测试损失与图像识别、视频理解及机器人操作等下游任务表现相关。研究分别拟合训练至收敛，以及主要使用新数据训练约一遍的情形，区分重复数据训练与新数据扩展的影响。这些经验规律有助于在所研究配置内分配算力，但并未证明所有JEPA模型都遵循相同规律。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.06192" target="_blank" rel="noopener">
+          <span class="en">Mask-Driven Multi-Token Prediction Accelerates Speech LLMs</span>
+          <span class="zh">掩码驱动的多Token预测加速语音大模型</span>
+        </a>
+      </h3>
+      <p class="authors">Haoning Xu, Zhaoqing Li, Shuang Liu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06192" target="_blank" rel="noopener">arXiv:2612.06192</a> · 2026-12-03T18:12:36Z</p>
+      <p class="summary">
+        <span class="en">MSMTP trains speech LLMs by masking contiguous acoustic-token spans in place, then predicts up to three speech tokens per forward pass in the reported K=2 setup. On an Nvidia H800, waveform synthesis is 1.34–1.77× faster than matched autoregressive baselines; four VocalNet-8B training epochs take 116 GPU hours versus 161 and 467 for two adapted alternatives. Faster generation has an accuracy tradeoff: on CosyVoice 2, English word and Chinese character error rates increase by 0.25 and 0.10 percentage points. These workload-specific gains need to be assessed together with the speech-quality cost.</span>
+        <span class="zh">MSMTP在原位置遮蔽连续声学Token片段来训练语音大模型，并在所报告的K=2设置中每次前向传播最多预测3个语音Token。在Nvidia H800上，波形合成相对匹配的自回归基线加速1.34至1.77倍；VocalNet-8B训练4轮耗时116 GPU小时，另外两种适配方法分别为161和467 GPU小时。生成提速伴随精度代价：在CosyVoice 2上，英语词错误率与中文字符错误率分别上升0.25和0.10个百分点。评估这些特定负载上的收益时，需要同时考虑语音质量损失。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.06029" target="_blank" rel="noopener">
+          <span class="en">GRID Uses Multi-Hop Dependencies for Parallel Diffusion-LLM Decoding</span>
+          <span class="zh">GRID利用多跳依赖改进扩散语言模型并行解码</span>
+        </a>
+      </h3>
+      <p class="authors">Harel Mendelman, Shaked Brody, Roi Ronen, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06029" target="_blank" rel="noopener">arXiv:2612.06029</a> · 2026-12-03T16:36:51Z</p>
+      <p class="summary">
+        <span class="en">GRID replaces direct attention-edge scores with effective resistance to account for direct and multi-hop dependencies when unmasking tokens in diffusion LLMs. The training-free sampler reports up to a 2× decoding-step speedup over the fastest competing sampler at a given quality threshold on ParallelBench. A controlled dependency benchmark also shows its advantage increasing with graph depth. Fewer decoding steps do not alone establish a matching wall-clock gain, since the supplied excerpt does not quantify graph-computation overhead.</span>
+        <span class="zh">GRID以有效电阻替代直接注意力边权，在扩散语言模型解除Token掩码时同时考虑直接依赖与多跳依赖。这种无需训练的采样器在ParallelBench上、给定质量门槛下，相对最快的对比采样器报告最高2倍的解码步数加速。受控依赖基准还显示，其优势随图深度增加而扩大。解码步数减少并不直接等于相同比例的实际耗时下降，因为所提供的摘要没有量化图计算开销。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.06007" target="_blank" rel="noopener">
+          <span class="en">DriveZip Compresses Driving VLA Tokens with Geometry and Semantics</span>
+          <span class="zh">DriveZip结合几何与语义压缩驾驶VLA视觉Token</span>
+        </a>
+      </h3>
+      <p class="authors">Lin Sha, Qinghai Miao, Min Huang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.06007" target="_blank" rel="noopener">arXiv:2612.06007</a> · 2026-12-03T16:20:39Z</p>
+      <p class="summary">
+        <span class="en">DriveZip compresses visual tokens inside a driving vision-language-action model&#x27;s vision transformer, using actor and road cues, visual diversity and predicted relative depth to select and aggregate patches. At 10% post-compression token retention, the authors report the lowest average collision rates among the evaluated compression methods. Earlier compression aims to reduce work in subsequent visual blocks and the language model while preserving planning-relevant information. This is a relative result in the tested evaluation, without a quantified end-to-end latency or real-road safety result in the supplied excerpt.</span>
+        <span class="zh">DriveZip在驾驶视觉语言动作模型的视觉Transformer内部压缩Token，结合交通参与者、道路信息、视觉多样性与预测相对深度，选择并聚合图像块。作者报告，在压缩后仅保留10% Token时，该方法在所比较的压缩方案中取得最低平均碰撞率。提前压缩旨在同时减少后续视觉模块与语言模型的计算，并保留轨迹规划所需信息。这是特定评测中的相对结果，所提供的摘要没有给出端到端延迟的量化数据或真实道路安全验证。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-06 01:17 UTC · <a href="../2026-12-06.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-06 01:17 UTC · <a href="../2026-12-06.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

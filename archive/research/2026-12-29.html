@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-29">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Low-bit inference puts hardware choices to the test — Semi Research 2026-12-29</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-29.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Tuesday, December 29, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月29日 星期二</span>
+    </div>
+    <h1>
+      <span class="en">Low-bit inference puts hardware choices to the test</span>
+      <span class="zh">低比特推理考验硬件适配能力</span>
+    </h1>
+    <p class="dek">
+      <span class="en">One team runs compressed weights directly on Qualcomm NPUs, while another reduces the work needed to rescale 4-bit dot products. A study of sparse attention shows how average perplexity can hide large errors on copying tasks.</span>
+      <span class="zh">一项研究让高通 NPU 直接使用压缩权重进行计算，另一项研究降低了 4 比特点积的缩放开销。稀疏注意力实验还发现，平均困惑度几乎不变时，模型的序列复制准确率仍可能大幅下降。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="accelerators">
+    <h2>
+      <span class="en">AI Accelerators &amp; Low-Bit Computing</span>
+      <span class="zh">AI 加速器与低比特计算</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40642" target="_blank" rel="noopener">
+          <span class="en">eTorch-QNN runs compressed LLM weights directly on Qualcomm NPUs</span>
+          <span class="zh">eTorch-QNN 让高通 NPU 直接使用压缩的大模型权重</span>
+        </a>
+      </h3>
+      <p class="authors">R. Song, M. Liu, J. Tang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40642" target="_blank" rel="noopener">arXiv:2612.40642</a> · 2026-12-24T09:13:56Z</p>
+      <p class="summary">
+        <span class="en">On Qualcomm’s SA8797, eTorch-QNN decoded Qwen3-1.7B at 51.83–55.32 tokens/s in one process and 186.47–197.88 tokens/s across four processes. The tests used 4-bit weights, 16-bit activations and a static context capacity of 4,096 tokens. Custom kernels let the NPU operate directly on compressed GPTQ W4 and GGUF FP8 weights, reducing pressure on device memory.</span>
+        <span class="zh">在高通 SA8797 上，eTorch-QNN 运行 Qwen3-1.7B 时，单进程解码速度为每秒 51.83–55.32 个 token，四进程总吞吐量为每秒 186.47–197.88 个 token。测试采用 4 比特权重和 16 比特激活值，静态上下文容量为 4,096 个 token。定制内核让 NPU 能直接使用压缩格式的 GPTQ W4 和 GGUF FP8 权重进行计算，减轻端侧内存压力。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40738" target="_blank" rel="noopener">
+          <span class="en">MacroFit picks one scale per output row for MXFP4 inference</span>
+          <span class="zh">MacroFit 为 MXFP4 推理的每个输出行选取一个缩放因子</span>
+        </a>
+      </h3>
+      <p class="authors">L. Zhao, H. Li, H. Yang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40738" target="_blank" rel="noopener">arXiv:2612.40738</a> · 2026-12-24T10:40:26Z</p>
+      <p class="summary">
+        <span class="en">MacroFit lowered WikiText-2 perplexity and improved mean accuracy across six tasks on Qwen3-8B compared with per-row Macro Block Scaling. It evaluates 16 candidate scales offline for each row, accounting for how rounding errors across groups cancel or reinforce one another. At inference time, the matrix multiplication kernel applies the extra scale just once per completed dot product.</span>
+        <span class="zh">在 Qwen3-8B 上，与按行缩放的 Macro Block Scaling 方法相比，MacroFit 降低了 WikiText-2 困惑度，并提高了六项任务的平均准确率。该方法为每一行离线评估 16 个候选缩放因子，考虑不同分组的舍入误差在点积中如何相互抵消或叠加。推理时，矩阵乘法内核只需在每次点积完成后额外缩放一次。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">GPU Architecture</span>
+      <span class="zh">GPU 架构</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40742" target="_blank" rel="noopener">
+          <span class="en">SpectraSim models ray tracing on Nvidia’s L40 cycle by cycle</span>
+          <span class="zh">SpectraSim 实现英伟达 L40 光线追踪的周期级仿真</span>
+        </a>
+      </h3>
+      <p class="authors">W. Liao, Z. Wang, Z. Yang, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40742" target="_blank" rel="noopener">arXiv:2612.40742</a> · 2026-12-24T10:45:31Z</p>
+      <p class="summary">
+        <span class="en">In the WKND scene, SpectraSim reproduced the Nvidia L40’s exact sequence of instance tests for 3,883 of 4,096 rays, compared with 2,096 for Vulkan-Sim 2.0. The simulator feeds shader hit reports back into hardware traversal so it can skip pending work. Across seven LumiBench scenes, every ray’s hit or miss matched the GPU’s result.</span>
+        <span class="zh">在 WKND 场景的 4,096 条光线中，SpectraSim 对其中 3,883 条光线精确复现了英伟达 L40 的实例相交测试顺序，Vulkan-Sim 2.0 则复现了 2,096 条。仿真器将着色器报告的命中信息反馈给硬件遍历模块，使其能跳过后续不必要的测试。在七个 LumiBench 场景中，每条光线的命中或未命中结果都与 GPU 实测一致。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="eda">
+    <h2>
+      <span class="en">Electronic Design Automation</span>
+      <span class="zh">电子设计自动化</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40697" target="_blank" rel="noopener">
+          <span class="en">DeRTL turns design specifications into a reference model for RTL generation</span>
+          <span class="zh">DeRTL 将设计规格转化为 RTL 生成与验证所用的参考模型</span>
+        </a>
+      </h3>
+      <p class="authors">Y. Tan, X. Meng, Z. Jiang, Y. Lyu</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40697" target="_blank" rel="noopener">arXiv:2612.40697</a> · 2026-12-24T09:58:00Z</p>
+      <p class="summary">
+        <span class="en">DeRTL extracts module interfaces, protocol timing and functional requirements from natural-language specifications before generating RTL. It compiles those requirements into an executable model and checks the RTL against it cycle by cycle. When modules fail an integration test, replaying each instance’s inputs helps distinguish logic errors from wiring mistakes.</span>
+        <span class="zh">DeRTL 在生成 RTL 前，先从自然语言规格中提取模块接口、协议时序和功能要求。系统将这些要求编译成可执行参考模型，逐周期比对 RTL 与参考模型的输出。若模块集成测试失败，系统会回放各实例的输入，帮助区分模块内部逻辑错误与实例间连线错误。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">Attention &amp; Inference</span>
+      <span class="zh">注意力机制与推理</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.40731" target="_blank" rel="noopener">
+          <span class="en">Sparse attention can miss tokens that copying heads need</span>
+          <span class="zh">稀疏注意力可能漏选负责复制的注意力头所需的 token</span>
+        </a>
+      </h3>
+      <p class="authors">R. Das, S. Datta</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.40731" target="_blank" rel="noopener">arXiv:2612.40731</a> · 2026-12-24T10:29:06Z</p>
+      <p class="summary">
+        <span class="en">In Qwen3 experiments with many similar distractor sequences, sharing a single token selection across attention heads cost 20–30 percentage points of copying accuracy. Errors in how the sparse attention indexer approximated full attention cost another 20–30 points. Perplexity barely moved, so relying on it alone could conceal failures in heads that copy earlier patterns.</span>
+        <span class="zh">在加入大量相似干扰序列的 Qwen3 实验中，各注意力头共用同一组入选 token，导致序列复制准确率下降 20–30 个百分点。稀疏注意力索引器在拟合全量注意力时产生的误差又造成了 20–30 个百分点的损失。实验中困惑度几乎没有变化，单看这一指标容易忽略负责复制前文模式的注意力头出现的失误。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41338" target="_blank" rel="noopener">
+          <span class="en">CDLM-Solver generates 1,024 tokens in 16 model evaluations</span>
+          <span class="zh">CDLM-Solver 仅需 16 次模型求值即可生成 1,024 个 token</span>
+        </a>
+      </h3>
+      <p class="authors">M. Zhang, W. Luo, T. Hu, J. S. Liu</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41338" target="_blank" rel="noopener">arXiv:2612.41338</a> · 2026-12-24T17:59:09Z</p>
+      <p class="summary">
+        <span class="en">On LangFlow-OpenWebText, CDLM-Solver generated 1,024-token passages in 16 model evaluations, running 45 times as fast as the native 1,024-step sampler. It concentrates evaluations in the noise range where token positions most strongly influence each other. The sampler strengthens feedback between positions without retraining the diffusion language model.</span>
+        <span class="zh">在 LangFlow-OpenWebText 上，CDLM-Solver 仅用 16 次模型求值就生成了长达 1,024 个 token 的文本，速度是原生 1,024 步采样器的 45 倍。该方法将求值集中在各 token 位置相互影响最强的噪声区间。采样器无需重新训练扩散语言模型，就能增强不同位置之间的反馈。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="devices">
+    <h2>
+      <span class="en">Materials &amp; Characterization</span>
+      <span class="zh">材料与表征</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41067" target="_blank" rel="noopener">
+          <span class="en">DiffraCSP reconstructs crystal structures from powder diffraction patterns</span>
+          <span class="zh">DiffraCSP 从粉末衍射图谱重建晶体结构</span>
+        </a>
+      </h3>
+      <p class="authors">H. Gao, B. Cao, C. Chai, Q. Liu</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41067" target="_blank" rel="noopener">arXiv:2612.41067</a> · 2026-12-24T14:43:06Z</p>
+      <p class="summary">
+        <span class="en">On PXRD-Bench samples with known element counts and unseen structural prototypes, DiffraCSP recovered the correct crystal structure among 20 candidates in 51.46% of cases. The strongest diffraction baseline reached 35.89%, and a composition-only model reached 11.12%. DiffraCSP uses the full powder X-ray diffraction profile and composition constraints, eliminating the need to index peaks or assign a space group first.</span>
+        <span class="zh">在 PXRD-Bench 中，对于已知各元素原子数且结构原型未在训练中出现的样本，DiffraCSP 给出的 20 个候选中包含正确晶体结构的比例为 51.46%。最强的衍射基线方法为 35.89%，仅使用成分信息的模型为 11.12%。DiffraCSP 直接利用完整的粉末 X 射线衍射图谱和成分约束，无需预先对衍射峰进行指标化或确定空间群。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Machine Learning</span>
+      <span class="zh">量子机器学习</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.41253" target="_blank" rel="noopener">
+          <span class="en">Quantum feature maps favor narrower bandwidths after a data shift</span>
+          <span class="zh">数据分布偏移后，量子特征映射在较窄带宽下表现更佳</span>
+        </a>
+      </h3>
+      <p class="authors">A. B. Sonawane, S. Choe, L. Tamil</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.41253" target="_blank" rel="noopener">arXiv:2612.41253</a> · 2026-12-24T16:54:43Z</p>
+      <p class="summary">
+        <span class="en">In noiseless simulations of three medical imaging distribution shifts, both quantum kernel families consistently selected a wider bandwidth on source data than worked best on target data. On an external oral-lesion dataset, using the source setting reduced the area under the ROC curve by 0.080–0.111 relative to the best tested target setting. The results show how tuning on one dataset can leave quantum representations too sensitive to variation in another.</span>
+        <span class="zh">研究人员在无噪声仿真中测试了三种医学影像数据分布偏移情形，两类量子核在源数据上选出的带宽均高于目标数据上的实测最优值。在外部口腔病变数据集上，沿用源数据带宽时，ROC 曲线下面积比采用目标数据上测得的最优带宽低 0.080–0.111。结果表明，在一个数据集上调出的参数可能使量子特征表示对另一数据集中的变化过于敏感。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-29 01:12 UTC · <a href="../2026-12-29.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-29 01:12 UTC · <a href="../2026-12-29.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

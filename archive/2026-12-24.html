@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-24">
+<meta name="generator" content="semi-news-daily">
+<title>AI demand stretches memory contracts to seven years — Semi News 2026-12-24</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Thursday, December 24, 2026</span>
+      <span class="zh">2026年12月24日 星期四</span>
+    </div>
+    <h1>
+      <span class="en">AI demand stretches memory contracts to seven years</span>
+      <span class="zh">AI 需求推动存储芯片供货合约延长至七年</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Samsung and SK hynix are extending supply agreements as SK hynix reports bookings through 2029 for AI memory. Other constraints are already visible from the fab to the data center, with Nvidia alone accounting for an estimated 6% to 9% of global EUV capacity and grid delays slowing a 34 GW buildout in Inner Mongolia.</span>
+      <span class="zh">三星和 SK 海力士延长存储芯片供货合约，SK 海力士称其 AI 存储产能已被预订至 2029 年底。从晶圆厂到数据中心，产能和供电也面临压力。据估算，仅英伟达的 AI 芯片就占用全球 6% 至 9% 的 EUV 光刻产能，内蒙古总规模达 34 GW 的 AI 数据中心建设则因电网扩容滞后而放缓。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory</span>
+      <span class="zh">存储芯片</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOcTh4WVYtQVd5YVRmQkhNQVo4b3pQWjh0a2NIUDE5TkpqV3RyZEFydUtuZEkwa1daeTlFVDhhZWlsb0EyN3htOXdGeHY1bGJad1p5bVppQm5zV0RHakdkU0RFVjFWN3U3NUFlNWJISGdiNUtYaUlXZWdkN3AtQUY3akFNVDY4bGozRVV4MUhPbHAyU1FIUnF6dVB3c1NCeXlOTWZn?oc=5" target="_blank" rel="noopener">
+          <span class="en">Samsung and SK hynix extend memory supply deals to seven years</span>
+          <span class="zh">三星和 SK 海力士将存储芯片供货合约延长至七年</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Seoul Economic Daily</span> · 3h ago</span>
+        <span class="zh"><span class="source">Seoul Economic Daily</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Samsung and SK hynix have extended memory supply agreements to seven years, Seoul Economic Daily reports. The longer terms let customers plan purchases across several hardware generations and give suppliers a longer view of demand when deciding whether to expand production.</span>
+        <span class="zh">据《首尔经济日报》报道，三星和 SK 海力士已将存储芯片供货合约期限延长至七年。客户可以据此安排跨越数代硬件的采购计划，供应商在决定是否扩产时也能更早掌握未来需求。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9ib0R6dUdmZ0NQY1ZtQ1lJZEx3c0FNMFdWX1M0NGE5azludFJLNWNWa0ZUMHE2S09GX3A3WVRoNjB2Um9SbldwVWlFTUNfdUUweEpXYkNsWGQ0eTV3N053Ql96XzdWU0RlMGF1REtaNXNNa0JyZkE?oc=5" target="_blank" rel="noopener">
+          <span class="en">SK hynix says customers have booked AI memory capacity through 2029</span>
+          <span class="zh">SK 海力士称 AI 存储产能已被预订至 2029 年底</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">BigGo Finance</span> · 1h ago</span>
+        <span class="zh"><span class="source">BigGo Finance</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SK hynix says customers have booked its AI memory production capacity through the end of 2029. Buyers seeking additional volume before then may have to rely on new capacity coming online or existing customers changing their orders.</span>
+        <span class="zh">SK 海力士称，直至 2029 年底的 AI 存储芯片产能都已被客户订满。在此之前，想要追加采购的客户可能需要等待新增产能投产，或等现有客户调整订单、腾出供货额度。</span>
+      </p>
+    </article>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZEwxR3p2MFdZeXhnamRwSWRnejBoRFo4a19VcnhCVDNnQzh4RERuVncxa2lrT1dKN1pQVnhhZlAxT2dhUncwY2VlVmZfdmNCbFozaDdyVzM4UmMtanJhUXhlM1JjdWNkRDh5aFdhRE5aelprSkxLR2JCUnFhU29xUFlPdXd4djljemRYTEpGSFpiMHp6S0hya29jaG1aSklLZXczcU5kZHo?oc=5" target="_blank" rel="noopener">
+          <span class="en">SK hynix plans $10 billion commitment to AI and semiconductor fund</span>
+          <span class="zh">SK 海力士拟向 AI 与半导体基金出资 100 亿美元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Bloomberg</span> · 1h ago</span>
+        <span class="zh"><span class="source">Bloomberg</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SK hynix plans to commit $10 billion to a fund focused on AI and semiconductors, Bloomberg reports. The fund would give the memory maker a way to invest in companies across the AI supply chain. How much of that capital will go toward manufacturing capacity remains unclear.</span>
+        <span class="zh">据彭博社报道，SK 海力士计划向一只专注于 AI 和半导体的基金出资 100 亿美元。通过这只基金，SK 海力士可投资 AI 供应链各环节的企业。目前尚不清楚其中有多少资金将用于扩充制造产能。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/power-grid-bottlenecks-are-already-slowing-chinas-massive-34-gigawatt-ai-data-center-buildout-in-inner-mongolia-substation-lags-threaten-goals-despite-300-gigawatts-of-power-capacity" target="_blank" rel="noopener">
+          <span class="en">Grid delays slow Inner Mongolia’s 34 GW AI data center buildout</span>
+          <span class="zh">电网扩容滞后，内蒙古 34 GW AI 数据中心建设放缓</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 8h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Local grid constraints are slowing the rollout of 34 GW of AI data centers in Inner Mongolia. The region has ample generating capacity, but utilities cannot expand the distribution network fast enough to deliver power to new sites. Grid connections could determine when operators can switch on their accelerators.</span>
+        <span class="zh">内蒙古规划建设的 AI 数据中心总规模达 34 GW，当地电网瓶颈已拖慢建设进度。当地发电能力充足，但配电网扩容速度跟不上新园区的用电需求。运营商何时能启用加速器，可能取决于园区何时能接通电网。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/" target="_blank" rel="noopener">
+          <span class="en">FlashCUA runs a computer-use agent at about 100 ms on one Nvidia B300</span>
+          <span class="zh">FlashCUA 在单张英伟达 B300 上将电脑操作智能体的端到端延迟控制在约 100 毫秒</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 10h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 10小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Carnegie Mellon researchers report about 100 ms of end-to-end latency for a Qwen4-35B agent operating a computer on a single Nvidia B300. Their open-source FlashCUA software required no additional model training and ran up to twice as fast as OpenAI’s Skydive in the reported comparison.</span>
+        <span class="zh">卡内基梅隆大学研究人员在单张英伟达 B300 上运行基于 Qwen4-35B 的电脑操作智能体，测得端到端延迟约为 100 毫秒。团队采用开源软件 FlashCUA，无需对模型进行额外训练，在所披露的对比测试中，运行速度最高达到 OpenAI Skydive 的两倍。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOcmtSM1ZvYmNPMktfNXlua0ktRkVmOWFtSVJ2X1hqYUVsUDZOaWlYUktDT0FUcjZLZ1RaZTRmczFFUEI5RUJwUzBSWVFQdUxiZnN4b0llNEU1R1REQnRqWTJsdFA1NWE5S1hhbk15R0YyaFNLUVljRk5BVV9LOVN5WnVZLUxsWE9GaUZaN3pCaktITm5UcFUxd1Bfd0tydkQ1RmN3?oc=5" target="_blank" rel="noopener">
+          <span class="en">Epoch puts Nvidia AI chips at 6% to 9% of global EUV capacity</span>
+          <span class="zh">Epoch 估算英伟达 AI 芯片占全球 EUV 光刻产能的 6% 至 9%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">MLQ.ai</span> · 7h ago</span>
+        <span class="zh"><span class="source">MLQ.ai</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Epoch estimates that manufacturing Nvidia’s AI chips uses 6% to 9% of global extreme ultraviolet lithography capacity. For foundries, the number of EUV exposures each wafer requires helps determine how much scanner time a customer needs, even at a fixed wafer volume.</span>
+        <span class="zh">Epoch 估算，生产英伟达 AI 芯片需占用全球 6% 至 9% 的极紫外（EUV）光刻产能。对晶圆代工厂而言，即使晶圆投片量相同，每片晶圆所需的 EUV 曝光次数也会影响客户占用的光刻机工时。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Design Tools</span>
+      <span class="zh">半导体设备与设计工具</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.eetimes.com/siemens-targets-chipmakers-homegrown-verification-burden-with-breker-deal/" target="_blank" rel="noopener">
+          <span class="en">Siemens looks to Breker deal to cut custom SoC verification work</span>
+          <span class="zh">西门子借助 Breker 交易减少芯片厂商自研 SoC 验证工具的工作量</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times</span> · 2h ago</span>
+        <span class="zh"><span class="source">EE Times</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Siemens plans to use its deal with Breker to turn specialist system-on-chip verification methods into tools that design teams can reuse. Testing how blocks interact often forces chipmakers to build their own test infrastructure. Reusable tools could reduce the work needed to adapt those tests to each new chip.</span>
+        <span class="zh">西门子计划通过与 Breker 的交易，将专业的片上系统（SoC）验证方法开发成设计团队可复用的工具。为了测试各模块之间的交互，芯片厂商往往需要自建测试平台。工具复用有望减少为每款新芯片适配测试的工作量。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Export Controls</span>
+      <span class="zh">政策与出口管制</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/tech-industry/policy/chinese-firms-signed-deals-for-over-usd512-million-of-restricted-nvidia-chips-from-2023-to-2026-public-stock-exchange-filings-reveal-continued-demand-for-ai-chips-despite-export-controls" target="_blank" rel="noopener">
+          <span class="en">Chinese firms signed deals for over $512 million in restricted Nvidia chips</span>
+          <span class="zh">中国企业签约采购受限英伟达芯片，合同金额超 5.12 亿美元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 8h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Public filings show that Chinese companies signed contracts worth more than $512 million for Nvidia chips subject to export controls between 2023 and 2026. The orders document continued demand under the restrictions. The filings alone do not establish how many chips reached buyers.</span>
+        <span class="zh">公开披露文件显示，2023 年至 2026 年间，中国企业签约采购受出口管制的英伟达芯片，合同总额超过 5.12 亿美元。这些订单表明，出口限制下相关需求依然存在。仅凭签约记录无法确定实际交付的芯片数量。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1XUnpvNTZsRDZ1eVltaF9BeDlmcFlrZVdMaHpDbmlyelM0UXZZZ3pEN2d4VVBTT2k2REFBSUg1T2RhSktrdjFvZ1IxSDVLUE5OWExWTk1mUU5yclN2d2Mya1hOUHRqN3BvOGljM1pVTHFDMFo2UXfSAXtBVV95cUxQelpScFNGV00zX2xqX0pENXF5NEhmem1RNFlERDBXb1R2cHpSSEd0Y05pRGU2ZWVsWUlScUwySlRKRE5PZDRVcnN5Umt5N2FITU91a0tJdEJ0WnpXT0VwYmNTVWFyUWhlYURZMm9ZNzdpWjlReVdlQjNUazQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">ASML plans to lobby against US AI chip export bill</span>
+          <span class="zh">ASML 计划游说美国国会，反对 AI 芯片出口管制法案</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">CNBC</span> · 8h ago</span>
+        <span class="zh"><span class="source">CNBC</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">ASML plans to lobby US lawmakers over an AI chip export bill that targeted Nvidia, CNBC reports. A key issue for the lithography supplier is whether it can keep servicing machines in China. Restrictions on repairs could affect production at fabs that already own the equipment.</span>
+        <span class="zh">据 CNBC 报道，ASML 计划就一项针对英伟达的 AI 芯片出口管制法案游说美国国会议员。对这家光刻机供应商而言，关键问题之一是能否继续为中国境内的设备提供维护服务。如果维修受限，已安装这些设备的晶圆厂的生产也可能受到影响。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="earnings">
+    <h2>
+      <span class="en">Quarterly Results</span>
+      <span class="zh">季度业绩</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.eetasia.com/data-center-component-revenue-jumps-202-in-3q-2026-on-memory-and-cpu-demand/" target="_blank" rel="noopener">
+          <span class="en">Data center component revenue jumps 202% in the third quarter</span>
+          <span class="zh">第三季度数据中心零部件营收增长 202%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">EE Times Asia</span> · 2h ago</span>
+        <span class="zh"><span class="source">EE Times Asia</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Data center component revenue rose 202% in the third quarter of 2026, with server CPU revenue doubling year over year. Higher memory prices accounted for part of the spending increase, so the revenue figure alone cannot tell us how much unit demand grew.</span>
+        <span class="zh">2026 年第三季度，数据中心零部件营收增长 202%，其中服务器 CPU 营收同比翻番。存储芯片涨价推高了部分采购支出，因此不能把营收增幅直接等同于采购量增幅。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">AI Chip Challengers</span>
+      <span class="zh">AI 芯片新势力</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/custom-ai-chips-projected-to-outsell-gpus-in-2027-how-ai-agents-threaten-nvidias-cuda-moat-why-hyperscalers-are-building-their-own-silicon-and-the-risk-of-going-custom" target="_blank" rel="noopener">
+          <span class="en">Custom AI chips could outsell GPUs in 2027</span>
+          <span class="zh">定制 AI 芯片销量有望在 2027 年超过 GPU</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 10h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 10小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">A forecast covered by Tom’s Hardware puts custom AI chip sales ahead of GPUs in 2027 as large cloud providers design their own processors. In-house designs let operators tailor hardware to recurring workloads, but moving applications away from Nvidia’s CUDA ecosystem adds software development costs.</span>
+        <span class="zh">据 Tom’s Hardware 报道，随着大型云服务商自研处理器，一项预测认为定制 AI 芯片的销量将在 2027 年超过 GPU。自研芯片让云厂商可以针对高频运行的工作负载优化硬件，但将应用迁出英伟达 CUDA 生态也会增加软件开发成本。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-24 01:13 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-24 01:13 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

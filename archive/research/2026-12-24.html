@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-24">
+<meta name="generator" content="semi-news-daily (research)">
+<title>When does reusing data save time? — Semi Research 2026-12-24</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2026-12-24.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Thursday, December 24, 2026</span>
+      <span class="zh">研究摘要 · 2026年12月24日 星期四</span>
+    </div>
+    <h1>
+      <span class="en">When does reusing data save time?</span>
+      <span class="zh">数据复用何时能节省计算时间？</span>
+    </h1>
+    <p class="dek">
+      <span class="en">A wafer-scale solver keeps sparse matrices in SRAM, while language models reuse cached messages and share attention scans. The payoff depends on how often the same matrix is solved, how much context carries over and which computations still need to run.</span>
+      <span class="zh">晶圆级求解器将稀疏矩阵常驻片上 SRAM，语言模型则复用消息缓存，让多个查询共享一次注意力索引扫描。能节省多少时间，取决于同一矩阵要用来求解多少次、上下文有多少可以沿用，以及哪些计算仍需重做。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="accelerators">
+    <h2>
+      <span class="en">Wafer-Scale Accelerators</span>
+      <span class="zh">晶圆级加速器</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.37149" target="_blank" rel="noopener">
+          <span class="en">When wafer-scale SRAM pays off for conjugate gradients</span>
+          <span class="zh">晶圆级芯片的片上 SRAM 何时能加速共轭梯度求解？</span>
+        </a>
+      </h3>
+      <p class="authors">D. Renschler, J. Schäfer, J. Schober, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.37149" target="_blank" rel="noopener">arXiv:2612.37149</a> · 2026-12-22T14:20:51Z</p>
+      <p class="summary">
+        <span class="en">A wafer-scale solver that keeps the matrix in SRAM ran 1.2 to 2.3 times as fast as an Nvidia H200 on five large sparse matrices, excluding setup. It combined FP32 conjugate gradients with FP64 iterative refinement to reach a true residual of 10⁻¹⁰. Including setup but excluding a roughly 20-minute compilation, it took 14 to 551 solves per large matrix to pull ahead of the H200. On two smaller matrices, the H200 was faster even before setup costs.</span>
+        <span class="zh">在五个大型稀疏矩阵上，将矩阵常驻片上 SRAM 的晶圆级求解器速度达到英伟达 H200 的 1.2 至 2.3 倍，未计入初始化时间。该方法结合 FP32 共轭梯度法与 FP64 迭代求精，将真实残差降至 10⁻¹⁰。计入初始化时间、扣除约 20 分钟的编译时间后，每个大矩阵需重复求解 14 至 551 次，总耗时才低于 H200。在两个较小的矩阵上，即便不计初始化开销，H200 也更快。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">AI Inference &amp; Quantization</span>
+      <span class="zh">AI 推理与量化</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.37607" target="_blank" rel="noopener">
+          <span class="en">AttuneKV lets the receiving agent choose which cache entries to reuse</span>
+          <span class="zh">AttuneKV 让接收方智能体选择可复用的 KV 缓存条目</span>
+        </a>
+      </h3>
+      <p class="authors">H.-C. Lin, C.-L. Tai, C.-Y. Chen, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.37607" target="_blank" rel="noopener">arXiv:2612.37607</a> · 2026-12-22T18:01:23Z</p>
+      <p class="summary">
+        <span class="en">For incoming messages of 12,288 tokens, AttuneKV achieved a 2.92× speedup in time to first token over full prefill and 1.45× over RelayCaching. Agents sharing a model can exchange KV caches, but the receiver’s context can change which entries remain useful. AttuneKV uses attention from the first token after the message to decide separately which positions to recompute and which to keep in memory.</span>
+        <span class="zh">接收长度为 12,288 个 token 的消息时，AttuneKV 的首 token 延迟相较于完整预填充和 RelayCaching 分别降至约 34% 和 69%。使用同一模型的智能体可以交换 KV 缓存，但接收方的上下文会改变各条目的复用价值。AttuneKV 利用消息之后首个 token 的注意力信息，分别判断哪些位置需要重算、哪些条目值得保留。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.37709" target="_blank" rel="noopener">
+          <span class="en">FuseSpec drafts and verifies tokens in one forward pass</span>
+          <span class="zh">FuseSpec 在一次前向传播中并行起草和验证 token</span>
+        </a>
+      </h3>
+      <p class="authors">M. Arriola, Y. Fu, N. Oswald, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.37709" target="_blank" rel="noopener">arXiv:2612.37709</a> · 2026-12-22T18:51:19Z</p>
+      <p class="summary">
+        <span class="en">FuseSpec decoded 30% to 51% faster on average than DSpark on SPEED-Bench with models ranging from 8B to 27B parameters. At a 16K context length, the gain rose to 46% to 79%. A LoRA adapter lets the target model draft the next candidates while it verifies the current ones, and exact verification preserves the target model’s output distribution.</span>
+        <span class="zh">在 SPEED-Bench 上测试 80 亿至 270 亿参数的模型时，FuseSpec 的平均解码速度比 DSpark 快 30% 至 51%。上下文长度达到 16K 时，增幅扩大至 46% 至 79%。借助 LoRA 适配器，目标模型可在验证本轮候选 token 的同时生成下一轮候选，最终通过精确验证保持原有的输出分布。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.37542" target="_blank" rel="noopener">
+          <span class="en">GroupIndex shares a sparse attention scan across neighboring queries</span>
+          <span class="zh">GroupIndex 让相邻查询共用一次稀疏注意力索引扫描</span>
+        </a>
+      </h3>
+      <p class="authors">H. Liu, J. Shi, L. Niu, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.37542" target="_blank" rel="noopener">arXiv:2612.37542</a> · 2026-12-22T17:31:45Z</p>
+      <p class="summary">
+        <span class="en">GroupIndex trains an indexer to recover the union of keys that DeepSeek Sparse Attention would select for individual queries in a group. Averaging the queries can hide a key that matters to only one member. Learning the union lets neighboring queries share a scan of the prefix while targeting those easily missed keys.</span>
+        <span class="zh">GroupIndex 训练了一个索引器，学习预测 DeepSeek 稀疏注意力机制对组内各个查询分别选出的键的并集。直接对查询取平均，容易漏掉只对其中一个查询重要的键。以并集为学习目标，可以让相邻查询共用一次前缀扫描，同时兼顾这些容易遗漏的键。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.37744" target="_blank" rel="noopener">
+          <span class="en">Nested-MoE fits one pretrained model to multiple memory budgets</span>
+          <span class="zh">Nested-MoE 让一个预训练模型适配多档显存预算</span>
+        </a>
+      </h3>
+      <p class="authors">C. Tu, W. Cheng, P. Ye, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.37744" target="_blank" rel="noopener">arXiv:2612.37744</a> · 2026-12-22T18:59:11Z</p>
+      <p class="summary">
+        <span class="en">Nested-MoE builds a family of smaller models from one pretrained mixture-of-experts checkpoint by removing whole experts in a learned order. Each smaller model’s experts form a subset of those in the next larger model, so deployments can share weights across memory tiers. During joint distillation, a verifier protects shared experts from direct updates by the larger model on prompts the smaller model already answers correctly.</span>
+        <span class="zh">Nested-MoE 从一个预训练混合专家模型检查点出发，按学习得到的顺序逐个移除完整专家，生成一系列较小的模型。每个小模型的专家集合都是上一级大模型专家集合的子集，便于不同显存配置的部署共享权重。联合蒸馏时，如果验证器确认小模型已答对某道题，就会阻止大模型针对该题直接更新共享专家的权重。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.37417" target="_blank" rel="noopener">
+          <span class="en">Two-pass calibration fits quantization codebooks to shifting weights</span>
+          <span class="zh">两遍校准让量化码本适配误差补偿后的权重</span>
+        </a>
+      </h3>
+      <p class="authors">J. Peiró Ramos, O. Karlstad, A. Duric, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.37417" target="_blank" rel="noopener">arXiv:2612.37417</a> · 2026-12-22T16:26:35Z</p>
+      <p class="summary">
+        <span class="en">Two-pass trajectory calibration refits a quantization codebook to the values that GPTQ or LDLQ actually rounds after compensating for errors in earlier columns. The first pass records those values and the second reruns quantization from the original weights. Each layer keeps the new codebook only if output error falls, adding one offline pass without increasing inference work or codebook storage.</span>
+        <span class="zh">两遍轨迹校准法根据 GPTQ 或 LDLQ 补偿前序列的舍入误差后实际要量化的权重值，重新拟合量化码本。第一遍记录这些数值，第二遍从原始权重出发重新量化。各层只在输出误差降低时采用新码本，代价是多做一遍离线计算，推理计算量和码本存储空间均保持不变。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="circuits">
+    <h2>
+      <span class="en">Architecture &amp; Reliability</span>
+      <span class="zh">体系结构与可靠性</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.37644" target="_blank" rel="noopener">
+          <span class="en">ReSyst recovers affine model predictions with fewer redundant workers</span>
+          <span class="zh">ReSyst 减少容错推理中恢复仿射模型预测所需的冗余节点</span>
+        </a>
+      </h3>
+      <p class="authors">Ramy E. Ali</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.37644" target="_blank" rel="noopener">arXiv:2612.37644</a> · 2026-12-22T18:19:18Z</p>
+      <p class="summary">
+        <span class="en">ReSyst recovers exact predictions for K affine-model queries using K + 2E + S workers when E workers return errors and S are late. With at least one erroneous worker, that saves K workers over ApproxIFER. The method uses one error locator across all outputs, but nonlinear models can still introduce errors when queries are combined.</span>
+        <span class="zh">对于仿射模型的 K 个查询，若有 E 个节点返回错误结果、S 个节点响应超时，ReSyst 用 K + 2E + S 个节点即可精确恢复预测结果。只要至少有一个节点返回错误结果，所需节点数就比 ApproxIFER 少 K 个。该方法让所有输出共用一个错误定位器，但在非线性模型上，组合查询仍可能引入误差。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="quantum">
+    <h2>
+      <span class="en">Quantum Dynamics</span>
+      <span class="zh">量子动力学</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.37092" target="_blank" rel="noopener">
+          <span class="en">Forecasting quantum observables without knowing the Hamiltonian</span>
+          <span class="zh">在哈密顿量未知时预测量子多体系统的可观测量</span>
+        </a>
+      </h3>
+      <p class="authors">A. Pecilli, M. Rosati</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.37092" target="_blank" rel="noopener">arXiv:2612.37092</a> · 2026-12-22T13:56:28Z</p>
+      <p class="summary">
+        <span class="en">On ten-qubit transverse-field Ising models with previously unseen couplings, HaBICoP kept relative error in single-qubit expectation values below 50% for 12 to 42 time steps. Dynamic mode decomposition stayed below that threshold for 4 to 5 steps using the same observations. The transformer infers how the system evolves from a short history of one- and two-qubit measurements without being given the Hamiltonian or interaction graph.</span>
+        <span class="zh">在含有训练时未见过的耦合参数的 10 量子比特横场伊辛模型上，HaBICoP 能在 12 至 42 个时间步内将单量子比特期望值的相对误差控制在 50% 以下。使用相同观测数据的动态模态分解法只能维持 4 至 5 个时间步。该 Transformer 仅凭一段单量子比特和双量子比特期望值序列就能推断系统演化，无需预先给出哈密顿量或相互作用图。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-24 01:13 UTC · <a href="../2026-12-24.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2026-12-24 01:13 UTC · <a href="../2026-12-24.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

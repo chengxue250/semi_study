@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-10">
+<meta name="generator" content="semi-news-daily">
+<title>AI Hardware Expansion Meets Compliance and Memory Friction — Semi News 2026-12-10</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Thursday, December 10, 2026</span>
+      <span class="zh">2026年12月10日 星期四</span>
+    </div>
+    <h1>
+      <span class="en">AI Hardware Expansion Meets Compliance and Memory Friction</span>
+      <span class="zh">AI硬件扩张遭遇合规与存储阻力</span>
+    </h1>
+    <p class="dek">
+      <span class="en">Nvidia flags regulatory exposure as TSMC and Samsung reportedly pause advanced automotive chip projects for Chinese customers. A contraction in retail SSD shipments contrasts with continued HBM hiring and efforts to broaden accelerator platforms.</span>
+      <span class="zh">Nvidia披露监管风险，台积电与三星则据报暂停中国客户的先进汽车芯片项目。零售SSD出货收缩，与HBM人才招聘及加速器平台拓展形成供需分化的图景。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/directx-12-neural-rendering-delivers-up-to-9-6x-faster-ai-inference-across-nvidia-amd-intel-gpus-in-new-evolve-benchmarks/" target="_blank" rel="noopener">
+          <span class="en">DirectX 12 neural rendering benchmarks report up to 9.6× faster AI inference</span>
+          <span class="zh">DirectX 12神经渲染基准报告AI推理最高加速9.6倍</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 7h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Traverse Research&#x27;s Evolve benchmarks report up to 9.6× faster neural-network inference using dedicated AI hardware through DirectX 12&#x27;s new Linear Algebra API, according to Wccftech. The analysis follows the release of Shader Model 6.10 and covers Nvidia, AMD and Intel GPUs. It points to a common software path for neural rendering across vendors, although the maximum inference speedup does not establish an equivalent increase in game frame rates.</span>
+        <span class="zh">据Wccftech报道，Traverse Research的Evolve基准通过DirectX 12新增的Linear Algebra API调用专用AI硬件，报告神经网络推理最高加速9.6倍。这项分析紧随Shader Model 6.10发布，覆盖Nvidia、AMD与Intel GPU。结果展示了跨厂商神经渲染的共同软件路径，但推理的最高加速倍数并不等同于游戏帧率的同比例提升。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://semiwiki.com/semiconductor-manufacturers/globalfoundries/376989-fefet-based-time-domain-in-memory-computing-achieves-1887-tops-w-in-28nm-cmos/" target="_blank" rel="noopener">
+          <span class="en">Technion and GlobalFoundries report 1,887 TOPS/W for time-domain FeFET computing</span>
+          <span class="zh">Technion与GlobalFoundries报告时域FeFET计算能效达1,887 TOPS/W</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">SemiWiki</span> · 7h ago</span>
+        <span class="zh"><span class="source">SemiWiki</span> · 7小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Researchers at Technion and GlobalFoundries have demonstrated a reconfigurable, nonvolatile FeFET in-memory computing architecture in 28nm CMOS, with reported efficiency of 1,887 TOPS/W, SemiWiki reports. Performing computation in the time domain targets the energy cost of moving data between memory and processing logic. Comparisons with other accelerators require the design&#x27;s numerical precision and measurement conditions, which the supplied excerpt does not specify.</span>
+        <span class="zh">据SemiWiki报道，Technion与GlobalFoundries研究人员在28nm CMOS中展示了一种可重构、非易失的FeFET存内计算架构，报告能效为1,887 TOPS/W。该方案在时域执行计算，针对存储与处理逻辑之间的数据搬运能耗。若要与其他加速器比较，还需核对其计算精度和测量条件，所提供的摘要未列出这些信息。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://www.embedded.com/altera-expands-defense-grade-fpga-portfolio/" target="_blank" rel="noopener">
+          <span class="en">Altera adds its smallest Agilex 9 Direct RF FPGA</span>
+          <span class="zh">Altera推出尺寸最小的Agilex 9 Direct RF FPGA</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Embedded.com</span> · 4h ago</span>
+        <span class="zh"><span class="source">Embedded.com</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Altera has added the AGRW008 to its Agilex 9 Direct RF FPGA family, combining a 64 GSPS RF tile with programmable compute in a 32 × 22 mm lidless multichip package, Embedded.com reports. It is the family&#x27;s smallest Direct RF device to date and targets aerospace and defense platforms. The smaller package gives designers another option for integrating high-rate RF processing where board space is constrained.</span>
+        <span class="zh">据Embedded.com报道，Altera为Agilex 9 Direct RF FPGA系列新增AGRW008，在32 × 22毫米的无盖多芯片封装中集成64 GSPS RF芯粒与可编程计算单元。这是该系列迄今尺寸最小的Direct RF器件，面向航空航天与国防平台。更小的封装为电路板空间受限的高速射频处理系统提供了新的集成选择。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQano2eExKa2dSRnRjTEJnWmQ0N0stS3Y4OVFKaUtMV3JzUS01ZVpNbnN3d2NWakxtdWVRanpRdi14VWw1OUxFdWtQejBXb1ptUWU3Y0FmTTFPSVpPclZNdE56OERVSWJKVDZlYnVDdFB3dUVMeVNMMFNnNEZpUWxEdHhyVWRIOGRRcDlvbkNnMTQ?oc=5" target="_blank" rel="noopener">
+          <span class="en">TSMC and Samsung reportedly halt advanced automotive chip projects for Chinese clients</span>
+          <span class="zh">台积电与三星据报暂停中国客户的先进汽车芯片项目</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Dataconomy</span> · 8h ago</span>
+        <span class="zh"><span class="source">Dataconomy</span> · 8小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">TSMC and Samsung have halted advanced automotive chip projects for Chinese customers, Dataconomy reports. A pause at both foundries could narrow manufacturing options for affected automotive chip designers and put their project schedules at risk. The available report headline does not identify the customers, process nodes or duration of the halt.</span>
+        <span class="zh">据Dataconomy报道，台积电与三星已暂停中国客户的先进汽车芯片项目。两家代工厂同时暂停相关项目，可能缩小受影响汽车芯片设计公司的制造选择，并给项目进度带来风险。现有报道标题未说明具体客户、工艺节点或暂停期限。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory</span>
+      <span class="zh">存储</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://www.tomshardware.com/pc-components/ssds/global-retail-ssd-shipments-fell-19-percent-in-2025-amid-sky-high-nand-prices-seven-of-the-top-10-brands-are-now-chinese-as-smaller-firms-get-pushed-out" target="_blank" rel="noopener">
+          <span class="en">Global retail SSD shipments fell 19% in 2025</span>
+          <span class="zh">2025年全球零售SSD出货量下降19%</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 2h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Global retail SSD shipments fell 19% year over year in 2025, Tom&#x27;s Hardware reports, citing high NAND prices, weaker demand and manufacturers&#x27; continued focus on enterprise customers. Seven of the top ten retail brands are now Chinese, according to the report. The figures show pressure on the consumer storage channel alongside a change in brand composition; they describe retail SSDs rather than the entire SSD market.</span>
+        <span class="zh">据Tom&#x27;s Hardware报道，2025年全球零售SSD出货量同比下降19%，原因包括NAND价格高企、需求减弱，以及制造商持续侧重企业客户。报道还称，零售市场前十大品牌中已有七家为中国品牌。这些数据反映出消费级存储渠道承压与品牌结构变化，其统计范围是零售SSD，而非整个SSD市场。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNRU1taXdUUlBnaVgyZHowdGNudjFjSnpjZjc2a0RUMkhjcy1RbFlLOFJQTnhmUG44NDBiSWNDOHprR0VCNzM4bV9yWGN2U0Mwc1ZOb2x4LXExQVNSY0ZrY1l1VjFQaTNYMHRiMjB3VXRrdnVLUV82SGJRSkZxcWFUa25CZU5YWnFCZkVNM2ZQS1FGa1NG?oc=5" target="_blank" rel="noopener">
+          <span class="en">Micron seeks HBM designers in Seoul</span>
+          <span class="zh">Micron在首尔招募HBM设计人才</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">DigiTimes</span> · 34m ago</span>
+        <span class="zh"><span class="source">DigiTimes</span> · 34分钟前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Micron is seeking HBM designers in Seoul, DigiTimes reports. The hiring effort brings the company into South Korea&#x27;s memory-design talent market as it develops its HBM capabilities, making engineering recruitment another front in the competition for AI memory supply.</span>
+        <span class="zh">据DigiTimes报道，Micron正在首尔招募HBM设计人员。这一招聘行动使公司在发展HBM能力的同时进入韩国存储设计人才市场，也让工程人才争夺成为AI存储供应竞争的另一条战线。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://www.tomshardware.com/tech-industry/policy/asml-warns-of-unintended-consequences-if-us-passes-tighter-export-controls-proposed-rules-threaten-16-percent-of-companys-revenue-from-china" target="_blank" rel="noopener">
+          <span class="en">ASML warns tighter US export controls could have unintended consequences</span>
+          <span class="zh">ASML警告美国收紧出口管制可能产生意外后果</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Tom&#x27;s Hardware</span> · 3h ago</span>
+        <span class="zh"><span class="source">Tom&#x27;s Hardware</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">ASML warns that proposed tighter US export controls could have unintended consequences for its equipment business in China, Tom&#x27;s Hardware reports. The company is concerned about losing control over tools already deployed there under the MATCH Act proposals. The warning extends the commercial stakes beyond new equipment shipments to the installed base, while the measures remain described as proposed rules.</span>
+        <span class="zh">据Tom&#x27;s Hardware报道，ASML警告，美国拟议中的更严格出口管制可能给其在华设备业务带来意外后果。公司担忧，MATCH法案相关提案可能使其失去对已在中国部署设备的掌控。这一警告将商业影响由新设备出货延伸至已安装设备，相关措施在报道中仍属于拟议规则。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Geopolitics</span>
+      <span class="zh">政策与地缘政治</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUDZCY2lJcjQ2ckh0RWRMaS1LZU1xSG5lX2JwQjk4VE1XWjk3WFNkNFREc2VTWHlrOXNNOW4zS3lMdG1IQmtTcEQtUTllX09CZHZLaHZJdHV4YlpaaHpSWHN6ZnBWd1VhZFloS25EVy1YVThfS09FbDFiMEJsSjU1bDFlRkhCUGZrSk5lZkRUZk5xeUFsVFhQRWNwcVo3bGJjWGM3emhlU0N0N3ktQlVnS0FXSWo5OFluMi1sc2EycUI?oc=5" target="_blank" rel="noopener">
+          <span class="en">Nvidia flags investigations, lawsuits and possible export penalties in delayed filing</span>
+          <span class="zh">Nvidia在延迟提交的文件中披露调查、诉讼及潜在出口处罚风险</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Reuters</span> · 1h ago</span>
+        <span class="zh"><span class="source">Reuters</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Nvidia disclosed investigations, lawsuits and possible export-related penalties in a delayed filing, Reuters reports. The disclosure makes regulatory and legal exposure a material issue alongside demand for the company&#x27;s AI chips. Possible penalties are a disclosed risk, rather than evidence that a final penalty has been imposed.</span>
+        <span class="zh">据Reuters报道，Nvidia在一份延迟提交的文件中披露了调查、诉讼及可能面临的出口相关处罚。除AI芯片需求之外，这份披露使监管与法律风险也成为评估公司业务的重要因素。潜在处罚属于公司披露的风险，并不表示最终处罚已经作出。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="earnings">
+    <h2>
+      <span class="en">Earnings &amp; Markets</span>
+      <span class="zh">财报与市场</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdG1rN1ZxUzBiM3h0M3d4d1E1R1pROFlwemVEM0dRUXd3eEtJelI1WTJIeUlDLVVEVVhIMHFEd2I2QVNwLXFDOTMyQzIxaFZ6bzV4aVphaGRRTzNuS05ESkdVdjN4UXdFZ1B2QVNxOE1jcjFLRURRMnRIa050QVhEOEtBYVFwWWRyY2xqeXg4dlVHRUhpM0RrRXA2ZVV5TzNtVWc5S0VCeHl5RUNtRTNPS3BrZ293Q29URHlwV0dsYl9kQkotb1JkZEhmZzNUcEFSVlE?oc=5" target="_blank" rel="noopener">
+          <span class="en">Broadcom&#x27;s Q4 semiconductor sales jump 140%; software revenue reaches $8.9 billion</span>
+          <span class="zh">Broadcom第四季度半导体销售额增长140%，软件收入达89亿美元</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">TradingView</span> · 3h ago</span>
+        <span class="zh"><span class="source">TradingView</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Broadcom&#x27;s fourth-quarter semiconductor sales rose 140% year over year, while software revenue reached $8.9 billion, according to TradingView&#x27;s earnings charts. The results put rapid semiconductor growth alongside a substantial software revenue base, making the chip segment central to assessing the quarter&#x27;s business mix.</span>
+        <span class="zh">据TradingView的财报图表，Broadcom第四季度半导体销售额同比增长140%，软件收入达到89亿美元。半导体业务的快速增长与规模可观的软件收入并存，使芯片业务成为理解本季度收入结构的关键。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">Challengers &amp; New Silicon</span>
+      <span class="zh">新势力与新硅</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxORU1yOVgySUctaUthZVdDZ3Y0endxS2Z0MUE1aEtrNGk0WE8zcWhSaExQNkR3b09IdmtTaFhKZGRiUGQ3UmtqYzVNczBVTHpTOFpibnFWS2xDODFkbTVFSUZFSUl2SU4yZ2N2QVZyRWg4Y1Y5dEc5QndnYzVHdEZnRnNKZDV4SEZWaHdQd19wdlRRU253RFR1enlvVW8?oc=5" target="_blank" rel="noopener">
+          <span class="en">Cerebras signals a wider AWS partnership</span>
+          <span class="zh">Cerebras释放扩大AWS合作的信号</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">The Information</span> · 3h ago</span>
+        <span class="zh"><span class="source">The Information</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Cerebras is signaling an expansion of its AWS partnership, The Information reports. Broader access through a major cloud provider could strengthen distribution for an alternative to GPU-based AI compute, although the report describes a prospective expansion rather than a completed deployment.</span>
+        <span class="zh">据The Information报道，Cerebras正释放扩大AWS合作的信号。通过大型云服务商扩大覆盖，可能增强这一GPU之外AI计算方案的市场触达，但报道描述的是拟拓展的合作，而非已经完成的部署。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxNWllocy1TSTRwR1l3cEZncTI4OXFTd2dDTFZlOWJYMGFCalNpVVFoNHZwUXpuS2Nubms5bDVGcmotUDZuQzk0UXVKUV8za1c3ZGprZXV2T3kwN1lubGwtcmpXbERORDZSbjYtSTUzU2lqT0k5VnBWakN3UEtCYVpzSUNGcw?oc=5" target="_blank" rel="noopener">
+          <span class="en">Tenstorrent brings Ideogram 4.6 Dev to Blackhole Galaxy</span>
+          <span class="zh">Tenstorrent将Ideogram 4.6 Dev引入Blackhole Galaxy</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Unite.AI</span> · 4h ago</span>
+        <span class="zh"><span class="source">Unite.AI</span> · 4小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Tenstorrent has brought Ideogram 4.6 Dev to its Blackhole Galaxy platform, Unite.AI reports. Enabling the model broadens the platform&#x27;s software coverage for image-generation workloads, an important adoption step for hardware competing with established GPU software stacks.</span>
+        <span class="zh">据Unite.AI报道，Tenstorrent已将Ideogram 4.6 Dev引入Blackhole Galaxy平台。支持该模型拓宽了平台对图像生成负载的软件覆盖，对于需要与成熟GPU软件栈竞争的硬件而言，这是推动采用的重要一步。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-10 01:15 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-10 01:15 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

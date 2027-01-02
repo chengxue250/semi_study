@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2026-12-23">
+<meta name="generator" content="semi-news-daily">
+<title>US chip curbs put equipment servicing in question — Semi News 2026-12-23</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #b1370b;
+    --featured-bg: #f3efe5;
+    --max-w: 720px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #e88a55;
+      --featured-bg: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* Masthead */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+
+  /* Theme headline */
+  .masthead { margin-bottom: 48px; }
+  .masthead .date {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { margin: 56px 0 0; }
+  section.cat > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 24px;
+  }
+
+  /* Story cards */
+  article.story {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: none; }
+  article.story.featured {
+    background: var(--featured-bg);
+    margin: 0 -16px 12px;
+    padding: 20px 16px;
+    border-radius: 4px;
+    border-bottom: none;
+  }
+  article.story h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  article.story.featured h3 { font-size: 24px; }
+  article.story h3 a { color: var(--fg); text-decoration: none; }
+  article.story h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  article.story .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  article.story .meta .source { color: var(--accent); }
+  article.story .summary { margin: 0; font-size: 16px; line-height: 1.55; }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] { font-family: var(--sans); }
+  body[data-lang="zh"] .masthead h1,
+  body[data-lang="zh"] article.story h3 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story h3 .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] article.story .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.story h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.story .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .date .zh,
+  body[data-lang="both"] article.story .meta .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.cat > h2 .zh::before {
+    content: " / ";
+  }
+
+  /* Newsletter */
+  .newsletter {
+    margin-top: 72px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../index.html" class="current"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="date">
+      <span class="en">Wednesday, December 23, 2026</span>
+      <span class="zh">2026年12月23日 星期三</span>
+    </div>
+    <h1>
+      <span class="en">US chip curbs put equipment servicing in question</span>
+      <span class="zh">美国芯片出口管制法案给设备维护带来变数</span>
+    </h1>
+    <p class="dek">
+      <span class="en">ASML warns that the US chip bill could disrupt service for machines already in China. The EU and the Netherlands oppose the proposed restrictions, and President Trump has yet to say whether he will sign.</span>
+      <span class="zh">ASML警告，美国芯片法案可能影响在华存量设备的维护。欧盟和荷兰反对拟议中的限制措施，特朗普总统尚未表明是否会签署法案。</span>
+    </p>
+  </header>
+
+    <section class="cat" id="policy">
+    <h2>
+      <span class="en">Policy &amp; Geopolitics</span>
+      <span class="zh">政策与地缘政治</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOY3hIQjZrMFhHVXZRN3JveWhFR2d0OGxwa01nTzQ1UTJWcndjdVYwbW13TC1MdzA1WDZJMzdXQ3Nub1pLYURNRU9xanFXVmNtLWU3U1o0T0tBenFucFNrUHpYM0pYTXNWYWRMMFRwVnFuRTdweHdHQklYTW1lNkloWmEyZFg4QUNIaGpxR1Y2WENyWk5tbDJGc1ZoeVRETWRnRWRqT3R1VmNIM0xFSDFQWS1VZ3FIeU9J?oc=5" target="_blank" rel="noopener">
+          <span class="en">Trump leaves open whether he will sign AI chip export bill</span>
+          <span class="zh">特朗普尚未表态是否签署AI芯片出口管制法案</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Reuters</span> · 1h ago</span>
+        <span class="zh"><span class="source">Reuters</span> · 1小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">President Trump said “we’ll see” when asked whether he would sign the AI chip export bill passed by Congress. That leaves chip suppliers waiting for a decision on whether the proposed restrictions will become law.</span>
+        <span class="zh">被问及是否会签署国会通过的AI芯片出口管制法案时，特朗普总统回答说“再看看”。芯片供应商仍需等待白宫的决定，才能确定拟议中的限制措施能否成为法律。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcTk2UWtlMWJnUUR2RlRlMXY4dnFLWGVkYVlEUzNMRkdDUks1cUtwellYU1ZheXc4aFNKWGJqNHpKMkd1Mk5jc1Z6Z1VPSUdnR3l6RFJOTnF6RVFrblJfWThOVmNKLUVWaWU4SkNxUWc4TS1WTmJQX1ZRRWpiZXZXR01abDVDYXhwSnRZaXVDNUxLQ2FYT3lTRnpPWFpCcFhhYlFuREQ1NmxDamc?oc=5" target="_blank" rel="noopener">
+          <span class="en">EU and Netherlands push back on proposed US chip restrictions</span>
+          <span class="zh">欧盟和荷兰反对美国拟议的芯片限制措施</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">AP News</span> · 2h ago</span>
+        <span class="zh"><span class="source">AP News</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">The European Union and the Netherlands have both objected to Washington’s proposed chip restrictions. The Dutch response carries particular weight because the country is home to ASML, whose lithography machines require ongoing support at overseas fabs.</span>
+        <span class="zh">欧盟和荷兰均对美国拟议的芯片限制措施提出异议。荷兰是光刻机厂商ASML的总部所在地，海外晶圆厂安装的光刻机需要持续的技术支持，因此荷兰政府的立场尤为关键。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="equipment">
+    <h2>
+      <span class="en">Equipment &amp; Materials</span>
+      <span class="zh">设备与材料</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxQRGowR05mbTNfbDJ6cXVmTV9BN3ZNRHpQcnk0WG41MDhQdUs0UEJuc1RMcW5XNlNFTHc0Ti04V21ob2RDenRQLVlHR1htbWtjT2lPTlV2SjJWUDJoSmYyYTQ5QzU0V0xHOEZHam5IbVRDTGVtWjc3djZjLVNnMUZLSFoyYzQxaWVoX19TaGhMYUtyYkY0SGJLQ21jcXNtNUdlYVRRNm1ZTmlscFNZajNBWTA5cHpsUXluMG9MT2JodGRLNkNLR0ZHeHFR?oc=5" target="_blank" rel="noopener">
+          <span class="en">ASML warns US bill could disrupt equipment service in China</span>
+          <span class="zh">ASML警告美国法案或影响在华设备维护</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">TradingView</span> · 5h ago</span>
+        <span class="zh"><span class="source">TradingView</span> · 5小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">ASML said the US chip bill could disrupt servicing in China. Its shares fell 5%. For fabs already running ASML machines, the practical risk is longer downtime if service engineers cannot carry out repairs on schedule.</span>
+        <span class="zh">ASML表示，美国芯片法案可能干扰公司在中国的设备维护业务。公司股价下跌5%。对于已经使用ASML设备的晶圆厂，如果工程师无法按计划维修，设备停机时间就可能延长。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdktZaklmU055Q2lpajUyU2t0TTlhdXljck00SnpEU0ZJYUFMdlRyXy05Y1lOcjB4WFpBVnhWWC1MUWp4YVZ0M29KcGh1ZHlxWFhmVDVKTF9jTWtDSXoxOUUwTmY0QmJWbXJqek1kMjgxbnBjV04wVExnNjd0X1VwUFY0YjVScnBCWmVMQ1FvUi02TTRZVDQ0X3o4d0lIUE1zdTAzcW1pZC0?oc=5" target="_blank" rel="noopener">
+          <span class="en">Toray and AEMC form Taiwan venture for semiconductor polyimides</span>
+          <span class="zh">东丽与AEMC在台湾成立半导体用聚酰亚胺合资企业</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Chemical Engineering</span> · 55m ago</span>
+        <span class="zh"><span class="source">Chemical Engineering</span> · 55分钟前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Toray and AEMC have formed a joint venture in Taiwan focused on polyimides for semiconductor manufacturing. Chipmakers use these polymers for insulation and protection, making the venture a potential local source of materials for packaging lines.</span>
+        <span class="zh">东丽与AEMC在台湾成立合资企业，专注于半导体制造用聚酰亚胺。芯片厂商用这类聚合物制备绝缘层和保护层，台湾的封装产线有望因此增加本地采购渠道。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="memory">
+    <h2>
+      <span class="en">Memory</span>
+      <span class="zh">存储芯片</span>
+    </h2>
+    <article class="story featured">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxPVEpTSEE0ZGJHMFhqRUp3ZGx4Skc3VXRnRHRySHJ3X3E2X0ZEa3E5TFFKZ05YdlV1UTZZOEdkOE85WlhPYmh4OTQtUmphby15N1IxRGRFU3FZU1VaQkxuT2xHM2FGcmVEVDlvQ3lib0dVSjlpZ2t2cmYxX0gtSWFVekxlQU9mLXhSS0duaU5MYzJ1ZktRbS1fcTlyMU1RRlg2MzBmMmlVRHU0Z3FuaWR6TlBjSjR6a0NDZERpODNtRU4wa2dyaWdLZV81Tk5lMlhucV9hNGFqUl8zVnM?oc=5" target="_blank" rel="noopener">
+          <span class="en">Micron CEO says buyers offer more for HBM beyond 2027 contracts</span>
+          <span class="zh">美光CEO称客户追加采购HBM的报价高于2027年合约价</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">TIKR.com</span> · 6h ago</span>
+        <span class="zh"><span class="source">TIKR.com</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Micron’s CEO said customers seeking additional high-bandwidth memory are offering prices above those in their 2027 contracts. The offers show what buyers are willing to pay for extra volume, but give no indication that Micron has repriced existing orders.</span>
+        <span class="zh">美光首席执行官表示，客户希望追加采购高带宽存储器（HBM），为此开出的价格高于2027年合约价。这一溢价反映了客户对额外货源的需求，不能据此判断已签合约的价格也会上调。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE9PU3lIamQtNTdHTWlSdUh2RGVuQ1VKNFJIa0tsZEhrVVlob1dHZkxUNXlHRHVraU1vVnZLNlpfaHpEbVpSVmMxeWl2Q0Vod2RWNFlCcE5faw?oc=5" target="_blank" rel="noopener">
+          <span class="en">SK hynix plans Silicon Valley test facility for custom HBM</span>
+          <span class="zh">SK海力士拟在硅谷建设定制HBM测试平台</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">헤럴드경제</span> · 2h ago</span>
+        <span class="zh"><span class="source">헤럴드경제</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">SK hynix plans to build an AI hardware test facility in Silicon Valley to support custom HBM development. Testing memory alongside a customer’s accelerator could help engineers catch interface problems earlier in the design cycle.</span>
+        <span class="zh">SK海力士计划在硅谷建设AI硬件测试平台，支持定制HBM研发。工程师若能将存储器与客户的加速器放在一起联调，就有机会在设计早期发现接口问题。</span>
+      </p>
+    </article>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFA4ZEJ3b1lGOEIxVEJEQjB0ZFNsMXl0bnZIMHZ4YUpuRXNrSWJsV1ZuUmQ3bThodmdrNTJ1VGU3cFlOV1hWT0kxeVpKRktmSzdRa0dwOWZVdFdKa3J6OFJHRlNuS3FhUms4MEhqbTJEazV1cDEzc2c?oc=5" target="_blank" rel="noopener">
+          <span class="en">Analyst puts HBM4E’s DRAM capacity cost at nearly four to one</span>
+          <span class="zh">分析师估算HBM4E单位比特产能消耗接近普通DRAM的4倍</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">BigGo Finance</span> · 6h ago</span>
+        <span class="zh"><span class="source">BigGo Finance</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">An analyst estimates that producing 100 bits of HBM4E takes nearly as much manufacturing capacity as 400 bits of conventional DRAM. At that ratio, shifting wafer capacity to HBM4E would sharply reduce the number of bits available for other memory products. The analyst expects the supply gap to widen in 2027.</span>
+        <span class="zh">据分析师估算，生产100比特HBM4E占用的产能，几乎足以生产400比特普通DRAM。按这一比例，晶圆产能转向HBM4E后，其他存储产品可供出货的总比特数将大幅减少。该分析师预计，供需缺口将在2027年进一步扩大。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="foundry">
+    <h2>
+      <span class="en">Foundry &amp; Manufacturing</span>
+      <span class="zh">晶圆代工与制造</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdlFEc1VfUlc1cmh2R29EVHlsUExLbmk0WWVOOGpWc3RtVll5dGtaUXRHWGswVmFsQUhtbXhybzkwLUN4bFRyNm9uTkRkZWRtSG9fNGFIOF9QT09oR2RZY0l3V0RsU08yVk9Ub0tNMlR6MlVNcGdINi1ZNGdOa2hxdmZrOTBMRFRVV3JUU2toRG5mZkdpRjhkbno3Q2QzWkpMSXhHYzNraUIxbUFhaUdRV3RmUGVQOFMtazlR?oc=5" target="_blank" rel="noopener">
+          <span class="en">Samsung announces $330 million Austin expansion</span>
+          <span class="zh">三星宣布投资3.3亿美元扩建奥斯汀厂区</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">KXXV</span> · 3h ago</span>
+        <span class="zh"><span class="source">KXXV</span> · 3小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Samsung announced a $330 million expansion in Austin and received a $3.3 million grant from Texas. The state grant amounts to about 1% of the announced investment in the Austin site.</span>
+        <span class="zh">三星宣布投资3.3亿美元扩建奥斯汀厂区，并获得得克萨斯州政府330万美元补助。按公布的投资额计算，州政府补助约占该项目投资的1%。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="ai-accelerators">
+    <h2>
+      <span class="en">AI &amp; Accelerators</span>
+      <span class="zh">AI与加速器</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://wccftech.com/qualcomm-adreno-driver-update-restores-llm-speeds/" target="_blank" rel="noopener">
+          <span class="en">Qualcomm Adreno driver lifts token generation over fourfold in one test</span>
+          <span class="zh">高通Adreno驱动更新后，一项测试的词元生成速度升至原来的4倍以上</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Wccftech</span> · 2h ago</span>
+        <span class="zh"><span class="source">Wccftech</span> · 2小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">A Snapdragon X2 Elite user reported more than a fourfold increase in token generation speed on Qwen3-Coder-30B-A3B-Instruct after installing Qualcomm’s Adreno 32.0.187.1 driver. The previous driver had slowed local inference, so the size of the gain depends heavily on which release serves as the baseline.</span>
+        <span class="zh">一名骁龙X2 Elite用户报告，安装高通Adreno 32.0.187.1驱动后，Qwen3-Coder-30B-A3B-Instruct的词元生成速度升至原来的4倍以上。上一版驱动曾导致本地推理速度下降，因此提升幅度很大程度上取决于对比时选用的驱动版本。</span>
+      </p>
+    </article>
+  </section>
+  <section class="cat" id="challengers">
+    <h2>
+      <span class="en">AI Chip Challengers</span>
+      <span class="zh">AI芯片新势力</span>
+    </h2>
+    <article class="story">
+      <h3>
+        <a href="https://news.google.com/rss/articles/CBMi_AFBVV95cUxOUnlDZGdIVExIVW11SDZEeTdYTXFkM1Vod0RMMlZVMHJRR2Y3S285SVk1WjAySTRreU0yeGlzcTNObm1XcDZyY1QxbldSU1pFLU96eWo4Wm5XajBhSVdzMy1JdzIwOElick1xdG1SOGl3NlI5cXJKN1dZS1AzM09kMTRualhveEFTUzZ6Wk81OGVUTUVDOUlJcWpYZl8wZGhrcGtjYWswM3VxQ2tyR2RZSEI1NmlKeUJReFAyV0VnckNNR1o0bm1WWFY3LWc4Tkt4Mi1HdzhVU3FBa2p1bXZVR0RZY1FrWTh0MlFhY0tURTdfY2E0M3RfRmFsQTc?oc=5" target="_blank" rel="noopener">
+          <span class="en">Infinity introduces Ignition compiler for multiple AI chip architectures</span>
+          <span class="zh">Infinity推出面向多种AI芯片架构的Ignition编译器</span>
+        </a>
+      </h3>
+      <div class="meta">
+        <span class="en"><span class="source">Business Wire</span> · 6h ago</span>
+        <span class="zh"><span class="source">Business Wire</span> · 6小时前</span>
+      </div>
+      <p class="summary">
+        <span class="en">Infinity unveiled Ignition, a compiler it says can run AI models on new chips from launch. For chip startups, the appeal is a shorter wait for software support. Coverage of model operators and performance on each target chip will determine how much porting work developers can avoid.</span>
+        <span class="zh">Infinity发布Ignition编译器，称其可在新芯片上市时就支持AI模型运行。对芯片初创企业而言，这有望缩短等待软件适配的时间。开发者能省下多少移植工作，还取决于编译器对模型算子的覆盖程度以及在各款芯片上的实际性能。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2026-12-23 01:13 UTC · <a href="../archive.html">Archive</a></span>
+      <span class="zh">生成于 2026-12-23 01:13 UTC · <a href="../archive.html">往期</a></span>
+    </div>
+    <div>
+      <span class="en">Semi News Daily — a curated chip-industry digest.</span>
+      <span class="zh">半导体每日要闻 — 精选芯片产业摘要。</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
