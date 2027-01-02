@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="edition-date" content="2027-01-01">
+<meta name="generator" content="semi-news-daily (research)">
+<title>Chip designers and inference engines tackle data movement — Semi Research 2027-01-01</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #18181b;
+    --muted: #6b6b6b;
+    --rule: #e7e3da;
+    --link: #1f3a8a;
+    --accent: #2b6a3f;     /* green for research vs. news's amber */
+    --tag-bg: #ede9dd;
+    --tag-fg: #4a4a4a;
+    --code: #f1eee5;
+    --max-w: 780px;
+    --serif: "Newsreader", "Charter", "Iowan Old Style", "Source Serif Pro",
+             Georgia, "Songti SC", "Source Han Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #ece9e1;
+      --muted: #9a9690;
+      --rule: #2b2925;
+      --link: #9ab4ff;
+      --accent: #7ec896;
+      --tag-bg: #25241f;
+      --tag-fg: #b8b5ad;
+      --code: #1c1a16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  main { max-width: var(--max-w); margin: 0 auto; }
+
+  /* Top bar with mode switch */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .brand { flex-shrink: 0; font-family: var(--serif); font-size: 15px; color: var(--fg); }
+  .top-bar > div:last-child { text-align: right; }
+  .brand .dot { color: var(--accent); }
+  .nav-modes a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 4px;
+  }
+  .nav-modes a.current { color: var(--fg); font-weight: 600; }
+  .nav-modes .sep { opacity: 0.4; }
+  .lang-toggle { margin-left: 14px; }
+  .lang-toggle button {
+    background: none; border: none; color: var(--muted);
+    font: inherit; cursor: pointer; padding: 0 4px;
+  }
+  .lang-toggle button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .lang-toggle .sep { opacity: 0.4; }
+
+  /* Masthead — quieter than the news page */
+  .masthead { margin-bottom: 44px; }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+  }
+  .masthead .dek {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .masthead .window {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  section.area { margin: 48px 0 0; }
+  section.area > h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 18px;
+  }
+
+  /* Paper cards — denser than news, more metadata */
+  article.paper {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  article.paper:last-child { border-bottom: none; }
+  article.paper h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  article.paper h3 a { color: var(--fg); text-decoration: none; }
+  article.paper h3 a:hover { color: var(--accent); }
+  article.paper .authors {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 2px;
+  }
+  article.paper .affil {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  article.paper .venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  article.paper .venue a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  article.paper .venue a:hover { text-decoration: underline; }
+  article.paper .summary {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* Language visibility and bilingual layout. */
+  body[data-lang="en"] .zh { display: none; }
+  body[data-lang="zh"] .en { display: none; }
+  body[data-lang="zh"] article.paper h3,
+  body[data-lang="zh"] .masthead h1 {
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] article.paper h3 .zh,
+  body[data-lang="both"] article.paper .summary .zh,
+  body[data-lang="both"] footer .zh {
+    display: block;
+  }
+  body[data-lang="both"] .masthead h1 .zh,
+  body[data-lang="both"] article.paper h3 .zh {
+    margin-top: 5px;
+    font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", var(--serif);
+  }
+  body[data-lang="both"] .masthead .dek .zh,
+  body[data-lang="both"] article.paper .summary .zh {
+    margin-top: 9px;
+  }
+  body[data-lang="both"] .masthead .kicker .zh,
+  body[data-lang="both"] .masthead .window .zh,
+  body[data-lang="both"] footer .zh,
+  body[data-lang="both"] .newsletter .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    margin-top: 2px;
+  }
+  body[data-lang="both"] .nav-modes a .zh::before,
+  body[data-lang="both"] section.area > h2 .zh::before {
+    content: " / ";
+  }
+
+  .newsletter {
+    margin-top: 64px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .newsletter h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .newsletter p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+  }
+  .newsletter-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  .newsletter-form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .newsletter-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .newsletter-hp { display: none; }
+  .newsletter-status {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .newsletter-status[data-tone="error"] { color: var(--accent); }
+  body[data-lang="both"] .newsletter h2 .zh,
+  body[data-lang="both"] .newsletter p .zh,
+  body[data-lang="both"] .newsletter-status .zh {
+    display: block;
+  }
+  body[data-lang="both"] .newsletter h2 .zh { margin-top: 2px; }
+  body[data-lang="both"] .newsletter p .zh { margin-top: 4px; }
+  @media (max-width: 540px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body data-lang="both">
+<main>
+
+  <div class="top-bar">
+    <div class="brand">semi<span class="dot">·</span>news</div>
+    <div>
+      <span class="nav-modes">
+        <a href="../2027-01-01.html"><span class="en">Headlines</span><span class="zh">要闻</span></a>
+        <span class="sep">/</span>
+        <a href="../../research.html" class="current"><span class="en">Research</span><span class="zh">研究</span></a>
+      </span>
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <button data-set-lang="both" aria-pressed="true">中英</button>
+        <span class="sep">/</span>
+        <button data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="sep">/</span>
+        <button data-set-lang="zh" aria-pressed="false">中文</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="en">Research digest · Friday, January 1, 2027</span>
+      <span class="zh">研究摘要 · 2027年1月1日 星期五</span>
+    </div>
+    <h1>
+      <span class="en">Chip designers and inference engines tackle data movement</span>
+      <span class="zh">从芯片互连到推理引擎，研究聚焦数据搬运</span>
+    </h1>
+    <p class="dek">
+      <span class="en">A panel-scale design brings 256 accelerators closer together, while a UCIe bridge lets several protocols share one link. At the GPU level, researchers change how threads divide KV cache reads and how often a decoder fetches weights.</span>
+      <span class="zh">面板级设计尝试将 256 颗加速器集成在同一面板上，UCIe 桥接架构则让多种协议共用一条链路。在 GPU 上，研究人员重新分配 KV 缓存读取任务，并设法减少解码时的权重读取次数。</span>
+    </p>
+    <div class="window">
+      <span class="en">Look-back window: 7 days · 8 paper(s)</span>
+      <span class="zh">回溯窗口: 7天 · 8篇</span>
+    </div>
+  </header>
+
+    <section class="area" id="circuits">
+    <h2>
+      <span class="en">Circuits &amp; Architectures</span>
+      <span class="zh">电路与架构</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="http://arxiv.org/abs/2612.48458" target="_blank" rel="noopener">
+          <span class="en">Modeling a 256-accelerator cluster on a single panel</span>
+          <span class="zh">单面板集成 256 颗加速器的系统建模</span>
+        </a>
+      </h3>
+      <p class="authors">Jason Miller, Hao-Xiang Huang, et al.</p>
+      
+      <p class="venue"><a href="http://arxiv.org/abs/2612.48458" target="_blank" rel="noopener">arXiv:2612.48458</a> · 2026-12-30</p>
+      <p class="summary">
+        <span class="en">A model of a panel-scale system puts the equivalent of a 256-accelerator, multi-rack cluster on one panel with room for a 3.2-trillion-parameter model. At the same peak compute throughput, the authors project 1.56× the memory capacity and 16× the bisection bandwidth of the rack-based design. Estimated power falls 44.2%.</span>
+        <span class="zh">研究团队为一种面板级系统建立了模型。该设计将原本分布在多个机架上的 256 颗加速器集成到一块面板上，内存容量可容纳 3.2 万亿参数的模型。与多机架方案相比，在峰值计算吞吐量相同的条件下，面板方案的内存容量预计为原来的 1.56 倍，二分带宽为 16 倍。估算功耗降低了 44.2%。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://doi.org/10.1109/TCSII.2026.3742362" target="_blank" rel="noopener">
+          <span class="en">A time-sliced UCIe bridge carries multiple chiplet protocols</span>
+          <span class="zh">分时复用 UCIe 桥支持多种 Chiplet 互连协议</span>
+        </a>
+      </h3>
+      <p class="authors">Hai-Fei Gao, Xu-Gang Ke, Kai Huang</p>
+      
+      <p class="venue"><a href="https://doi.org/10.1109/TCSII.2026.3742362" target="_blank" rel="noopener">IEEE Transactions on Circuits and Systems - II - Express Briefs</a> · 2027-01-01</p>
+      <p class="summary">
+        <span class="en">The authors validated AXI and ACE in silicon on a UCIe bridge that carries both coherent multiprocessor traffic and noncoherent multimedia traffic. Sharing the bridge removes the need for separate protocol gateways. Credit-based flow control guards against deadlock, while the scheduler prioritizes time-sensitive snoop traffic.</span>
+        <span class="zh">研究团队在硅片上验证了 UCIe 桥对 AXI 和 ACE 的支持。该桥可同时承载多处理器的缓存一致性流量和无需维护一致性的多媒体流量，省去了为不同协议分别配置网关的开销。基于信用额度的流控可防范死锁，调度机制则优先处理对时延敏感的侦听请求。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="devices">
+    <h2>
+      <span class="en">Devices &amp; Materials</span>
+      <span class="zh">器件与材料</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://doi.org/10.1016/j.mtcomm.2026.116975" target="_blank" rel="noopener">
+          <span class="en">How trapped flux residues compromise advanced packages</span>
+          <span class="zh">助焊剂残留如何影响先进封装可靠性</span>
+        </a>
+      </h3>
+      <p class="authors">Chien-Pan Liu, Vania Dwi Jayanti</p>
+      
+      <p class="venue"><a href="https://doi.org/10.1016/j.mtcomm.2026.116975" target="_blank" rel="noopener">Materials Today Communications</a> · 2027-01-01</p>
+      <p class="summary">
+        <span class="en">This review traces how shrinking interconnect pitch and joint standoff can leave flux residues trapped beneath underfill in fan-out and 2.5D/3D packages. It links moisture films and ion transport to dendrite growth and insulation loss. A selection guide matches flux formulations to solder alloys and bonding processes.</span>
+        <span class="zh">这篇综述指出，在扇出型和 2.5D/3D 封装中，随着互连节距和焊点支撑高度减小，底部填充胶更容易将助焊剂残留物封在内部。文章梳理了水膜形成和离子迁移如何引发枝晶生长、降低绝缘性能，并给出根据焊料合金和键合工艺选择助焊剂的指南。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="accelerators">
+    <h2>
+      <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
+      <span class="zh">AI 加速器与存算一体</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://doi.org/10.1109/TC.2026.3746450" target="_blank" rel="noopener">
+          <span class="en">DySyn uses dynamic synapses for spiking self-attention</span>
+          <span class="zh">DySyn 用动态突触实现脉冲自注意力</span>
+        </a>
+      </h3>
+      <p class="authors">Zhuo Chen, Qing-Hui Xing, et al.</p>
+      
+      <p class="venue"><a href="https://doi.org/10.1109/TC.2026.3746450" target="_blank" rel="noopener">IEEE transactions on computers</a> · 2027-01-01</p>
+      <p class="summary">
+        <span class="en">DySyn implements spiking self-attention directly on a neuromorphic processor by using a sparse binary matrix to steer spikes to the output neurons. It partitions work to reuse synapses within each core and combines spikes to reduce communication. The authors evaluated the design on ten spiking Transformer workloads spanning vision and language.</span>
+        <span class="zh">DySyn 利用稀疏二值矩阵控制脉冲向输出神经元的路由，在神经形态处理器上直接实现脉冲自注意力。该架构通过任务划分提高核内突触复用率，并合并脉冲以减少通信量。研究团队在涵盖视觉和自然语言处理的 10 个脉冲 Transformer 工作负载上评估了该设计。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.47031" target="_blank" rel="noopener">
+          <span class="en">Four Tenstorrent Blackhole chips reach 15.1 TFLOP/s on Cholesky factorization</span>
+          <span class="zh">四颗 Tenstorrent Blackhole 芯片执行 Cholesky 分解达 15.1 TFLOP/s</span>
+        </a>
+      </h3>
+      <p class="authors">Camille Coti</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.47031" target="_blank" rel="noopener">arXiv:2612.47031</a> · 2026-12-29T17:47:04Z</p>
+      <p class="summary">
+        <span class="en">A system pairing four Tenstorrent Blackhole chips with a host CPU achieved 15.1 TFLOP/s on a Cholesky factorization of order 65,536, 18× the rate of OpenBLAS on eight host cores. The CPU handles diagonal blocks in FP64. The accelerators combine several exact small-integer matrix products to emulate double-precision multiplication.</span>
+        <span class="zh">由四颗 Tenstorrent Blackhole 芯片与主机 CPU 组成的系统对 65,536 阶矩阵执行 Cholesky 分解时，性能达到 15.1 TFLOP/s，是主机八核运行 OpenBLAS 的 18 倍。CPU 以 FP64 精度处理对角块，加速器则组合多次小整数矩阵精确乘法的结果，模拟双精度矩阵乘法。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="ai-research">
+    <h2>
+      <span class="en">AI Research &amp; Inference Systems</span>
+      <span class="zh">AI 研究与推理系统</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.48034" target="_blank" rel="noopener">
+          <span class="en">WaveFit speeds up INT4 KV cache attention by 2.87× on mixed-length batches</span>
+          <span class="zh">WaveFit 在混合长度批次上将 INT4 KV 缓存注意力内核提速至 2.87 倍</span>
+        </a>
+      </h3>
+      <p class="authors">Hung-Wei Lai, Chih-Chung Hsu</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.48034" target="_blank" rel="noopener">arXiv:2612.48034</a> · 2026-12-30T08:57:38Z</p>
+      <p class="summary">
+        <span class="en">Across 94 large batches of mixed-length sequences on an Nvidia H200, WaveFit achieved a median kernel speedup of 2.87× over FOSCAR. Median effective KV bandwidth rose from 1.56 to 3.89 TB/s. WaveFit assigns extra thread blocks to longer sequences when the gain in parallelism outweighs the cost of additional execution waves and reductions.</span>
+        <span class="zh">在英伟达 H200 上测试 94 个混合序列长度的大批次时，WaveFit 相对 FOSCAR 的内核加速比中位数为 2.87 倍。KV 缓存有效带宽的中位数从 1.56 TB/s 升至 3.89 TB/s。当提高并行度的收益足以抵消额外执行轮次和归约操作的开销时，WaveFit 会为长序列分配更多线程块。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.48743" target="_blank" rel="noopener">
+          <span class="en">GGUFlash preserves token outputs during speculative decoding of GGUF models</span>
+          <span class="zh">GGUFlash 让 GGUF 量化模型在推测解码时保持逐 token 一致</span>
+        </a>
+      </h3>
+      <p class="authors">Chi Liu, Xin Chen, et al.</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.48743" target="_blank" rel="noopener">arXiv:2612.48743</a> · 2026-12-30T16:09:42Z</p>
+      <p class="summary">
+        <span class="en">On an Nvidia H100, GGUFlash decoded quantized GGUF models at 2.96–6.21× the speed of standard llama.cpp, with every output token matching in the reported tests. Against llama.cpp with native DFlash(2), the speedup was 1.29–1.88×. The engine keeps floating-point reductions consistent across verification batch sizes and rolls back recurrent state when it rejects draft tokens.</span>
+        <span class="zh">在英伟达 H100 上，GGUFlash 对 GGUF 量化模型的解码速度达到标准版 llama.cpp 的 2.96 至 6.21 倍，测试中输出的每个 token 均与基准一致。与启用原生 DFlash(2) 的 llama.cpp 相比，加速比为 1.29 至 1.88 倍。引擎在不同验证批量下保持浮点归约顺序一致，并在拒绝草稿 token 时回滚循环状态。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.45601" target="_blank" rel="noopener">
+          <span class="en">Cetus measures when GPU sharing cuts power for multi-tenant MoE serving</span>
+          <span class="zh">Cetus 评估多租户 MoE 推理中共享 GPU 的节电条件</span>
+        </a>
+      </h3>
+      <p class="authors">Helya Hosseini, Sanjali Yadav, Bahar Asgari</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.45601" target="_blank" rel="noopener">arXiv:2612.45601</a> · 2026-12-28T22:04:19Z</p>
+      <p class="summary">
+        <span class="en">Cetus found that sharing GPUs lowered the minimum achievable power by at least 5% in 36% of multi-tenant scenarios optimized for power. The study covered 580 deployments across ten mixture-of-experts models and one dense model. Optimizing each tenant for latency independently could increase total energy use, making joint CPU and GPU placement worth testing.</span>
+        <span class="zh">Cetus 发现，在以降低功耗为目标的多租户场景中，有 36% 的场景可通过共享 GPU 将最低可达功耗再降低至少 5%。研究覆盖 10 个混合专家模型、1 个稠密模型和 580 种部署场景。单独为各租户追求最低时延可能增加系统总能耗，因此值得联合评估各租户在 CPU 和 GPU 上的任务分配。</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">
+      <span class="en">Newsletter</span>
+      <span class="zh">邮件订阅</span>
+    </h2>
+    <p>
+      <span class="en">Daily semiconductor briefing.</span>
+      <span class="zh">每日半导体简报。</span>
+    </p>
+    <form class="newsletter-form" data-newsletter-form>
+      <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <input class="newsletter-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="both" data-newsletter-lang>
+      <button type="submit">
+        <span class="en">Subscribe</span>
+        <span class="zh">订阅</span>
+      </button>
+    </form>
+    <div class="newsletter-status" role="status" data-newsletter-status></div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="en">Built 2027-01-01 01:12 UTC · <a href="../2027-01-01.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2027-01-01 01:12 UTC · <a href="../2027-01-01.html">← 返回今日要闻</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var mode = "both";
+    try {
+      var saved = localStorage.getItem("semi-news-lang-v2");
+      if (saved === "both" || saved === "en" || saved === "zh") mode = saved;
+    } catch (e) {}
+    function setMode(nextMode) {
+      mode = nextMode;
+      body.setAttribute("data-lang", mode);
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === mode ? "true" : "false");
+      });
+      document.querySelectorAll("[data-newsletter-lang]").forEach(function (input) {
+        input.value = mode;
+      });
+    }
+    function setNewsletterStatus(form, en, zh, tone) {
+      var status = form.querySelector("[data-newsletter-status]") ||
+        form.parentNode.querySelector("[data-newsletter-status]");
+      if (!status) return;
+      status.setAttribute("data-tone", tone || "");
+      status.innerHTML = '<span class="en"></span><span class="zh"></span>';
+      status.querySelector(".en").textContent = en;
+      status.querySelector(".zh").textContent = zh;
+    }
+    setMode(mode);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMode = btn.getAttribute("data-set-lang");
+        setMode(nextMode);
+        try { localStorage.setItem("semi-news-lang-v2", nextMode); } catch (e) {}
+      });
+    });
+    document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = form.querySelector("button");
+        var data = new FormData(form);
+        if (button) button.disabled = true;
+        setNewsletterStatus(form, "Sending...", "提交中...", "");
+        fetch("/api/subscribe", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              return { ok: response.ok, payload: payload };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok || !result.payload.ok) {
+              throw new Error(result.payload && result.payload.error || "subscribe_failed");
+            }
+            if (result.payload.status === "confirmed") {
+              setNewsletterStatus(form, "You're already subscribed.", "你已经订阅。", "");
+            } else if (result.payload.status === "pending_delivery_unconfigured") {
+              setNewsletterStatus(form, "Saved. Confirmation email is waiting for mail setup.", "已保存，确认邮件会在邮件服务配置后发送。", "");
+            } else {
+              setNewsletterStatus(form, "Check your inbox to confirm.", "请查收邮件完成确认。", "");
+            }
+            form.reset();
+            form.querySelector("[data-newsletter-lang]").value = mode;
+          })
+          .catch(function () {
+            setNewsletterStatus(form, "Subscription failed. Try again later.", "订阅失败，请稍后再试。", "error");
+          })
+          .finally(function () {
+            if (button) button.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edition-date" content="2027-01-01">
+<meta name="edition-date" content="2027-01-02">
 <meta name="generator" content="semi-news-daily (research)">
-<title>Chip designers and inference engines tackle data movement — Semi Research 2027-01-01</title>
+<title>Inference engines cut memory traffic and redundant computation — Semi Research 2027-01-02</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -319,16 +319,16 @@
 
   <header class="masthead">
     <div class="kicker">
-      <span class="en">Research digest · Friday, January 1, 2027</span>
-      <span class="zh">研究摘要 · 2027年1月1日 星期五</span>
+      <span class="en">Research digest · Saturday, January 2, 2027</span>
+      <span class="zh">研究摘要 · 2027年1月2日 星期六</span>
     </div>
     <h1>
-      <span class="en">Chip designers and inference engines tackle data movement</span>
-      <span class="zh">从芯片互连到推理引擎，研究聚焦数据搬运</span>
+      <span class="en">Inference engines cut memory traffic and redundant computation</span>
+      <span class="zh">推理引擎减少数据搬运与重复计算</span>
     </h1>
     <p class="dek">
-      <span class="en">A panel-scale design brings 256 accelerators closer together, while a UCIe bridge lets several protocols share one link. At the GPU level, researchers change how threads divide KV cache reads and how often a decoder fetches weights.</span>
-      <span class="zh">面板级设计尝试将 256 颗加速器集成在同一面板上，UCIe 桥接架构则让多种协议共用一条链路。在 GPU 上，研究人员重新分配 KV 缓存读取任务，并设法减少解码时的权重读取次数。</span>
+      <span class="en">One Blackwell implementation serves three weight precisions from a single copy of an expert. Two prefill methods trace which cached states a model will need later, letting it skip work before generating the first token.</span>
+      <span class="zh">一项面向 Blackwell 的研究用一份专家权重支持三种推理精度。另有两项研究分析后续解码所需的缓存状态，借此减少生成首个 token 前的预填充计算。</span>
     </p>
     <div class="window">
       <span class="en">Look-back window: 7 days · 8 paper(s)</span>
@@ -336,96 +336,54 @@
     </div>
   </header>
 
-    <section class="area" id="circuits">
+    <section class="area" id="accelerators">
     <h2>
-      <span class="en">Circuits &amp; Architectures</span>
-      <span class="zh">电路与架构</span>
+      <span class="en">GPU Systems &amp; AI Accelerators</span>
+      <span class="zh">GPU 系统与 AI 加速器</span>
     </h2>
     <article class="paper">
       <h3>
-        <a href="http://arxiv.org/abs/2612.48458" target="_blank" rel="noopener">
-          <span class="en">Modeling a 256-accelerator cluster on a single panel</span>
-          <span class="zh">单面板集成 256 颗加速器的系统建模</span>
+        <a href="https://arxiv.org/abs/2612.50342" target="_blank" rel="noopener">
+          <span class="en">MXFP4-BP211 serves 2-, 3- and 4-bit weights from one copy on Blackwell</span>
+          <span class="zh">MXFP4-BP211 在 Blackwell 上用一份权重支持 2、3、4 位推理</span>
         </a>
       </h3>
-      <p class="authors">Jason Miller, Hao-Xiang Huang, et al.</p>
+      <p class="authors">E. Fonseca</p>
       
-      <p class="venue"><a href="http://arxiv.org/abs/2612.48458" target="_blank" rel="noopener">arXiv:2612.48458</a> · 2026-12-30</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.50342" target="_blank" rel="noopener">arXiv:2612.50342</a> · 2026-12-31T12:11:02Z</p>
       <p class="summary">
-        <span class="en">A model of a panel-scale system puts the equivalent of a 256-accelerator, multi-rack cluster on one panel with room for a 3.2-trillion-parameter model. At the same peak compute throughput, the authors project 1.56× the memory capacity and 16× the bisection bandwidth of the rack-based design. Estimated power falls 44.2%.</span>
-        <span class="zh">研究团队为一种面板级系统建立了模型。该设计将原本分布在多个机架上的 256 颗加速器集成到一块面板上，内存容量可容纳 3.2 万亿参数的模型。与多机架方案相比，在峰值计算吞吐量相同的条件下，面板方案的内存容量预计为原来的 1.56 倍，二分带宽为 16 倍。估算功耗降低了 44.2%。</span>
+        <span class="en">MXFP4-BP211 splits each 4-bit expert weight into three bit planes so Blackwell GPUs can read 2, 3 or 4 bits per request. The layout avoids extra copies in host memory or on disk and uses 0.52 MiB of HBM for scaling factors. Across 48 matrices from 16 experts, its 3.04-bit mode reduced relative L2 error by 7.3% against a standalone 3-bit baseline.</span>
+        <span class="zh">MXFP4-BP211 将专家权重的 4 个比特按 2+1+1 拆分到三个位平面，Blackwell GPU 可按请求读取 2、3 或 4 位。该布局无需在主机内存或磁盘中另存权重副本，各精度模式的缩放因子共占用 0.52 MiB HBM。在来自 16 个专家的 48 个矩阵上，平均每个权重占 3.04 位的模式比独立的 3 位量化基线降低了 7.3% 的相对 L2 误差。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://doi.org/10.1109/TCSII.2026.3742362" target="_blank" rel="noopener">
-          <span class="en">A time-sliced UCIe bridge carries multiple chiplet protocols</span>
-          <span class="zh">分时复用 UCIe 桥支持多种 Chiplet 互连协议</span>
+        <a href="https://arxiv.org/abs/2612.50965" target="_blank" rel="noopener">
+          <span class="en">Tangra tunes compression separately for each direction of MoE traffic</span>
+          <span class="zh">Tangra 为 MoE 跨 GPU 池双向通信分别调整压缩精度</span>
         </a>
       </h3>
-      <p class="authors">Hai-Fei Gao, Xu-Gang Ke, Kai Huang</p>
+      <p class="authors">J. Umeike, L. Song, S. Sharma, B. Asgari</p>
       
-      <p class="venue"><a href="https://doi.org/10.1109/TCSII.2026.3742362" target="_blank" rel="noopener">IEEE Transactions on Circuits and Systems - II - Express Briefs</a> · 2027-01-01</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.50965" target="_blank" rel="noopener">arXiv:2612.50965</a> · 2026-12-31T17:30:56Z</p>
       <p class="summary">
-        <span class="en">The authors validated AXI and ACE in silicon on a UCIe bridge that carries both coherent multiprocessor traffic and noncoherent multimedia traffic. Sharing the bridge removes the need for separate protocol gateways. Credit-based flow control guards against deadlock, while the scheduler prioritizes time-sensitive snoop traffic.</span>
-        <span class="zh">研究团队在硅片上验证了 UCIe 桥对 AXI 和 ACE 的支持。该桥可同时承载多处理器的缓存一致性流量和无需维护一致性的多媒体流量，省去了为不同协议分别配置网关的开销。基于信用额度的流控可防范死锁，调度机制则优先处理对时延敏感的侦听请求。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="devices">
-    <h2>
-      <span class="en">Devices &amp; Materials</span>
-      <span class="zh">器件与材料</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://doi.org/10.1016/j.mtcomm.2026.116975" target="_blank" rel="noopener">
-          <span class="en">How trapped flux residues compromise advanced packages</span>
-          <span class="zh">助焊剂残留如何影响先进封装可靠性</span>
-        </a>
-      </h3>
-      <p class="authors">Chien-Pan Liu, Vania Dwi Jayanti</p>
-      
-      <p class="venue"><a href="https://doi.org/10.1016/j.mtcomm.2026.116975" target="_blank" rel="noopener">Materials Today Communications</a> · 2027-01-01</p>
-      <p class="summary">
-        <span class="en">This review traces how shrinking interconnect pitch and joint standoff can leave flux residues trapped beneath underfill in fan-out and 2.5D/3D packages. It links moisture films and ion transport to dendrite growth and insulation loss. A selection guide matches flux formulations to solder alloys and bonding processes.</span>
-        <span class="zh">这篇综述指出，在扇出型和 2.5D/3D 封装中，随着互连节距和焊点支撑高度减小，底部填充胶更容易将助焊剂残留物封在内部。文章梳理了水膜形成和离子迁移如何引发枝晶生长、降低绝缘性能，并给出根据焊料合金和键合工艺选择助焊剂的指南。</span>
-      </p>
-    </article>
-  </section>
-  <section class="area" id="accelerators">
-    <h2>
-      <span class="en">AI Accelerators &amp; Compute-in-Memory</span>
-      <span class="zh">AI 加速器与存算一体</span>
-    </h2>
-    <article class="paper">
-      <h3>
-        <a href="https://doi.org/10.1109/TC.2026.3746450" target="_blank" rel="noopener">
-          <span class="en">DySyn uses dynamic synapses for spiking self-attention</span>
-          <span class="zh">DySyn 用动态突触实现脉冲自注意力</span>
-        </a>
-      </h3>
-      <p class="authors">Zhuo Chen, Qing-Hui Xing, et al.</p>
-      
-      <p class="venue"><a href="https://doi.org/10.1109/TC.2026.3746450" target="_blank" rel="noopener">IEEE transactions on computers</a> · 2027-01-01</p>
-      <p class="summary">
-        <span class="en">DySyn implements spiking self-attention directly on a neuromorphic processor by using a sparse binary matrix to steer spikes to the output neurons. It partitions work to reuse synapses within each core and combines spikes to reduce communication. The authors evaluated the design on ten spiking Transformer workloads spanning vision and language.</span>
-        <span class="zh">DySyn 利用稀疏二值矩阵控制脉冲向输出神经元的路由，在神经形态处理器上直接实现脉冲自注意力。该架构通过任务划分提高核内突触复用率，并合并脉冲以减少通信量。研究团队在涵盖视觉和自然语言处理的 10 个脉冲 Transformer 工作负载上评估了该设计。</span>
+        <span class="en">Tangra selects separate precisions at each inference step for activations sent to an MoE model’s feed-forward GPU pool and expert outputs sent back. The two directions tolerate different amounts of quantization error, and payload sizes vary by up to 32× between decode-only and mixed steps. Fusing the codec into existing GPU kernels lets Tangra switch precision without measurable switching overhead.</span>
+        <span class="zh">Tangra 在每个推理步分别设置两路数据的量化精度，一路是发往 MoE 前馈网络 GPU 池的激活值，另一路是返回的专家输出。两路数据对量化误差的容忍度不同，纯解码步与混合批次之间的传输量最多相差 32 倍。研究团队将编解码操作融合进现有 GPU 内核，实验中未测出切换精度带来的额外开销。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.47031" target="_blank" rel="noopener">
-          <span class="en">Four Tenstorrent Blackhole chips reach 15.1 TFLOP/s on Cholesky factorization</span>
-          <span class="zh">四颗 Tenstorrent Blackhole 芯片执行 Cholesky 分解达 15.1 TFLOP/s</span>
+        <a href="https://arxiv.org/abs/2612.50314" target="_blank" rel="noopener">
+          <span class="en">Fenjue and Sharinga cut sparse indexer reads in DeepSeek V4.1 Flash</span>
+          <span class="zh">Fenjue 与 Sharinga 减少 DeepSeek V4.1 Flash 稀疏索引器的读取量</span>
         </a>
       </h3>
-      <p class="authors">Camille Coti</p>
+      <p class="authors">X. Chen, E. Lv, W. Wei, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.47031" target="_blank" rel="noopener">arXiv:2612.47031</a> · 2026-12-29T17:47:04Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.50314" target="_blank" rel="noopener">arXiv:2612.50314</a> · 2026-12-31T11:56:59Z</p>
       <p class="summary">
-        <span class="en">A system pairing four Tenstorrent Blackhole chips with a host CPU achieved 15.1 TFLOP/s on a Cholesky factorization of order 65,536, 18× the rate of OpenBLAS on eight host cores. The CPU handles diagonal blocks in FP64. The accelerators combine several exact small-integer matrix products to emulate double-precision multiplication.</span>
-        <span class="zh">由四颗 Tenstorrent Blackhole 芯片与主机 CPU 组成的系统对 65,536 阶矩阵执行 Cholesky 分解时，性能达到 15.1 TFLOP/s，是主机八核运行 OpenBLAS 的 18 倍。CPU 以 FP64 精度处理对角块，加速器则组合多次小整数矩阵精确乘法的结果，模拟双精度矩阵乘法。</span>
+        <span class="en">The authors report that BlockAmax-Skip pruning cut KV-score reads by 87% in the sparse indexer of DeepSeek V4.1 Flash. Their SGLang implementation combines this optimization with speculative decoding and adjusts dispatch to batch size under a fixed power limit. It supports both single-stream and concurrent requests while leaving all 40 base layers unchanged.</span>
+        <span class="zh">作者报告称，BlockAmax-Skip 剪枝使 DeepSeek V4.1 Flash 稀疏索引器读取 KV 评分的次数减少了 87%。团队在 SGLang 中结合了这项优化与投机解码，并在固定功耗上限下按批量大小调整调度策略。该实现保留了全部 40 个基础层，同时支持单流和多请求并发推理。</span>
       </p>
     </article>
   </section>
@@ -436,47 +394,83 @@
     </h2>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.48034" target="_blank" rel="noopener">
-          <span class="en">WaveFit speeds up INT4 KV cache attention by 2.87× on mixed-length batches</span>
-          <span class="zh">WaveFit 在混合长度批次上将 INT4 KV 缓存注意力内核提速至 2.87 倍</span>
+        <a href="https://arxiv.org/abs/2612.50393" target="_blank" rel="noopener">
+          <span class="en">HyBridge halves the KV cache in hybrid linear-attention models</span>
+          <span class="zh">HyBridge 将混合线性注意力模型的 KV 缓存减半</span>
         </a>
       </h3>
-      <p class="authors">Hung-Wei Lai, Chih-Chung Hsu</p>
+      <p class="authors">Y. Xi, D. Yin, Q. Lin</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.48034" target="_blank" rel="noopener">arXiv:2612.48034</a> · 2026-12-30T08:57:38Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.50393" target="_blank" rel="noopener">arXiv:2612.50393</a> · 2026-12-31T12:43:18Z</p>
       <p class="summary">
-        <span class="en">Across 94 large batches of mixed-length sequences on an Nvidia H200, WaveFit achieved a median kernel speedup of 2.87× over FOSCAR. Median effective KV bandwidth rose from 1.56 to 3.89 TB/s. WaveFit assigns extra thread blocks to longer sequences when the gain in parallelism outweighs the cost of additional execution waves and reductions.</span>
-        <span class="zh">在英伟达 H200 上测试 94 个混合序列长度的大批次时，WaveFit 相对 FOSCAR 的内核加速比中位数为 2.87 倍。KV 缓存有效带宽的中位数从 1.56 TB/s 升至 3.89 TB/s。当提高并行度的收益足以抵消额外执行轮次和归约操作的开销时，WaveFit 会为长序列分配更多线程块。</span>
+        <span class="en">HyBridge halved the KV cache and achieved a 1.95× prefill speedup at a context length of one million tokens in SGLang. Full-attention layers share cached keys and values, while linear-attention layers rebuild their own recurrent states to avoid losing information through direct state sharing. Online serving throughput reached 1.83× the baseline.</span>
+        <span class="zh">HyBridge 将 KV 缓存减半，在 SGLang 中处理 100 万 token 的上下文时，预填充速度达到基线的 1.95 倍。全注意力层跨层共享键和值，线性注意力层则各自重建递归状态，避免直接共享状态造成信息损失。在线推理吞吐量达到基线的 1.83 倍。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.48743" target="_blank" rel="noopener">
-          <span class="en">GGUFlash preserves token outputs during speculative decoding of GGUF models</span>
-          <span class="zh">GGUFlash 让 GGUF 量化模型在推测解码时保持逐 token 一致</span>
+        <a href="https://arxiv.org/abs/2612.50232" target="_blank" rel="noopener">
+          <span class="en">C3P skips prefill work that cannot affect later tokens</span>
+          <span class="zh">C3P 跳过不影响后续生成的预填充计算</span>
         </a>
       </h3>
-      <p class="authors">Chi Liu, Xin Chen, et al.</p>
+      <p class="authors">Z. Chen, K. Liu, L. Ao, et al.</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.48743" target="_blank" rel="noopener">arXiv:2612.48743</a> · 2026-12-30T16:09:42Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.50232" target="_blank" rel="noopener">arXiv:2612.50232</a> · 2026-12-31T10:52:44Z</p>
       <p class="summary">
-        <span class="en">On an Nvidia H100, GGUFlash decoded quantized GGUF models at 2.96–6.21× the speed of standard llama.cpp, with every output token matching in the reported tests. Against llama.cpp with native DFlash(2), the speedup was 1.29–1.88×. The engine keeps floating-point reductions consistent across verification batch sizes and rolls back recurrent state when it rejects draft tokens.</span>
-        <span class="zh">在英伟达 H100 上，GGUFlash 对 GGUF 量化模型的解码速度达到标准版 llama.cpp 的 2.96 至 6.21 倍，测试中输出的每个 token 均与基准一致。与启用原生 DFlash(2) 的 llama.cpp 相比，加速比为 1.29 至 1.88 倍。引擎在不同验证批量下保持浮点归约顺序一致，并在拒绝草稿 token 时回滚循环状态。</span>
+        <span class="en">On an A100, C3P cut BF16 Mistral-7B prefill latency by up to 10.6% against a FlashAttention-2 baseline that already trimmed the final layer’s work. It traces dependencies backward from the requested logits and the cache entries future decoding steps will read. For local attention, this identifies operations the decoder can skip while preserving both outputs exactly in real arithmetic.</span>
+        <span class="zh">在 A100 上运行 BF16 版 Mistral-7B 时，C3P 相比已对最后一层做过计算裁剪的 FlashAttention-2 基线，最多将预填充延迟降低 10.6%。该方法从所需的 logits 和后续解码会读取的缓存条目出发，反向追踪计算依赖。对于局部注意力模型，它能据此找出可省略的运算，并保证在实数算术下两类输出均完全一致。</span>
       </p>
     </article>
     <article class="paper">
       <h3>
-        <a href="https://arxiv.org/abs/2612.45601" target="_blank" rel="noopener">
-          <span class="en">Cetus measures when GPU sharing cuts power for multi-tenant MoE serving</span>
-          <span class="zh">Cetus 评估多租户 MoE 推理中共享 GPU 的节电条件</span>
+        <a href="https://arxiv.org/abs/2612.50820" target="_blank" rel="noopener">
+          <span class="en">LoopDive overlaps drafting and verification in looped Transformers</span>
+          <span class="zh">LoopDive 让循环式 Transformer 的草拟与验证并行推进</span>
         </a>
       </h3>
-      <p class="authors">Helya Hosseini, Sanjali Yadav, Bahar Asgari</p>
+      <p class="authors">M. Xiao, S. Li</p>
       
-      <p class="venue"><a href="https://arxiv.org/abs/2612.45601" target="_blank" rel="noopener">arXiv:2612.45601</a> · 2026-12-28T22:04:19Z</p>
+      <p class="venue"><a href="https://arxiv.org/abs/2612.50820" target="_blank" rel="noopener">arXiv:2612.50820</a> · 2026-12-31T16:24:28Z</p>
       <p class="summary">
-        <span class="en">Cetus found that sharing GPUs lowered the minimum achievable power by at least 5% in 36% of multi-tenant scenarios optimized for power. The study covered 580 deployments across ten mixture-of-experts models and one dense model. Optimizing each tenant for latency independently could increase total energy use, making joint CPU and GPU placement worth testing.</span>
-        <span class="zh">Cetus 发现，在以降低功耗为目标的多租户场景中，有 36% 的场景可通过共享 GPU 将最低可达功耗再降低至少 5%。研究覆盖 10 个混合专家模型、1 个稠密模型和 580 种部署场景。单独为各租户追求最低时延可能增加系统总能耗，因此值得联合评估各租户在 CPU 和 GPU 上的任务分配。</span>
+        <span class="en">On Huginn, LoopDive achieved a geometric mean speedup of 8.80× over autoregressive sampling, compared with 7.32× for LoopMax using the same draft weights and runtime. It estimates where the current block will end midway through verification and uses the remaining layer passes to draft the next block. Its sampling rule preserves the original autoregressive distribution.</span>
+        <span class="zh">在 Huginn 上，以自回归采样为基准，LoopDive 的几何平均加速比达到 8.80 倍，使用相同草稿模型权重和运行环境的 LoopMax 为 7.32 倍。LoopDive 在验证进行到一半时预估当前 token 块的结束位置，利用剩余的层迭代提前草拟下一块。其采样规则保留了原有的自回归采样分布。</span>
+      </p>
+    </article>
+    <article class="paper">
+      <h3>
+        <a href="https://arxiv.org/abs/2612.50731" target="_blank" rel="noopener">
+          <span class="en">PURGE accounts for rerouting when pruning MoE experts</span>
+          <span class="zh">PURGE 在 MoE 专家剪枝时纳入重路由影响</span>
+        </a>
+      </h3>
+      <p class="authors">R. Berdichevsky, O. Ovadia, E. Ben-Zaken, R. Zigelman</p>
+      
+      <p class="venue"><a href="https://arxiv.org/abs/2612.50731" target="_blank" rel="noopener">arXiv:2612.50731</a> · 2026-12-31T15:43:44Z</p>
+      <p class="summary">
+        <span class="en">Under aggressive expert pruning, PURGE retained more of the original model’s task performance on average than the tested baselines without retraining. It evaluates groups of experts together, accounting for how the router reallocates tokens and rescales the remaining experts’ weights. Giving extra weight to transitions in reasoning helps guide which experts to keep when memory is tight.</span>
+        <span class="zh">在大幅裁剪专家的实验中，PURGE 无需重新训练，平均任务性能保留率高于受测基线。该方法联合评估多名专家，考虑删除专家后路由器如何重新分配 token，以及剩余专家的门控权重如何重新归一化。它还提高了推理转折处 token 在重建目标中的权重，帮助模型在内存受限时筛选要保留的专家。</span>
+      </p>
+    </article>
+  </section>
+  <section class="area" id="devices">
+    <h2>
+      <span class="en">Devices &amp; Packaging Materials</span>
+      <span class="zh">器件与封装材料</span>
+    </h2>
+    <article class="paper">
+      <h3>
+        <a href="https://doi.org/10.1016/j.electacta.2026.150263" target="_blank" rel="noopener">
+          <span class="en">How palladium–phosphorus deposits form in multilayer package finishes</span>
+          <span class="zh">电子封装多层镀层中钯磷合金的沉积行为</span>
+        </a>
+      </h3>
+      <p class="authors">J. You, P. Xu, M.-J. Yang, et al.</p>
+      
+      <p class="venue"><a href="https://doi.org/10.1016/j.electacta.2026.150263" target="_blank" rel="noopener">Electrochimica Acta</a> · 2027-01-01</p>
+      <p class="summary">
+        <span class="en">The study examines how palladium–phosphorus deposits form in the electroless nickel, electroless palladium and immersion gold finish used in electronic packaging. It focuses on the middle plating step, where the palladium alloy forms the interface between the nickel underlayer and the outer gold finish.</span>
+        <span class="zh">这项研究考察电子封装化学镀镍、化学镀钯、浸金（ENEPIG）工艺中钯磷合金的沉积行为。研究重点是三道工序中的化学镀钯环节，这一步形成的钯合金层位于底层镍与表层金之间，分别与两者形成界面。</span>
       </p>
     </article>
   </section>
@@ -504,8 +498,8 @@
 
   <footer>
     <div>
-      <span class="en">Built 2027-01-01 01:12 UTC · <a href="index.html">← back to today's headlines</a></span>
-      <span class="zh">生成于 2027-01-01 01:12 UTC · <a href="index.html">← 返回今日要闻</a></span>
+      <span class="en">Built 2027-01-02 01:14 UTC · <a href="index.html">← back to today's headlines</a></span>
+      <span class="zh">生成于 2027-01-02 01:14 UTC · <a href="index.html">← 返回今日要闻</a></span>
     </div>
   </footer>
 
